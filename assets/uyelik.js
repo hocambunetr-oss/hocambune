@@ -1,0 +1,1 @@
+document.querySelectorAll('.uye-form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var m=f.querySelector('.uye-mesaj');m.hidden=false;m.textContent='Üyelik yakında açılıyor';});});
