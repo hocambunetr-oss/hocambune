@@ -1,1 +1,171 @@
-document.querySelectorAll('[data-signin]').forEach(function(b){b.addEventListener('click',function(){var m=document.querySelector('.si-msg');m.hidden=false;});});
+/* hocambune Supabase auth: Email/Password registration (/register/) + Google OAuth (/register/, /teachers/). */
+(function () {
+  var cfg = window.HOCAMBUNE_AUTH || {};
+  var TEACHERS = window.location.origin + '/teachers/';
+  var sb = null;
+  if (cfg.ready && cfg.ready() && window.supabase && window.supabase.createClient) {
+    try {
+      sb = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY, {
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce' }
+      });
+    } catch (e) { sb = null; }
+  }
+
+  function msgBox() { return document.querySelector('.reg-status') || document.querySelector('.si-msg'); }
+  function say(text) { var m = msgBox(); if (!m) return; m.textContent = text; m.hidden = false; }
+  function busy(on) {
+    document.querySelectorAll('[data-auth="google"],[data-signin="google"],.reg-submit').forEach(function (b) { b.disabled = !!on; });
+  }
+  function friendly(err) {
+    var t = ((err && (err.message || err.error_description)) || '').toLowerCase();
+    if (!t) return 'Something went wrong. Please try again.';
+    if (t.indexOf('provider is not enabled') >= 0 || t.indexOf('unsupported provider') >= 0) return 'Google sign-in is not available yet. Please register with email.';
+    if (t.indexOf('already registered') >= 0 || t.indexOf('already been registered') >= 0) return 'This email is already registered. Please sign in.';
+    if (t.indexOf('rate limit') >= 0 || t.indexOf('too many') >= 0) return 'Too many attempts. Please wait a few minutes and try again.';
+    if (t.indexOf('password') >= 0 && t.indexOf('weak') >= 0) return 'Please choose a stronger password (at least 8 characters).';
+    if (t.indexOf('invalid') >= 0 && t.indexOf('email') >= 0) return 'Please enter a valid email address.';
+    if (t.indexOf('signups not allowed') >= 0 || t.indexOf('signup is disabled') >= 0) return 'Registration is currently closed.';
+    if (t.indexOf('failed to fetch') >= 0 || t.indexOf('network') >= 0) return 'Connection problem. Please check your internet and try again.';
+    return (err && err.message) || 'Something went wrong. Please try again.';
+  }
+
+  /* teacher_profiles: insert own row if missing; update only fields we actually know. */
+  function saveProfile(user, extra) {
+    if (!sb || !user) return Promise.resolve();
+    extra = extra || {};
+    var meta = user.user_metadata || {};
+    return sb.from('teacher_profiles').select('id').eq('id', user.id).maybeSingle().then(function (r) {
+      if (r.error) return r;
+      if (r.data) {
+        var patch = {};
+        if (extra.full_name) patch.full_name = extra.full_name;
+        if (extra.levels && extra.levels.length) patch.school_levels = extra.levels;
+        if (extra.terms) patch.accepted_terms_at = new Date().toISOString();
+        if (!Object.keys(patch).length) return r;
+        return sb.from('teacher_profiles').update(patch).eq('id', user.id);
+      }
+      var row = {
+        id: user.id,
+        full_name: extra.full_name || meta.full_name || meta.name || '',
+        school_levels: (extra.levels && extra.levels.length) ? extra.levels : (Array.isArray(meta.school_levels) ? meta.school_levels : [])
+      };
+      if (extra.terms) row.accepted_terms_at = new Date().toISOString();
+      return sb.from('teacher_profiles').insert(row);
+    }).catch(function () { /* profile save must never block sign-in */ });
+  }
+
+  /* Google: used by register.js (data-auth) and by the teachers page button (data-signin). */
+  window.hocambuneGoogleSignIn = function () {
+    if (!sb) { say('Sign-in is not available right now. Please try again later.'); return; }
+    busy(true);
+    sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: TEACHERS } }).then(function (res) {
+      if (res && res.error) { busy(false); say(friendly(res.error)); }
+    }).catch(function (err) { busy(false); say(friendly(err)); });
+  };
+
+  /* Email/Password registration: called by register.js after its field validation. */
+  window.hocambuneRegister = function (data) {
+    if (!sb) { say('Registration is not available right now. Please try again later.'); return; }
+    busy(true);
+    sb.auth.signUp({
+      email: data.email,
+      password: data.password,
+      options: {
+        data: { full_name: data.full_name, school_levels: data.levels, accepted_terms: true },
+        emailRedirectTo: 'https://hocambune.com/teachers/'
+      }
+    }).then(function (res) {
+      if (res.error) { busy(false); say(friendly(res.error)); return; }
+      var d = res.data || {};
+      if (d.user && Array.isArray(d.user.identities) && d.user.identities.length === 0) {
+        busy(false); say('This email is already registered. Please sign in.'); return;
+      }
+      if (d.session && d.user) {
+        return saveProfile(d.user, { full_name: data.full_name, levels: data.levels, terms: true }).then(function () {
+          window.location.href = TEACHERS;
+        });
+      }
+      busy(false);
+      say('Check your email to confirm your account.');
+      var form = document.getElementById('reg-form');
+      if (form && form.elements.password) form.elements.password.value = '';
+    }).catch(function (err) { busy(false); say(friendly(err)); });
+  };
+
+  /* Teachers page: Google button + signed-in state. */
+  var signin = document.querySelector('.signin');
+  if (signin) {
+    signin.querySelectorAll('[data-signin]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var m = signin.querySelector('.si-msg');
+        if (sb) { window.hocambuneGoogleSignIn(); return; }
+        if (m) m.hidden = false;
+      });
+    });
+  }
+
+  function showSignedIn(session) {
+    if (!signin) return;
+    var btns = signin.querySelector('.si-btns');
+    if (btns) btns.hidden = true;
+    var old = signin.querySelector('.si-signed');
+    if (old) old.remove();
+    var wrap = document.createElement('div');
+    wrap.className = 'si-btns si-signed';
+    var who = document.createElement('span');
+    who.className = 'si-who';
+    who.textContent = 'Signed in as ' + ((session.user && session.user.email) || 'teacher');
+    who.style.cssText = 'font:600 14px Poppins,sans-serif;color:#1B2266;align-self:center;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
+    var out = document.createElement('button');
+    out.type = 'button';
+    out.className = 'rbtn si-logout';
+    out.textContent = 'Log out';
+    out.addEventListener('click', function () {
+      out.disabled = true;
+      sb.auth.signOut().then(function () { window.location.reload(); }, function () { window.location.reload(); });
+    });
+    wrap.appendChild(who);
+    wrap.appendChild(out);
+    signin.appendChild(wrap);
+    var m = signin.querySelector('.si-msg');
+    if (m) m.hidden = true;
+  }
+
+  function showSignedOut() {
+    if (!signin) return;
+    var btns = signin.querySelector('.si-btns:not(.si-signed)');
+    if (btns) btns.hidden = false;
+    var s = signin.querySelector('.si-signed');
+    if (s) s.remove();
+  }
+
+  /* OAuth / email-link errors come back in the URL (?error=... or #error=...). */
+  function urlError() {
+    var q = new URLSearchParams(window.location.search);
+    var h = new URLSearchParams((window.location.hash || '').replace(/^#/, ''));
+    var code = q.get('error_code') || h.get('error_code') || q.get('error') || h.get('error');
+    if (!code) return '';
+    var desc = q.get('error_description') || h.get('error_description') || '';
+    try { history.replaceState(null, '', window.location.pathname); } catch (e) {}
+    if (/access_denied/i.test(code)) return 'Google sign-in was cancelled.';
+    return friendly({ message: desc || code });
+  }
+
+  if (sb) {
+    var uerr = urlError();
+    sb.auth.getSession().then(function (res) {
+      var session = res && res.data && res.data.session;
+      if (uerr && !session) say(uerr);
+      if (!session) return;
+      var meta = session.user.user_metadata || {};
+      return saveProfile(session.user, { terms: meta.accepted_terms === true }).then(function () { showSignedIn(session); });
+    }).catch(function () { if (uerr) say(uerr); });
+    sb.auth.onAuthStateChange(function (ev, session) {
+      if (ev === 'SIGNED_OUT') showSignedOut();
+      else if (ev === 'SIGNED_IN' && session) showSignedIn(session);
+    });
+  } else if (signin) {
+    var e2 = urlError();
+    if (e2) say(e2);
+  }
+})();

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teacher Registration · Hocam bu ne?</title>
+<meta name="description" content="Create a teacher account on Hocam bu ne? to access Check It! keys and Exams.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://ALAN-ADI.example/register/">
+<link rel="icon" href="../assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/luckiest-guy-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=19">
+</head>
+<body class="page-register">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="brand" href="../" aria-label="Hocam bu ne? home">Hocam <b>bu ne?</b></a><nav aria-label="Main"></nav><span class="badge teachers"><i></i>Teacher</span></header>
+<main id="main" class="wrap reg-wrap">
+  <div class="crumbs"><a href="../">Home</a> / <a href="../teachers/">Teachers</a> / <span aria-current="page">Register</span></div>
+  <section class="reg-card" aria-labelledby="reg-title">
+    <h1 id="reg-title" class="reg-title">Teacher Registration</h1>
+    <p class="reg-sub">For English teachers — access Check It! keys and Exams.</p>
+    <button class="gbtn reg-google" type="button" data-auth="google"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h6.2a5.3 5.3 0 0 1-2.3 3.5v2.9h3.7c2.2-2 3.4-5 3.4-8.4z"/><path fill="#34A853" d="M12 24c3.1 0 5.7-1 7.6-2.8l-3.7-2.9c-1 .7-2.4 1.1-3.9 1.1-3 0-5.5-2-6.4-4.7H1.8v3A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.6 14.7a7.2 7.2 0 0 1 0-4.6v-3H1.8a12 12 0 0 0 0 10.6z"/><path fill="#EA4335" d="M12 4.8c1.7 0 3.2.6 4.4 1.7l3.3-3.3A12 12 0 0 0 1.8 7.1l3.8 3C6.5 6.8 9 4.8 12 4.8z"/></svg>Continue with Google</button>
+    <div class="reg-or" role="separator"><span>or register with email</span></div>
+    <form class="reg-form" id="reg-form" novalidate>
+      <div class="reg-grid">
+        <div class="reg-field">
+          <label for="reg-name">Full Name</label>
+          <input id="reg-name" name="full_name" type="text" autocomplete="name" required>
+          <p class="reg-err" id="err-name" hidden></p>
+        </div>
+        <div class="reg-field">
+          <label for="reg-email">Email</label>
+          <input id="reg-email" name="email" type="email" autocomplete="email" placeholder="Email address" required>
+          <p class="reg-err" id="err-email" hidden></p>
+        </div>
+        <div class="reg-field">
+          <label for="reg-pass">Password</label>
+          <input id="reg-pass" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" minlength="8" required>
+          <p class="reg-err" id="err-pass" hidden></p>
+        </div>
+        <fieldset class="reg-field reg-levels">
+          <legend>School Level</legend>
+          <div class="reg-pills">
+            <label class="reg-pill primary"><input type="checkbox" name="level" value="primary"><span>Primary School</span></label>
+            <label class="reg-pill middle"><input type="checkbox" name="level" value="middle"><span>Middle School</span></label>
+            <label class="reg-pill high"><input type="checkbox" name="level" value="high"><span>High School</span></label>
+          </div>
+          <p class="reg-err" id="err-level" hidden></p>
+        </fieldset>
+      </div>
+      <label class="reg-terms"><input id="reg-terms" name="terms" type="checkbox" required><span>I agree to the Terms &amp; Privacy Policy</span></label>
+      <p class="reg-err reg-err-terms" id="err-terms" hidden></p>
+      <button class="reg-submit" type="submit">Create Teacher Account</button>
+      <p class="reg-status" role="status" aria-live="polite" hidden></p>
+    </form>
+    <p class="reg-have">Already have an account? <button class="reg-link" type="button" data-auth="google">Sign in with Google</button></p>
+  </section>
+</main>
+<footer class="foot"><span>Hocam bu ne? · Original materials. Not affiliated with any official institution.</span><a class="ig" href="https://www.instagram.com/hocambunetr/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true" focusable="false"><defs><radialGradient id="igg" cx=".3" cy="1.05" r="1.25"><stop offset="0" stop-color="#FFDD55"/><stop offset=".12" stop-color="#FFDD55"/><stop offset=".5" stop-color="#FF543E"/><stop offset=".78" stop-color="#C837AB"/><stop offset="1" stop-color="#5B51D8"/></radialGradient></defs><rect x="2" y="2" width="44" height="44" rx="13" fill="url(#igg)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3.4"/><circle cx="24" cy="24" r="6.2" fill="none" stroke="#fff" stroke-width="3.4"/><circle cx="31.6" cy="16.4" r="2.2" fill="#fff"/></svg></a></footer>
+<script src="../assets/auth-config.js?v=19" defer></script>
+<script src="../assets/supabase-js-2.49.1.js?v=19" defer></script>
+<script src="../assets/signin.js?v=19" defer></script>
+<script src="../assets/register.js?v=19" defer></script>
+</body>
+</html>

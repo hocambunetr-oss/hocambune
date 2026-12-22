@@ -453,3 +453,60 @@ a.ana-marka{margin-bottom:26px}
 }
 /* v17: room above the logo so its bounce stays fully visible, as on the live trial home page */
 .page-home .home{padding-top:96px}
+
+/* ===== Register page (Teacher Registration) — scoped to .page-register only ===== */
+.page-register .reg-wrap{padding-bottom:10px}
+.page-register .reg-card{max-width:760px;margin:6px auto 0;background:#fff;border:4px solid var(--navy);border-radius:32px;box-shadow:8px 8px 0 var(--navy);padding:22px 36px 20px;text-align:center}
+.page-register .reg-title{font-family:"Luckiest Guy";font-weight:400;font-size:40px;line-height:1;color:var(--navy);margin:0 0 4px}
+.page-register .reg-sub{margin:0 0 14px;font-size:15px;color:#4a5570;font-weight:600}
+.page-register .gbtn.reg-google{font-size:16px;padding:11px 28px}
+.page-register .gbtn.reg-google svg{width:22px;height:22px}
+.page-register .reg-or{display:flex;align-items:center;gap:14px;margin:14px 0 12px;color:#5a6580;font-size:13px;font-weight:600}
+.page-register .reg-or::before,.page-register .reg-or::after{content:"";flex:1;height:2px;background:rgba(20,27,92,.14);border-radius:2px}
+.page-register .reg-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;text-align:left}
+.page-register .reg-field{display:flex;flex-direction:column;gap:4px;min-width:0;margin:0;padding:0;border:0}
+.page-register .reg-field label,.page-register .reg-levels legend{font-weight:600;font-size:14px;color:var(--navy);padding:0}
+.page-register .reg-field input[type=text],.page-register .reg-field input[type=email],.page-register .reg-field input[type=password]{width:100%;font:400 15px Poppins,sans-serif;color:var(--ink);background:var(--ivory);border:3px solid var(--navy);border-radius:14px;padding:8px 14px;outline-offset:2px}
+.page-register .reg-field input::placeholder{color:#8a91a8}
+.page-register .reg-field input:focus{background:#fff}
+.page-register .reg-field input[aria-invalid=true]{border-color:#D63A2F;background:#FFF1EF}
+.page-register .reg-levels legend{margin-bottom:4px}
+.page-register .reg-pills{display:flex;gap:8px;flex-wrap:nowrap}
+.page-register .reg-pill{position:relative;flex:1;cursor:pointer}
+.page-register .reg-pill input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.page-register .reg-pill span{display:flex;align-items:center;justify-content:center;height:41px;padding:0 6px;border:3px solid var(--navy);border-radius:999px;background:#fff;color:var(--navy);font-size:12.5px;font-weight:600;white-space:nowrap;box-shadow:3px 3px 0 var(--navy);transition:transform .12s,box-shadow .12s,background .12s}
+.page-register .reg-pill:hover span{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--navy)}
+.page-register .reg-pill.primary span{background:#FFE58A}
+.page-register .reg-pill.middle span{background:#A9F0D2}
+.page-register .reg-pill.high span{background:#BFD4F2}
+.page-register .reg-pill input:checked+span{background:var(--navy);color:#fff;transform:translate(2px,2px);box-shadow:1px 1px 0 var(--navy)}
+.page-register .reg-pill input:focus-visible+span{outline:3px solid var(--cobalt);outline-offset:3px}
+.page-register .reg-err{margin:0;font-size:12px;font-weight:600;color:#C2322A;text-align:left}
+.page-register .reg-err-terms{text-align:center;margin-top:2px}
+.page-register .reg-terms{display:inline-flex;align-items:center;gap:9px;margin:12px 0 0;font-size:14px;font-weight:600;color:var(--navy);cursor:pointer}
+.page-register .reg-terms input{width:20px;height:20px;margin:0;accent-color:var(--navy);cursor:pointer}
+.page-register .reg-submit{display:block;margin:12px auto 0;font:600 17px Poppins,sans-serif;padding:11px 36px;border-radius:999px;border:3px solid var(--navy);background:var(--coral);color:var(--navy);cursor:pointer;box-shadow:4px 4px 0 var(--navy);transition:transform .15s,box-shadow .15s,background .15s}
+.page-register .reg-submit:hover{transform:translate(-1px,-2px);box-shadow:5px 6px 0 var(--navy);background:#ff8a74}
+.page-register .reg-submit:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--navy)}
+.page-register .reg-status{display:inline-block;margin:12px 0 0;padding:5px 16px;border-radius:999px;background:var(--sun-l);border:2px solid var(--navy);font-size:13.5px;font-weight:600;color:var(--navy)}
+.page-register .reg-status[hidden]{display:none}
+.page-register .reg-have{margin:12px 0 0;font-size:14px;font-weight:600;color:#4a5570}
+.page-register .reg-link{font:600 14px Poppins,sans-serif;color:var(--navy);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.page-register .reg-link:hover{color:var(--coral)}
+@media (min-width:1100px) and (max-height:700px){
+.page-register .reg-card{padding:16px 32px 14px;margin-top:2px}
+.page-register .reg-title{font-size:36px}
+.page-register .reg-sub{margin-bottom:10px}
+.page-register .reg-or{margin:10px 0 8px}
+.page-register .reg-grid{gap:8px 22px}
+.page-register .reg-terms{margin-top:9px}
+.page-register .reg-submit{margin-top:9px;padding:9px 32px}
+.page-register .reg-have{margin-top:9px}
+}
+/* register: validation messages sit on the label line so errors never add height or cause scrolling */
+.page-register .reg-field{position:relative}
+.page-register .reg-field .reg-err{position:absolute;top:0;right:2px;font-size:11.5px;line-height:1.5;white-space:nowrap}
+.page-register .reg-levels .reg-err{top:auto;bottom:100%;margin-bottom:4px}
+
+/* signed-in state on /teachers/: hide the sign-in buttons */
+.si-btns[hidden]{display:none}
