@@ -108,17 +108,41 @@
     }, function () { show('v-denied'); });
   }
 
+
+  /* Logout must always succeed locally, even if the Supabase logout request fails or hangs. */
+  function clearAuthStorage() {
+    [window.localStorage, window.sessionStorage].forEach(function (st) {
+      try {
+        var keys = [];
+        for (var i = 0; i < st.length; i++) keys.push(st.key(i));
+        keys.forEach(function (k) {
+          if (k && (/^sb-/.test(k) || k === 'hb_oauth_teachers' || k === 'hb_admin_skip')) st.removeItem(k);
+        });
+      } catch (e) {}
+    });
+  }
+  function signOutSafely() {
+    clearAuthStorage();
+    var p = Promise.resolve();
+    if (sb) {
+      try {
+        var so = sb.auth.signOut({ scope: 'local' });
+        p = Promise.race([Promise.resolve(so).catch(function () {}), new Promise(function (res) { setTimeout(res, 800); })]);
+      } catch (e) {}
+    }
+    return p.then(function () { clearAuthStorage(); }, function () { clearAuthStorage(); });
+  }
   $('a-google').addEventListener('click', function () {
     if (!sb) { $('s-msg').textContent = 'Sign-in is not available right now.'; $('s-msg').hidden = false; return; }
     $('a-google').disabled = true;
-    sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: ADMIN_URL } }).then(function (r) {
+    sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: ADMIN_URL, queryParams: { prompt: 'select_account' } } }).then(function (r) {
       if (r && r.error) { $('a-google').disabled = false; $('s-msg').textContent = r.error.message; $('s-msg').hidden = false; }
     });
   });
   document.querySelectorAll('[data-logout]').forEach(function (b) {
     b.addEventListener('click', function () {
       b.disabled = true;
-      (sb ? sb.auth.signOut() : Promise.resolve()).then(function () { window.location.replace(ADMIN_URL); }, function () { window.location.replace(ADMIN_URL); });
+      signOutSafely().then(function () { window.location.replace(window.location.origin + '/'); });
     });
   });
   document.querySelectorAll('[data-days]').forEach(function (b) {

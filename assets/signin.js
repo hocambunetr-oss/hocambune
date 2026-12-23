@@ -54,6 +54,30 @@
     }).catch(function () { /* profile save must never block sign-in */ });
   }
 
+
+  /* Logout must always succeed locally, even if the Supabase logout request fails or hangs. */
+  function clearAuthStorage() {
+    [window.localStorage, window.sessionStorage].forEach(function (st) {
+      try {
+        var keys = [];
+        for (var i = 0; i < st.length; i++) keys.push(st.key(i));
+        keys.forEach(function (k) {
+          if (k && (/^sb-/.test(k) || k === 'hb_oauth_teachers' || k === 'hb_admin_skip')) st.removeItem(k);
+        });
+      } catch (e) {}
+    });
+  }
+  function signOutSafely() {
+    clearAuthStorage();
+    var p = Promise.resolve();
+    if (sb) {
+      try {
+        var so = sb.auth.signOut({ scope: 'local' });
+        p = Promise.race([Promise.resolve(so).catch(function () {}), new Promise(function (res) { setTimeout(res, 800); })]);
+      } catch (e) {}
+    }
+    return p.then(function () { clearAuthStorage(); }, function () { clearAuthStorage(); });
+  }
   /* Google: used by register.js (data-auth) and by the teachers page button (data-signin). */
   window.hocambuneGoogleSignIn = function () {
     if (!sb) { say('Sign-in is not available right now. Please try again later.'); return; }
@@ -125,7 +149,7 @@
     out.style.cssText = 'white-space:nowrap;flex-shrink:0';
     out.addEventListener('click', function () {
       out.disabled = true;
-      sb.auth.signOut().then(function () { window.location.reload(); }, function () { window.location.reload(); });
+      signOutSafely().then(function () { window.location.replace(TEACHERS); });
     });
     wrap.appendChild(who);
     wrap.appendChild(out);
