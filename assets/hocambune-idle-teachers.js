@@ -34,12 +34,17 @@
   function supportsVp9AlphaWebm() {
     var ua = navigator.userAgent || "";
     var isSafari = /^((?!chrome|android|crios|fxios).)*safari/i.test(ua);
-    if (isSafari) return false;
+    var isIOS = /iP(hone|ad|od)/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    if (isSafari || isIOS) return false;
     var v = document.createElement("video");
     return !!(v.canPlayType && v.canPlayType('video/webm; codecs="vp9"'));
   }
 
   var useWebm = !reducedMotion && supportsVp9AlphaWebm();
+
+  // Önbellek kırma: mobil tarayıcılar güncel medyayı alsın.
+  var MEDIA_V = "?v=34";
+  var PRELOAD_TIMEOUT_MS = 5000;
 
   var CONFIGS = {
     serkan: {
@@ -71,12 +76,12 @@
   function makeCharacter(cfg) {
     var prefix = cfg.name + "-hoca-";
     var ASSETS = {
-      enterWebm: cfg.base + prefix + "enter.webm",
-      idleWebm:  cfg.base + prefix + "idle.webm",
-      exitWebm:  cfg.base + prefix + "exit.webm",
-      enterWebp: cfg.base + prefix + "enter.webp",
-      idleWebp:  cfg.base + prefix + "idle.webp",
-      exitWebp:  cfg.base + prefix + "exit.webp",
+      enterWebm: cfg.base + prefix + "enter.webm" + MEDIA_V,
+      idleWebm:  cfg.base + prefix + "idle.webm" + MEDIA_V,
+      exitWebm:  cfg.base + prefix + "exit.webm" + MEDIA_V,
+      enterWebp: cfg.base + prefix + "enter.webp" + MEDIA_V,
+      idleWebp:  cfg.base + prefix + "idle.webp" + MEDIA_V,
+      exitWebp:  cfg.base + prefix + "exit.webp" + MEDIA_V,
       poster:    cfg.base + prefix + "poster.png"
     };
 
@@ -88,7 +93,10 @@
       stage: null,
       videos: {},
       fallbackImg: null,
-      seqTimer: null
+      seqTimer: null,
+      assets: ASSETS,
+      webpPreload: null,
+      webmPreload: null
     };
 
     function clearSeqTimer() {
@@ -230,7 +238,7 @@
           startIdleLoop();
         }
       } else {
-        c.fallbackImg.src = ASSETS.enterWebp + "?t=" + Date.now();
+        restartWebp(ASSETS.enterWebp);
         c.fallbackImg.classList.add("active");
         c.seqTimer = setTimeout(function () {
           if (c.state === "entering") startIdleLoop();
@@ -250,7 +258,7 @@
           if (p && typeof p.catch === "function") p.catch(function () {});
         } catch (_) {}
       } else if (c.fallbackImg) {
-        c.fallbackImg.src = ASSETS.idleWebp;
+        restartWebp(ASSETS.idleWebp);
         c.fallbackImg.classList.add("active");
       }
     }
@@ -274,7 +282,7 @@
           finishHide();
         }
       } else if (c.fallbackImg) {
-        c.fallbackImg.src = ASSETS.exitWebp + "?t=" + Date.now();
+        restartWebp(ASSETS.exitWebp);
         c.fallbackImg.classList.add("active");
         c.seqTimer = setTimeout(finishHide, cfg.exitMs);
       }
@@ -291,6 +299,78 @@
       c.stage.classList.remove("mounted");
       onCharacterHidden(c);
     }
+
+    // Animasyonlu WebP'yi ilk kareden başlat; önceden yüklenen URL aynı kalır (yeniden indirme yok).
+    function restartWebp(url) {
+      if (c.fallbackImg.getAttribute("src") === url) {
+        var fresh = c.fallbackImg.cloneNode(false);
+        fresh.removeAttribute("src");
+        c.fallbackImg.parentNode.replaceChild(fresh, c.fallbackImg);
+        c.fallbackImg = fresh;
+      }
+      c.fallbackImg.src = url;
+    }
+
+    // WebP modu: 3 klibi önceden belleğe al ve çöz; karakter başına bir kez.
+    function preloadWebp() {
+      if (c.webpPreload) return c.webpPreload;
+      var urls = [ASSETS.enterWebp, ASSETS.idleWebp, ASSETS.exitWebp];
+      var keep = []; // Image nesneleri bellekte kalsın (GC yüklemeyi yarıda kesmesin)
+      c.webpPreload = Promise.all(urls.map(function (url) {
+        return new Promise(function (resolve) {
+          var img = new Image();
+          keep.push(img);
+          var done = false;
+          function finish() { if (!done) { done = true; resolve(img); } }
+          img.onload = function () {
+            // decode() yalnızca ipucu: animasyonlu WebP'de hiç sonuçlanmayabildiği için beklenmez.
+            if (typeof img.decode === "function") {
+              try { var d = img.decode(); if (d && typeof d.catch === "function") d.catch(function () {}); } catch (_) {}
+            }
+            finish();
+          };
+          img.onerror = finish;
+          setTimeout(finish, PRELOAD_TIMEOUT_MS);
+          img.src = url;
+        });
+      }));
+      c.webpImages = keep;
+      return c.webpPreload;
+    }
+
+    // WebM modu: 3 videoyu tamponla; hepsi hazır olana ya da süre dolana kadar bekle.
+    function preloadWebm() {
+      if (c.webmPreload) return c.webmPreload;
+      ensureMounted();
+      setupMedia();
+      var keys = ["enter", "idle", "exit"];
+      c.webmPreload = Promise.all(keys.map(function (k) {
+        var v = c.videos[k];
+        return new Promise(function (resolve) {
+          if (!v || v.readyState >= 3) { resolve(); return; }
+          var done = false;
+          function finish() {
+            if (done) return;
+            done = true;
+            v.removeEventListener("canplaythrough", finish);
+            v.removeEventListener("canplay", finish);
+            v.removeEventListener("error", finish);
+            resolve();
+          }
+          v.addEventListener("canplaythrough", finish);
+          v.addEventListener("canplay", finish);
+          v.addEventListener("error", finish);
+          try { v.preload = "auto"; v.load(); } catch (_) {}
+          setTimeout(finish, PRELOAD_TIMEOUT_MS);
+        });
+      }));
+      return c.webmPreload;
+    }
+
+    c.preload = function () {
+      if (reducedMotion) return Promise.resolve();
+      return useWebm ? preloadWebm() : preloadWebp();
+    };
 
     c.isVisible = function () { return c.state !== "hidden"; };
     c.startEnter = startEnter;
@@ -320,19 +400,41 @@
     return Math.random() < 0.5 ? "serkan" : "selenay";
   }
 
+  var pending = null; // ön yükleme sürerken gösterilecek karakter
+  var pendingSeq = 0;
+
+  function cancelPending() {
+    if (!pending) return;
+    pending = null;
+    pendingSeq++;
+  }
+
   function show(name) {
-    if (anyVisible()) return false; // aynı anda ikisi asla
+    if (anyVisible() || pending) return false; // aynı anda ikisi asla
     var c = chars[name];
     if (!c) return false;
-    active = c;
     lastShown = name;
     if (idleTimer) { clearTimeout(idleTimer); idleTimer = null; }
-    c.startEnter();
+    var seq = ++pendingSeq;
+    pending = c;
+    c.preload().then(function () {
+      if (pending !== c || seq !== pendingSeq) return; // kullanıcı hareket ettiyse bu turu gösterme
+      pending = null;
+      if (anyVisible()) { resetIdleTimer(); return; }
+      active = c;
+      c.startEnter();
+    }, function () {
+      if (pending !== c || seq !== pendingSeq) return;
+      pending = null;
+      if (anyVisible()) { resetIdleTimer(); return; }
+      active = c;
+      c.startEnter();
+    });
     return true;
   }
 
   function showRandom() {
-    if (anyVisible()) return;
+    if (anyVisible() || pending) return;
     show(pickRandom());
   }
 
@@ -343,6 +445,7 @@
 
   function onUserActivity() {
     if (Date.now() < ignoreActivityUntil) return;
+    if (pending) cancelPending();
     if (active && (active.state === "entering" || active.state === "idling")) {
       active.startExit();
     }
@@ -355,6 +458,7 @@
   }
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) {
+      if (pending) cancelPending();
       if (idleTimer) { clearTimeout(idleTimer); idleTimer = null; }
       if (active && (active.state === "entering" || active.state === "idling")) active.startExit();
     } else {
@@ -372,10 +476,11 @@
     },
     triggerNow: function () {
       ignoreActivityUntil = Date.now() + 400;
-      if (anyVisible()) return false;
+      if (anyVisible() || pending) return false;
       return show(pickRandom());
     },
     dismiss: function () {
+      if (pending) cancelPending();
       if (active) active.startExit();
       resetIdleTimer();
     },
