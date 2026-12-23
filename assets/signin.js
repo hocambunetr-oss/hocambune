@@ -114,7 +114,8 @@
     wrap.className = 'si-btns si-signed';
     var who = document.createElement('span');
     who.className = 'si-who';
-    who.textContent = 'Signed in as ' + ((session.user && session.user.email) || 'teacher');
+    var meta = (session.user && session.user.user_metadata) || {};
+    who.textContent = (meta.full_name || meta.name || (session.user && session.user.email) || 'Teacher');
     who.style.cssText = 'font:600 14px Poppins,sans-serif;color:#1B2266;align-self:center;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
     var out = document.createElement('button');
     out.type = 'button';
