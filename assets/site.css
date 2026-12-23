@@ -1000,3 +1000,7 @@ a.upick:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--navy)}
 .lvl-high .udetail{border-radius:20px}
 @media (min-width:1100px) and (max-height:700px){.udetail{padding:22px 28px;margin-top:16px}}
 @media (max-width:768px){.udetail{padding:20px 16px;margin-top:14px}.udbtns{flex-direction:column;gap:14px}.udbtns .btn{flex:1 1 auto;min-width:0;width:100%}}
+
+/* hocambune v38: Unit Packs ÇYDEM toggle sits at the same place as on the Games page (right end of the hero) */
+@media (min-width:769px){.page-grade .hero{justify-content:space-between}.page-grade .hero .cydsw{position:relative;top:-12.75px}.page-grade .lvl-high .hero .cydsw{top:-11.6px}}
+@media (min-width:1100px){.page-grade .hero{position:relative}.page-grade .hero .cydsw{position:absolute;right:28px;top:calc(50% - 12.75px);transform:translateY(-50%);margin:0;z-index:3;background:#fff;border:3px solid var(--navy);border-radius:999px;padding:3px 14px 3px 5px}.page-grade .lvl-high .hero .cydsw{top:calc(50% - 11.6px)}}
