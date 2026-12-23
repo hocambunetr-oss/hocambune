@@ -545,3 +545,11 @@ a.ana-marka{margin-bottom:26px}
 .unit .btns.n5{grid-template-columns:1fr .88fr 1.24fr 1.26fr .96fr;gap:10px}
 .unit .btns.n5 .btn{padding-left:10px;padding-right:10px;gap:6px;font-size:13px}
 .unit .btns.n5 .btn svg{width:16px;height:16px}
+
+/* hocambune v24: games page CYDEM toggle + per-curriculum game cards */
+.gslot{display:contents}
+.gslot>.g-cyd{display:none}
+.cydem-on .gslot>.g-reg{display:none}
+.cydem-on .gslot>.g-cyd{display:block}
+/* hocambune v24: games page CYDEM toggle sits at the right end of the hero (no extra height) */
+@media (min-width:1100px){.page-games .hero.sm{position:relative}.page-games .hero.sm .cydsw{position:absolute;right:28px;top:50%;transform:translateY(-50%);margin:0;z-index:3;background:#fff;border:3px solid var(--navy);border-radius:999px;padding:3px 14px 3px 5px}}
