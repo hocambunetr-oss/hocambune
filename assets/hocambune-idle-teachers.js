@@ -43,16 +43,17 @@
   var useWebm = !reducedMotion && supportsVp9AlphaWebm();
 
   // Önbellek kırma: mobil tarayıcılar güncel medyayı alsın.
-  var MEDIA_V = "?v=34";
+  var MEDIA_V = "?v=38";
+  var XFADE_MS = 135; // yalnızca idle → exit geçişi
   var PRELOAD_TIMEOUT_MS = 5000;
 
   var CONFIGS = {
     serkan: {
       name: "serkan",
-      height: "25vh",
-      minH: "110px",
-      maxH: "300px",
-      bottom: "0",
+      height: "25.8vh",
+      minH: "113px",
+      maxH: "309px",
+      bottom: "-0.2vh",
       base: normBase(scriptEl && scriptEl.getAttribute("data-serkan-base"), "idle-serkan"),
       side: "left",
       aspect: "288 / 400",
@@ -64,7 +65,7 @@
       height: "26vh",
       minH: "114px",
       maxH: "311px",
-      bottom: "-0.9vh",
+      bottom: "-1.1vh",
       base: normBase(scriptEl && scriptEl.getAttribute("data-selenay-base"), "idle-selenay"),
       side: "right",
       aspect: "300 / 400",
@@ -82,7 +83,7 @@
       enterWebp: cfg.base + prefix + "enter.webp" + MEDIA_V,
       idleWebp:  cfg.base + prefix + "idle.webp" + MEDIA_V,
       exitWebp:  cfg.base + prefix + "exit.webp" + MEDIA_V,
-      poster:    cfg.base + prefix + "poster.png"
+      poster:    cfg.base + prefix + "poster.png" + MEDIA_V
     };
 
     var c = {
@@ -96,7 +97,9 @@
       seqTimer: null,
       assets: ASSETS,
       webpPreload: null,
-      webmPreload: null
+      webmPreload: null,
+      seq: 0,
+      xfImg: null
     };
 
     function clearSeqTimer() {
@@ -150,6 +153,12 @@
         c.fallbackImg.alt = "";
         c.fallbackImg.decoding = "async";
         c.stage.appendChild(c.fallbackImg);
+        // idle → exit kısa geçişi için üst katman
+        c.xfImg = document.createElement("img");
+        c.xfImg.className = "layer top";
+        c.xfImg.alt = "";
+        c.xfImg.decoding = "async";
+        c.stage.appendChild(c.xfImg);
       }
     }
 
@@ -186,7 +195,9 @@
         "  pointer-events: none;",
         "  filter: drop-shadow(0 5px 8px rgba(15, 23, 42, 0.14));",
         "}",
+        ".layer.top { z-index: 2; }",
         ".layer.active { opacity: 1; }",
+        ".layer.xfade { transition: opacity " + XFADE_MS + "ms linear; }",
         ".layer.fade { transition: opacity 0.35s ease; }"
       ].join("\n");
       c.stage = document.createElement("div");
@@ -215,11 +226,62 @@
       }
     }
 
+    // Klibin ilk karesi ekrana hazır olunca cb'yi çağırır.
+    function whenFirstFrame(v, cb) {
+      var done = false;
+      function fire() { if (done) return; done = true; cb(); }
+      if (typeof v.requestVideoFrameCallback === "function") {
+        var onFrame = function () {
+          if (done) return;
+          if (v.seeking) { v.requestVideoFrameCallback(onFrame); return; }
+          fire();
+        };
+        v.requestVideoFrameCallback(onFrame);
+      } else {
+        var onPlaying = function () {
+          v.removeEventListener("playing", onPlaying);
+          requestAnimationFrame(function () { requestAnimationFrame(fire); });
+        };
+        v.addEventListener("playing", onPlaying);
+      }
+      setTimeout(fire, 600); // güvenlik: kare bildirimi gelmezse takılı kalma
+    }
+
+    function clearXfadeClasses() {
+      var els = [c.videos.enter, c.videos.idle, c.videos.exit, c.fallbackImg, c.xfImg];
+      for (var i = 0; i < els.length; i++) {
+        if (els[i]) { els[i].classList.remove("xfade"); els[i].classList.remove("top"); }
+      }
+      if (c.videos.exit) c.videos.exit.classList.add("top");
+    }
+
+    function resetXfImg() {
+      if (!c.xfImg) return;
+      c.xfImg.classList.remove("active");
+      c.xfImg.classList.remove("xfade");
+    }
+
+    // idle → exit: yeni klip üstte 0→1, alttaki 1→0, XFADE_MS sonra alttakini durdur.
+    function crossfadeTo(topEl, underEl, after) {
+      topEl.classList.add("top");
+      topEl.classList.add("xfade");
+      underEl.classList.add("xfade");
+      void topEl.offsetWidth;
+      requestAnimationFrame(function () {
+        topEl.classList.add("active");
+        underEl.classList.remove("active");
+        setTimeout(after, XFADE_MS + 20);
+      });
+    }
+
     function startEnter() {
       ensureMounted();
       setupMedia();
       clearSeqTimer();
       if (c.state === "entering" || c.state === "idling") return;
+      c.seq++;
+      clearXfadeClasses();
+      resetXfImg();
       c.state = "entering";
       c.stage.classList.add("mounted");
 
@@ -248,16 +310,36 @@
 
     function startIdleLoop() {
       clearSeqTimer();
+      var mySeq = ++c.seq;
       c.state = "idling";
       c.stage.classList.add("mounted");
       if (useWebm) {
+        var idle = c.videos.idle;
+        var enter = c.videos.enter;
         try {
-          c.videos.idle.currentTime = 0;
-          setActiveVideo("idle");
-          var p = c.videos.idle.play();
+          idle.currentTime = 0;
+          var p = idle.play();
           if (p && typeof p.catch === "function") p.catch(function () {});
         } catch (_) {}
+        // enter ekranda kalsın; idle'ın ilk karesi hazır olunca idle üste gelsin,
+        // enter bir sonraki karede gizlensin (geçiş efekti yok).
+        whenFirstFrame(idle, function () {
+          if (mySeq !== c.seq || c.state !== "idling") return;
+          idle.classList.add("active");
+          requestAnimationFrame(function () {
+            if (mySeq !== c.seq || c.state !== "idling") return;
+            if (enter) {
+              enter.classList.remove("active");
+              try { enter.pause(); } catch (_) {}
+            }
+            if (c.videos.exit) {
+              c.videos.exit.classList.remove("active");
+              try { c.videos.exit.pause(); } catch (_) {}
+            }
+          });
+        });
       } else if (c.fallbackImg) {
+        resetXfImg();
         restartWebp(ASSETS.idleWebp);
         c.fallbackImg.classList.add("active");
       }
@@ -265,7 +347,9 @@
 
     function startExit() {
       if (c.state !== "entering" && c.state !== "idling") return;
+      var fromIdle = c.state === "idling";
       clearSeqTimer();
+      var mySeq = ++c.seq;
       c.state = "exiting";
       if (reducedMotion) {
         c.fallbackImg.classList.remove("active");
@@ -273,24 +357,63 @@
         return;
       }
       if (useWebm) {
+        var exit = c.videos.exit;
+        var idle = c.videos.idle;
+        var enter = c.videos.enter;
         try {
-          c.videos.exit.currentTime = 0;
-          setActiveVideo("exit");
-          var p = c.videos.exit.play();
+          exit.currentTime = 0;
+          var p = exit.play();
           if (p && typeof p.catch === "function") p.catch(function () { finishHide(); });
         } catch (_) {
           finishHide();
+          return;
+        }
+        var idleShown = fromIdle && idle && idle.classList.contains("active");
+        if (idleShown) {
+          whenFirstFrame(exit, function () {
+            if (mySeq !== c.seq || c.state !== "exiting") return;
+            if (enter) { enter.classList.remove("active"); try { enter.pause(); } catch (_) {} }
+            crossfadeTo(exit, idle, function () {
+              if (mySeq !== c.seq) return;
+              try { idle.pause(); } catch (_) {}
+              idle.classList.remove("xfade");
+              exit.classList.remove("xfade");
+            });
+          });
+        } else {
+          setActiveVideo("exit");
         }
       } else if (c.fallbackImg) {
-        restartWebp(ASSETS.exitWebp);
-        c.fallbackImg.classList.add("active");
+        if (fromIdle && c.xfImg) {
+          var under = c.fallbackImg;
+          if (c.xfImg.getAttribute("src") === ASSETS.exitWebp) {
+            var freshTop = c.xfImg.cloneNode(false);
+            freshTop.removeAttribute("src");
+            c.xfImg.parentNode.replaceChild(freshTop, c.xfImg);
+            c.xfImg = freshTop;
+          }
+          var top = c.xfImg;
+          top.classList.remove("active");
+          top.src = ASSETS.exitWebp;
+          crossfadeTo(top, under, function () {
+            if (mySeq !== c.seq) return;
+            under.classList.remove("xfade");
+            top.classList.remove("xfade");
+          });
+        } else {
+          resetXfImg();
+          restartWebp(ASSETS.exitWebp);
+          c.fallbackImg.classList.add("active");
+        }
         c.seqTimer = setTimeout(finishHide, cfg.exitMs);
       }
     }
 
     function finishHide() {
       clearSeqTimer();
+      c.seq++;
       c.state = "hidden";
+      resetXfImg();
       if (useWebm) {
         setActiveVideo(null);
       } else if (c.fallbackImg) {

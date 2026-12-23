@@ -982,3 +982,21 @@ a.upick:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--navy)}
 .top nav a.nv-home{display:inline-flex;align-items:center;justify-content:center;padding:5px 10px;background:#D9F7E8;color:var(--navy);border-color:var(--navy);box-shadow:3px 3px 0 var(--navy)}
 .top nav a.nv-home:hover{box-shadow:3px 3px 0 var(--navy)}
 .top nav a.nv-home svg{display:block}
+
+/* ===== v36: back icon (one level up) beside all-grades home icon ===== */
+.top nav a.nv-back{display:inline-flex;align-items:center;justify-content:center;padding:5px 10px;background:#E8F0FF;color:var(--navy);border-color:var(--navy);box-shadow:3px 3px 0 var(--navy)}
+.top nav a.nv-back:hover{box-shadow:3px 3px 0 var(--navy)}
+.top nav a.nv-back svg{display:block}
+@media (max-width: 420px) {
+  .top nav:has(.nv-back){gap:5px}
+  .top nav:has(.nv-back) a.nv-home,.top nav:has(.nv-back) a.nv-back{padding:5px 6px}
+  .top nav:has(.nv-back) a.nv-units,.top nav:has(.nv-back) a.nv-games,.top nav:has(.nv-back) a.nv-exams{padding-left:10px;padding-right:10px}
+}
+
+/* WEB-19b: per-unit Unit Pack detail page */
+.udetail{background:#fff;border-radius:var(--r);padding:34px 32px;margin-top:22px;box-shadow:0 6px 0 rgba(20,27,92,.1)}
+.udbtns{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+.udbtns .btn{flex:0 1 250px;min-width:210px;padding:20px 18px;font-size:17px}
+.lvl-high .udetail{border-radius:20px}
+@media (min-width:1100px) and (max-height:700px){.udetail{padding:22px 28px;margin-top:16px}}
+@media (max-width:768px){.udetail{padding:20px 16px;margin-top:14px}.udbtns{flex-direction:column;gap:14px}.udbtns .btn{flex:1 1 auto;min-width:0;width:100%}}
