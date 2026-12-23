@@ -510,3 +510,38 @@ a.ana-marka{margin-bottom:26px}
 
 /* signed-in state on /teachers/: hide the sign-in buttons */
 .si-btns[hidden]{display:none}
+
+/* v22: Unit Pack v2.1 rows (Answer Sheet Blank & Filled as separate buttons) */
+.btns.n5{grid-template-columns:repeat(5,1fr)}
+
+/* ===== v23: coloured 3D top nav (same colours as the former category cards) ===== */
+.top nav a.nv{border:3px solid transparent;color:var(--navy);box-shadow:none;transition:transform .15s,box-shadow .15s}
+.top nav a.nv-units{background:#FFE985}
+.top nav a.nv-games{background:#FFD6CC}
+.top nav a.nv-exams{background:#DCE3FF}
+.top nav a.nv:hover{border-color:var(--navy);color:var(--navy)}
+.top nav a.nv[aria-current]{border-color:var(--navy);color:var(--navy);box-shadow:3px 3px 0 var(--navy)}
+.lvl-high .top nav a.nv[aria-current],.lvl-high .top nav a.nv:hover{color:var(--navy)}
+
+/* ===== v23: ÇYDEM on/off toggle (Grades 5, 6, 7, 9, 10) ===== */
+.set-cyd{display:none}
+.cydem-on .set-cyd{display:block}
+.cydem-on .set-reg{display:none}
+.cydsw{display:flex;align-items:center;gap:10px;margin:10px 0 0 6px}
+.cydsw .sw{position:relative;width:52px;height:28px;padding:0;border:3px solid var(--navy);border-radius:999px;background:#fff;cursor:pointer;flex:none}
+.cydsw .knob{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:var(--navy);transition:transform .18s,background .18s}
+.cydsw .sw[aria-checked="true"]{background:var(--sun)}
+.cydsw .sw[aria-checked="true"] .knob{transform:translateX(24px)}
+.cydsw .sw:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.cydsw .swlbl{font-weight:700;font-size:15px;color:var(--navy);letter-spacing:.02em}
+.grade .sec{margin-top:14px}
+
+/* v23: keep every button comfortably inside the white unit row */
+.unit .btns{padding-right:6px}
+.unit .btn{min-width:0}
+
+/* v23: long unit topics may wrap inside a capped label column so the buttons keep their room */
+.unit .num{max-width:170px}
+.unit .btns.n5{grid-template-columns:1fr .88fr 1.24fr 1.26fr .96fr;gap:10px}
+.unit .btns.n5 .btn{padding-left:10px;padding-right:10px;gap:6px;font-size:13px}
+.unit .btns.n5 .btn svg{width:16px;height:16px}
