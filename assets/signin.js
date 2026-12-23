@@ -117,11 +117,12 @@
     who.className = 'si-who';
     var meta = (session.user && session.user.user_metadata) || {};
     who.textContent = (meta.full_name || meta.name || (session.user && session.user.email) || 'Teacher');
-    who.style.cssText = 'font:600 14px Poppins,sans-serif;color:#1B2266;align-self:center;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
+    who.style.cssText = 'font:600 14px Poppins,sans-serif;color:#1B2266;align-self:center;max-width:175px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
     var out = document.createElement('button');
     out.type = 'button';
     out.className = 'rbtn si-logout';
     out.textContent = 'Log out';
+    out.style.cssText = 'white-space:nowrap;flex-shrink:0';
     out.addEventListener('click', function () {
       out.disabled = true;
       sb.auth.signOut().then(function () { window.location.reload(); }, function () { window.location.reload(); });
@@ -133,27 +134,28 @@
     if (m) m.hidden = true;
   }
 
-  /* Admin: RLS on admin_users returns a row only for admins. Adds an Admin button; redirects once right after a fresh Google sign-in. */
+  /* Admin: RLS on admin_users returns a row only for admins. Shows two entry buttons: Main Menu and Admin Stats. */
   var adminChecked = false;
   function checkAdmin(session) {
     if (!signin || !sb || !session || adminChecked) return;
     adminChecked = true;
-    var fresh = false;
-    try { fresh = sessionStorage.getItem('hb_oauth_teachers') === '1'; sessionStorage.removeItem('hb_oauth_teachers'); } catch (e) {}
-    var q = new URLSearchParams(window.location.search);
-    if (q.get('admin') === '1') fresh = true;
-    try { if (sessionStorage.getItem('hb_admin_skip') === '1') { fresh = false; sessionStorage.removeItem('hb_admin_skip'); } } catch (e) {}
+    try { sessionStorage.removeItem('hb_oauth_teachers'); sessionStorage.removeItem('hb_admin_skip'); } catch (e) {}
     sb.from('admin_users').select('email').limit(1).then(function (r) {
       if (r.error || !r.data || !r.data.length) return;
-      if (fresh) { window.location.replace(window.location.origin + '/admin/'); return; }
       var wrap = signin.querySelector('.si-signed');
       if (!wrap || wrap.querySelector('.si-admin')) return;
+      var home = document.createElement('a');
+      home.className = 'rbtn si-home';
+      home.href = '../';
+      home.textContent = 'Main Menu';
+      home.style.cssText = 'background:#D9F7E8;color:#141B5C;text-decoration:none;white-space:nowrap;flex-shrink:0';
       var a = document.createElement('a');
       a.className = 'rbtn si-admin';
       a.href = '../admin/';
-      a.textContent = 'Admin';
-      a.style.cssText = 'background:#FFC93C;color:#141B5C;text-decoration:none';
+      a.textContent = 'Admin Stats';
+      a.style.cssText = 'background:#FFC93C;color:#141B5C;text-decoration:none;white-space:nowrap;flex-shrink:0';
       var out = wrap.querySelector('.si-logout');
+      wrap.insertBefore(home, out || null);
       wrap.insertBefore(a, out || null);
     }).catch(function () {});
   }

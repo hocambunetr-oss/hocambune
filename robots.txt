@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /register/
-Sitemap: https://hocambune.com/sitemap.xml
+Sitemap: https://ALAN-ADI.example/sitemap.xml
