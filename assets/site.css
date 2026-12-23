@@ -977,3 +977,8 @@ a.upick:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--navy)}
   .card span { font-size: 12px; }
   .page-admin .a-kpis { grid-template-columns: 1fr; }
 }
+
+/* ===== v35: all-grades home icon in top nav (grade pages) ===== */
+.top nav a.nv-home{display:inline-flex;align-items:center;justify-content:center;padding:5px 10px;background:#D9F7E8;color:var(--navy);border-color:var(--navy);box-shadow:3px 3px 0 var(--navy)}
+.top nav a.nv-home:hover{box-shadow:3px 3px 0 var(--navy)}
+.top nav a.nv-home svg{display:block}

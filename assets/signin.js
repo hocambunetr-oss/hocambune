@@ -59,7 +59,7 @@
     if (!sb) { say('Sign-in is not available right now. Please try again later.'); return; }
     busy(true);
     try { if (signin) sessionStorage.setItem('hb_oauth_teachers', '1'); } catch (e) {}
-    sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: TEACHERS } }).then(function (res) {
+    sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: TEACHERS, queryParams: { prompt: 'select_account' } } }).then(function (res) {
       if (res && res.error) { busy(false); say(friendly(res.error)); }
     }).catch(function (err) { busy(false); say(friendly(err)); });
   };
