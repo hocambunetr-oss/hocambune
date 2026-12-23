@@ -568,3 +568,412 @@ a.upick:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--navy)}
 .upick.soon .num strong,.upick.soon .num .topic{opacity:.55}
 .upick.soon .pb{background:#e4e6ef;color:#4a5570}
 .lvl-high .upick .pb{border-radius:10px}
+
+/* ===== v33: phone portrait (≤768px) — desktop/smart board untouched ===== */
+@media (max-width: 768px) {
+  html, body { overflow-x: hidden; }
+  body { -webkit-text-size-adjust: 100%; }
+
+  .top {
+    flex-wrap: wrap;
+    gap: 10px 12px;
+    padding: 12px 16px;
+    max-width: none;
+  }
+  .brand { font-size: 22px; }
+  .top nav {
+    order: 3;
+    flex: 1 1 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .top nav:empty { display: none; }
+  .top nav a,
+  .top nav a.nv {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+  .badge { font-size: 12px; padding: 5px 12px 5px 10px; }
+
+  main,
+  .wrap {
+    max-width: none;
+    padding: 0 16px 40px;
+  }
+  .crumbs { margin: 4px 0 12px; font-size: 12px; word-break: break-word; }
+
+  .foot {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px;
+    max-width: none;
+    justify-content: space-between;
+  }
+  .foot > span { flex: 1 1 220px; line-height: 1.4; }
+  .foot a.ig svg { width: 32px; height: 32px; }
+
+  /* Home */
+  .home {
+    padding: 28px 16px 36px;
+    max-width: none;
+  }
+  .page-home .ana-logo-izle { zoom: .72; }
+  a.ana-marka { margin-bottom: 22px; }
+  .gates {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .gate {
+    min-height: 168px;
+    padding: 24px 22px;
+    border-radius: 28px;
+  }
+  .gate h1 { font-size: 42px; }
+  .gate .ic {
+    width: 72px;
+    height: 72px;
+    top: 18px;
+    right: 18px;
+  }
+  .gate .ic svg { width: 44px; height: 44px; }
+  .gate .go { width: 46px; height: 46px; font-size: 22px; }
+
+  /* Teachers / Students grade picker */
+  .entry-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    margin: 4px 0 18px;
+  }
+  .page-title {
+    font-size: 34px;
+    line-height: 1.05;
+  }
+  .page-title span { font-size: 13px; letter-spacing: .1em; }
+  .signin {
+    flex-wrap: wrap;
+    border-radius: 22px;
+    padding: 14px 16px;
+    gap: 10px;
+    width: 100%;
+  }
+  .signin h2 {
+    font-size: 20px;
+    white-space: normal;
+    margin: 0;
+    width: 100%;
+  }
+  .si-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+  }
+  .gbtn, .rbtn {
+    padding: 11px 16px;
+    font-size: 14px;
+    justify-content: center;
+  }
+  .si-msg {
+    position: static;
+    flex-basis: 100%;
+    white-space: normal;
+    margin: 0;
+    padding: 6px 12px;
+    box-shadow: none;
+  }
+  .lvls {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .lvl {
+    min-height: 0;
+    padding: 22px 18px 24px;
+    border-radius: 28px;
+  }
+  .lvl h2 { font-size: 30px; }
+  .lvl.high h2 { font-size: 28px; }
+  .gnums {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .gnum,
+  .lvl.high .gnum {
+    width: 64px;
+    height: 64px;
+    font-size: 34px;
+    border-radius: 20px;
+  }
+  .lvl.high .gnum,
+  .lvl.high .gnum:hover { font-size: 28px; }
+
+  /* Grade / Games / Exams heroes */
+  .grade .hero,
+  .grade .hero.sm {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 12px;
+    min-height: 0;
+    padding: 20px 18px;
+    border-radius: 24px;
+  }
+  .grade .hero h1,
+  .grade .hero.sm h1 {
+    font-size: 34px;
+    padding: 0;
+    line-height: 1.1;
+  }
+  .grade .hero h1 span,
+  .grade .hero.sm h1 span {
+    font-size: 12px;
+    letter-spacing: .1em;
+    margin-bottom: 6px;
+  }
+  .lvl-high .hero h1,
+  .lvl-high .hero.sm h1 { font-size: 30px; }
+  .grade .hero .face { display: none; }
+  .page-games .hero.sm .cydsw,
+  .cydsw {
+    position: static;
+    transform: none;
+    margin: 10px 0 0;
+    align-self: flex-start;
+    background: #fff;
+    border: 3px solid var(--navy);
+    border-radius: 999px;
+    padding: 3px 14px 3px 5px;
+  }
+  .hero::before,
+  .hero::after { width: 140px; height: 140px; }
+
+  /* Category cards */
+  .cats,
+  .cats.n2,
+  .cats.n3 {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .cat,
+  .cats.n3 .cat {
+    height: auto;
+    min-height: 120px;
+    padding: 18px 20px;
+  }
+  .cat h2,
+  .cats.n3 .cat h2,
+  .cat.g h2 { font-size: 28px; max-width: 100%; }
+  .cat .pose,
+  .cats.n3 .cat .pose { display: none; }
+
+  /* Unit Packs rows */
+  .sec {
+    font-size: 26px;
+    margin: 18px 0 12px;
+  }
+  .lvl-high .sec { font-size: 22px; }
+  .unit {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .unit .num {
+    max-width: none;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .unit .num strong { font-size: 28px; }
+  .lvl-high .unit .num strong { font-size: 22px; }
+  .unit .topic { max-width: none; }
+  .btns,
+  .btns.n3,
+  .btns.n4,
+  .btns.n5,
+  .unit .btns.n5 {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding-right: 0;
+  }
+  .btn,
+  .unit .btns.n5 .btn {
+    white-space: normal;
+    padding: 12px 14px;
+    font-size: 14px;
+    gap: 8px;
+    justify-content: flex-start;
+  }
+  .soonrow { gap: 8px; }
+  .uchip { font-size: 12px; padding: 3px 10px; }
+
+  /* Smart Board Games — 2-col cards */
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .card {
+    min-width: 0;
+    border-radius: 22px;
+  }
+  .card svg {
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    margin: 8px auto 0;
+    aspect-ratio: 200 / 160;
+  }
+  .card span {
+    font-size: 13px;
+    padding: 8px 6px;
+    margin: 6px 8px 10px;
+    line-height: 1.25;
+    white-space: normal;
+  }
+  .card span em {
+    display: inline-block;
+    margin: 4px 0 0;
+    font-size: 10px;
+    padding: 2px 7px;
+  }
+
+  /* Game unit picker */
+  .upicks,
+  .upicks.c3,
+  .upicks.c4,
+  .upicks.c5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .upick {
+    min-width: 0;
+    min-height: 100px;
+    padding: 12px 12px;
+    gap: 8px;
+    box-shadow: 4px 4px 0 var(--navy);
+  }
+  a.upick:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 var(--navy);
+  }
+  .upick .num strong { font-size: 20px; }
+  .upick .num .topic {
+    font-size: 12px;
+    display: block;
+    margin-top: 2px;
+  }
+  .upick .pb { font-size: 11px; padding: 3px 10px; }
+
+  /* Exams */
+  .exgrid,
+  .exgrid.n3,
+  .exgrid.n1 {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .ex {
+    padding: 18px;
+    min-height: 0;
+  }
+  .ex h2 { font-size: 26px; }
+
+  /* Register */
+  .page-register .reg-card {
+    margin: 8px auto 0;
+    padding: 20px 16px 18px;
+    border-radius: 24px;
+    box-shadow: 5px 5px 0 var(--navy);
+    max-width: none;
+  }
+  .page-register .reg-title { font-size: 30px; }
+  .page-register .reg-sub { font-size: 14px; }
+  .page-register .reg-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .page-register .reg-pills { flex-wrap: wrap; }
+  .page-register .reg-field .reg-err {
+    position: static;
+    white-space: normal;
+    margin-top: 2px;
+  }
+  .page-register .gbtn.reg-google {
+    width: 100%;
+    justify-content: center;
+  }
+  .page-register .reg-submit {
+    width: 100%;
+    padding: 12px 20px;
+  }
+
+  /* Admin */
+  .page-admin .a-top {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 16px;
+  }
+  .page-admin .a-actions {
+    margin-left: 0;
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  .page-admin .a-main {
+    width: calc(100% - 32px);
+    padding: 8px 0 24px;
+  }
+  .page-admin .a-card {
+    padding: 24px 18px;
+    border-radius: 24px;
+    box-shadow: 5px 5px 0 var(--navy);
+  }
+  .page-admin .a-card h1 { font-size: 30px; }
+  .page-admin .a-kpis {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .page-admin .a-kpi strong { font-size: 28px; }
+  .page-admin .a-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+  }
+  .page-admin .a-chartpanel,
+  .page-admin .a-recent,
+  .page-admin .a-grid > .a-panel:nth-child(3),
+  .page-admin .a-grid > .a-panel:nth-child(4) {
+    grid-column: auto;
+  }
+  .page-admin .a-head {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .page-admin .a-head h1 { font-size: 24px; }
+  .page-admin .a-row { flex-wrap: wrap; }
+}
+
+@media (max-width: 480px) {
+  .page-home .ana-logo-izle { zoom: .62; }
+  .gate { min-height: 148px; padding: 20px 18px; }
+  .gate h1 { font-size: 36px; }
+  .gnum,
+  .lvl.high .gnum {
+    width: 58px;
+    height: 58px;
+    font-size: 30px;
+  }
+  .lvl.high .gnum,
+  .lvl.high .gnum:hover { font-size: 24px; }
+  .grade .hero h1,
+  .grade .hero.sm h1 { font-size: 30px; }
+  .card span { font-size: 12px; }
+  .page-admin .a-kpis { grid-template-columns: 1fr; }
+}
