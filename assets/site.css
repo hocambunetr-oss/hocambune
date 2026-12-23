@@ -463,7 +463,7 @@ a.ana-marka{margin-bottom:26px}
 .page-register .gbtn.reg-google svg{width:22px;height:22px}
 .page-register .reg-or{display:flex;align-items:center;gap:14px;margin:14px 0 12px;color:#5a6580;font-size:13px;font-weight:600}
 .page-register .reg-or::before,.page-register .reg-or::after{content:"";flex:1;height:2px;background:rgba(20,27,92,.14);border-radius:2px}
-.page-register .reg-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;text-align:left}
+.page-register .reg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 18px;text-align:left}
 .page-register .reg-field{display:flex;flex-direction:column;gap:4px;min-width:0;margin:0;padding:0;border:0}
 .page-register .reg-field label,.page-register .reg-levels legend{font-weight:600;font-size:14px;color:var(--navy);padding:0}
 .page-register .reg-field input[type=text],.page-register .reg-field input[type=email],.page-register .reg-field input[type=password]{width:100%;font:400 15px Poppins,sans-serif;color:var(--ink);background:var(--ivory);border:3px solid var(--navy);border-radius:14px;padding:8px 14px;outline-offset:2px}
