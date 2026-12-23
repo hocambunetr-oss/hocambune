@@ -1,4 +1,5 @@
 User-agent: *
-Disallow: /
-# Draft: remove the Disallow line when the site goes live.
-Sitemap: https://ALAN-ADI.example/sitemap.xml
+Allow: /
+Disallow: /admin/
+Disallow: /register/
+Sitemap: https://hocambune.com/sitemap.xml
