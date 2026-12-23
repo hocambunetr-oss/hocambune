@@ -152,6 +152,71 @@
       load();
     });
   });
+  /* Registered Teachers list (admin-only RPC get_admin_teachers). */
+  var modal = $('m-teachers');
+  var modalReturn = null;
+  var modalSeq = 0;
+  function fmtDateTime(iso) {
+    try {
+      return new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' });
+    } catch (e) { return ''; }
+  }
+  function teachersMsg(text, retry) {
+    $('m-teachers-count').hidden = true;
+    $('t-all-teachers').innerHTML = '<tr><td class="a-empty" colspan="4">' + esc(text) +
+      (retry ? ' <button type="button" class="a-pill" id="m-teachers-retry">Try again</button>' : '') + '</td></tr>';
+    var rb = $('m-teachers-retry');
+    if (rb) rb.addEventListener('click', loadTeachers);
+  }
+  function loadTeachers() {
+    var seq = ++modalSeq;
+    teachersMsg('Loading…', false);
+    if (!sb) { teachersMsg('Could not load teachers.', true); return; }
+    sb.rpc('get_admin_teachers').then(function (r) {
+      if (seq !== modalSeq || modal.hidden) return;
+      if (r.error) { teachersMsg('Could not load teachers.', true); return; }
+      var list = Array.isArray(r.data) ? r.data : [];
+      if (!list.length) { teachersMsg('No registered teachers yet.', false); return; }
+      $('m-teachers-count').textContent = num(list.length) + (list.length === 1 ? ' teacher' : ' teachers');
+      $('m-teachers-count').hidden = false;
+      $('t-all-teachers').innerHTML = list.map(function (x, i) {
+        return '<tr><td class="a-rank">' + (i + 1) + '</td><td class="a-name">' + esc(String(x.full_name || '').trim() || 'Teacher') + '</td><td class="a-name">' + esc(x.email || '—') + '</td><td>' + esc(fmtDateTime(x.created_at)) + '</td></tr>';
+      }).join('');
+    }, function () {
+      if (seq !== modalSeq || modal.hidden) return;
+      teachersMsg('Connection problem.', true);
+    });
+  }
+  function openTeachers() {
+    if (!modal || $('v-dash').hidden) return;
+    modalReturn = document.activeElement;
+    modal.hidden = false;
+    $('m-teachers-close').focus();
+    loadTeachers();
+  }
+  function closeTeachers() {
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    modalSeq++;
+    if (modalReturn && modalReturn.focus) { try { modalReturn.focus(); } catch (e) {} }
+  }
+  if (modal) {
+    $('b-teachers').addEventListener('click', openTeachers);
+    $('m-teachers-close').addEventListener('click', closeTeachers);
+    modal.addEventListener('click', function (ev) { if (ev.target === modal) closeTeachers(); });
+    document.addEventListener('keydown', function (ev) {
+      if (modal.hidden) return;
+      if (ev.key === 'Escape') { ev.preventDefault(); closeTeachers(); }
+      else if (ev.key === 'Tab') {
+        var f = modal.querySelectorAll('button:not([disabled])');
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
+        else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
+      }
+    });
+  }
+
   $('a-refresh').addEventListener('click', load);
   $('a-site').addEventListener('click', function () { try { sessionStorage.setItem('hb_admin_skip', '1'); } catch (e) {} });
 

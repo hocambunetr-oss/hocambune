@@ -10,6 +10,29 @@
   var KEY = cfg.SUPABASE_ANON_KEY || 'sb_publishable_YSfK5xQnVL3G_lSQQOlI0w_dbDTMnVt';
   if (!URL_ || !KEY || !window.fetch) return;
 
+  /* Owner accounts are not counted in site statistics. */
+  function ownerSignedIn() {
+    try {
+      var skip = ['sserkan.ddemir@gmail.com', 'hocambunetr@gmail.com'];
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (!/^sb-.*-auth-token$/.test(k)) continue;
+        var raw = localStorage.getItem(k) || '';
+        if (raw.indexOf('base64-') === 0) {
+          raw = decodeURIComponent(Array.prototype.map.call(atob(raw.slice(7)), function (c) {
+            return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+          }).join(''));
+        }
+        var o = JSON.parse(raw);
+        var u = (o && o.user) || (o && o.currentSession && o.currentSession.user) || null;
+        var em = String((u && u.email) || '').trim().toLowerCase();
+        if (skip.indexOf(em) !== -1) return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+  if (ownerSignedIn()) return;
+
   function role() {
     var p = loc.pathname;
     if (/^\/teachers(\/|$)/.test(p)) return 'teachers';
