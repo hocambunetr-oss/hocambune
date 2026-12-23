@@ -58,6 +58,7 @@
   window.hocambuneGoogleSignIn = function () {
     if (!sb) { say('Sign-in is not available right now. Please try again later.'); return; }
     busy(true);
+    try { if (signin) sessionStorage.setItem('hb_oauth_teachers', '1'); } catch (e) {}
     sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: TEACHERS } }).then(function (res) {
       if (res && res.error) { busy(false); say(friendly(res.error)); }
     }).catch(function (err) { busy(false); say(friendly(err)); });
@@ -132,6 +133,31 @@
     if (m) m.hidden = true;
   }
 
+  /* Admin: RLS on admin_users returns a row only for admins. Adds an Admin button; redirects once right after a fresh Google sign-in. */
+  var adminChecked = false;
+  function checkAdmin(session) {
+    if (!signin || !sb || !session || adminChecked) return;
+    adminChecked = true;
+    var fresh = false;
+    try { fresh = sessionStorage.getItem('hb_oauth_teachers') === '1'; sessionStorage.removeItem('hb_oauth_teachers'); } catch (e) {}
+    var q = new URLSearchParams(window.location.search);
+    if (q.get('admin') === '1') fresh = true;
+    try { if (sessionStorage.getItem('hb_admin_skip') === '1') { fresh = false; sessionStorage.removeItem('hb_admin_skip'); } } catch (e) {}
+    sb.from('admin_users').select('email').limit(1).then(function (r) {
+      if (r.error || !r.data || !r.data.length) return;
+      if (fresh) { window.location.replace(window.location.origin + '/admin/'); return; }
+      var wrap = signin.querySelector('.si-signed');
+      if (!wrap || wrap.querySelector('.si-admin')) return;
+      var a = document.createElement('a');
+      a.className = 'rbtn si-admin';
+      a.href = '../admin/';
+      a.textContent = 'Admin';
+      a.style.cssText = 'background:#FFC93C;color:#141B5C;text-decoration:none';
+      var out = wrap.querySelector('.si-logout');
+      wrap.insertBefore(a, out || null);
+    }).catch(function () {});
+  }
+
   function showSignedOut() {
     if (!signin) return;
     var btns = signin.querySelector('.si-btns:not(.si-signed)');
@@ -157,13 +183,13 @@
     sb.auth.getSession().then(function (res) {
       var session = res && res.data && res.data.session;
       if (uerr && !session) say(uerr);
-      if (!session) return;
+      if (!session) { try { sessionStorage.removeItem('hb_oauth_teachers'); } catch (e) {} return; }
       var meta = session.user.user_metadata || {};
-      return saveProfile(session.user, { terms: meta.accepted_terms === true }).then(function () { showSignedIn(session); });
+      return saveProfile(session.user, { terms: meta.accepted_terms === true }).then(function () { showSignedIn(session); checkAdmin(session); });
     }).catch(function () { if (uerr) say(uerr); });
     sb.auth.onAuthStateChange(function (ev, session) {
       if (ev === 'SIGNED_OUT') showSignedOut();
-      else if (ev === 'SIGNED_IN' && session) showSignedIn(session);
+      else if (ev === 'SIGNED_IN' && session) { showSignedIn(session); checkAdmin(session); }
     });
   } else if (signin) {
     var e2 = urlError();

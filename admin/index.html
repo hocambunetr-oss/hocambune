@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Dashboard · Hocam bu ne?</title>
+<meta name="description" content="Hocam bu ne? admin dashboard.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://ALAN-ADI.example/admin/">
+<link rel="icon" href="../assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/luckiest-guy-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=27">
+<style>
+.page-admin{min-height:100vh;display:flex;flex-direction:column}
+.page-admin .foot{display:none}
+.a-top{display:flex;align-items:center;gap:14px}
+.a-badge{background:var(--coral);color:#fff;font-weight:700;font-size:13px;padding:5px 14px;border-radius:999px;border:2px solid var(--navy);box-shadow:2px 2px 0 var(--navy)}
+.a-badge.big{display:inline-block;margin-bottom:10px}
+.a-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
+.a-actions[hidden]{display:none}
+.a-range{display:inline-flex;background:#fff;border:3px solid var(--navy);border-radius:999px;padding:3px;gap:2px}
+.a-range button{border:0;background:transparent;font:600 13px Poppins,sans-serif;color:var(--navy);padding:5px 13px;border-radius:999px;cursor:pointer}
+.a-range button[aria-pressed="true"]{background:var(--sun)}
+.a-pill{display:inline-flex;align-items:center;border:3px solid var(--navy);background:#fff;color:var(--navy);font:600 13px Poppins,sans-serif;padding:6px 15px;border-radius:999px;cursor:pointer;text-decoration:none;box-shadow:2px 2px 0 var(--navy)}
+.a-pill:hover{background:var(--sun-l)}
+.a-pill.dark{background:var(--navy);color:#fff}
+.a-main{width:min(1200px,calc(100% - 48px));margin:0 auto;padding:10px 0 8px;flex:1;display:flex;flex-direction:column}
+.a-center{flex:1;display:flex;align-items:center;justify-content:center;padding:20px 0}
+.a-center[hidden],.a-dash[hidden]{display:none}
+.a-loading{font-weight:600;color:var(--navy)}
+.a-card{background:#fff;border:3px solid var(--navy);border-radius:32px;box-shadow:8px 8px 0 var(--navy);padding:36px 44px;max-width:480px;width:100%;text-align:center}
+.a-card h1{font-family:"Luckiest Guy";font-weight:400;font-size:40px;color:var(--navy);margin:0 0 8px;letter-spacing:.5px}
+.a-card p{margin:0 0 20px;color:var(--ink)}
+.a-card .gbtn,.a-card .rbtn{justify-content:center}
+.a-row{display:flex;gap:12px;justify-content:center}
+.a-row a{text-decoration:none}
+.a-back{display:block;width:fit-content;margin:18px auto 0;font-weight:600;font-size:14px;color:var(--navy)}
+.a-msg{font-weight:600;color:#b3261e;margin:12px 0 0}
+.a-dash{display:flex;flex-direction:column;gap:10px}
+.a-head{display:flex;align-items:baseline;gap:14px}
+.a-head h1{font-family:"Luckiest Guy";font-weight:400;font-size:28px;color:var(--navy);margin:0;letter-spacing:.5px}
+.a-who{font-weight:600;font-size:13px;color:var(--navy);opacity:.7}
+.a-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.a-kpi{border:3px solid var(--navy);border-radius:22px;box-shadow:4px 4px 0 var(--navy);padding:10px 18px 12px;display:flex;flex-direction:column}
+.a-kpi span{font-weight:700;font-size:13px;color:var(--navy)}
+.a-kpi strong{font-family:"Luckiest Guy";font-weight:400;font-size:34px;line-height:1.1;color:var(--navy)}
+.a-kpi small{font-size:12px;color:var(--navy);opacity:.7}
+.a-kpi.k1{background:var(--sun)}.a-kpi.k2{background:var(--mint)}.a-kpi.k3{background:#FFD2C8}.a-kpi.k4{background:#CFEFFF}
+.a-grid{display:grid;grid-template-columns:1fr 1fr 1fr .9fr;grid-template-rows:auto auto;gap:12px}
+.a-chartpanel{grid-column:1 / 4}
+.a-recent{grid-column:4}
+.a-grid>.a-panel:nth-child(3){grid-column:1 / 3}
+.a-grid>.a-panel:nth-child(4){grid-column:3 / 5}
+.a-panel{background:#fff;border:3px solid var(--navy);border-radius:22px;box-shadow:4px 4px 0 var(--navy);padding:10px 16px 12px;min-width:0}
+.a-ptitle{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.a-ptitle h2{font-family:"Luckiest Guy";font-weight:400;font-size:20px;color:var(--navy);margin:0;letter-spacing:.4px}
+.a-legend{font-size:12px;font-weight:600;color:var(--navy);display:inline-flex;align-items:center;gap:6px;margin-left:auto}
+.a-legend i{width:12px;height:12px;border-radius:4px;display:inline-block;border:2px solid var(--navy)}
+.a-legend i.v,.a-bars i.v{background:var(--sun)}
+.a-legend i.c,.a-bars i.c{background:var(--coral)}
+.a-max{font-size:11px;color:var(--navy);opacity:.6}
+.a-chart{display:flex;align-items:flex-end;gap:6px;height:104px;border-bottom:3px solid var(--navy);padding:0 2px}
+.a-day{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;position:relative}
+.a-bars{display:flex;align-items:flex-end;gap:3px;height:100%;width:100%;justify-content:center}
+.a-bars i{display:block;width:38%;max-width:16px;border:2px solid var(--navy);border-bottom:0;border-radius:6px 6px 0 0;min-height:2px}
+.a-day span{position:absolute;top:100%;font-size:10px;line-height:1.1;text-align:center;color:var(--navy);padding-top:3px}
+.a-chartpanel{padding-bottom:32px}
+.a-list{list-style:none;margin:0;padding:0;font-size:13px}
+.a-list li{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed #d9dbe8;color:var(--navy)}
+.a-list li span{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.a-list time{opacity:.7;white-space:nowrap}
+.a-scroll{max-height:196px;overflow:auto}
+.a-table{width:100%;border-collapse:collapse;font-size:13px;color:var(--navy)}
+.a-table th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;opacity:.6;padding:2px 6px}
+.a-table td{padding:4px 6px;border-top:1px solid #ececf3;vertical-align:top}
+.a-rank{width:22px;opacity:.6}
+.a-num{text-align:right!important;font-weight:700;white-space:nowrap}
+.a-name{overflow-wrap:anywhere}
+.a-name b{display:block}.a-name small{display:block;opacity:.6;font-size:11px}
+.a-empty{text-align:center;opacity:.6;padding:12px!important}
+</style>
+</head>
+<body class="page-admin">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top a-top">
+  <a class="brand" href="../" aria-label="Hocam bu ne? home">Hocam <b>bu ne?</b></a>
+  <span class="a-badge">Admin</span>
+  <div class="a-actions" id="a-bar-actions" hidden>
+    <div class="a-range" role="group" aria-label="Date range">
+      <button type="button" data-days="7" aria-pressed="false">7 Days</button>
+      <button type="button" data-days="30" aria-pressed="true">30 Days</button>
+      <button type="button" data-days="0" aria-pressed="false">All Time</button>
+    </div>
+    <button type="button" class="a-pill" id="a-refresh">Refresh</button>
+    <a class="a-pill" href="../teachers/" id="a-site">Back to Site</a>
+    <button type="button" class="a-pill dark" data-logout>Log out</button>
+  </div>
+</header>
+<main id="main" class="a-main">
+  <section class="a-center" id="v-loading" aria-live="polite"><p class="a-loading">Loading…</p></section>
+
+  <section class="a-center" id="v-signin" hidden>
+    <div class="a-card">
+      <span class="a-badge big">Admin</span>
+      <h1>Admin Sign In</h1>
+      <p>Sign in with the admin Google account to see site statistics.</p>
+      <button class="gbtn" type="button" id="a-google"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h6.2a5.3 5.3 0 0 1-2.3 3.5v2.9h3.7c2.2-2 3.4-5 3.4-8.4z"/><path fill="#34A853" d="M12 24c3.1 0 5.7-1 7.6-2.8l-3.7-2.9c-1 .7-2.4 1.1-3.9 1.1-3 0-5.5-2-6.4-4.7H1.8v3A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.6 14.7a7.2 7.2 0 0 1 0-4.6v-3H1.8a12 12 0 0 0 0 10.6z"/><path fill="#EA4335" d="M12 4.8c1.7 0 3.2.6 4.4 1.7l3.3-3.3A12 12 0 0 0 1.8 7.1l3.8 3C6.5 6.8 9 4.8 12 4.8z"/></svg>Continue with Google</button>
+      <p class="a-msg" id="s-msg" role="status" hidden></p>
+      <a class="a-back" href="../">Back to Home</a>
+    </div>
+  </section>
+
+  <section class="a-center" id="v-denied" hidden>
+    <div class="a-card">
+      <h1>Access Denied</h1>
+      <p>This account (<b id="d-email"></b>) doesn't have admin access.</p>
+      <div class="a-row">
+        <button class="rbtn" type="button" data-logout>Log out</button>
+        <a class="gbtn" href="../">Back to Home</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="a-dash" id="v-dash" hidden>
+    <div class="a-head"><h1>Admin Dashboard</h1><span class="a-who" id="a-who"></span></div>
+    <p class="a-msg" id="a-err" role="status" hidden></p>
+    <div class="a-kpis">
+      <div class="a-kpi k1"><span>Today's Views</span><strong id="k-today">0</strong><small>Since midnight (TR)</small></div>
+      <div class="a-kpi k2"><span>Period Views</span><strong id="k-period">0</strong><small id="k-period-sub">Last 30 days</small></div>
+      <div class="a-kpi k3"><span>File &amp; Game Opens</span><strong id="k-files">0</strong><small id="k-files-sub">Last 30 days</small></div>
+      <div class="a-kpi k4"><span>Registered Teachers</span><strong id="k-teachers">0</strong><small>All time</small></div>
+    </div>
+    <div class="a-grid">
+      <section class="a-panel a-chartpanel" aria-labelledby="h-chart">
+        <div class="a-ptitle"><h2 id="h-chart">Last 14 Days</h2><span class="a-legend"><i class="v"></i>Views <i class="c"></i>File &amp; Game Opens</span><span class="a-max" id="a-chart-max"></span></div>
+        <div class="a-chart" id="a-chart"></div>
+      </section>
+      <section class="a-panel a-recent" aria-labelledby="h-recent">
+        <div class="a-ptitle"><h2 id="h-recent">Recent Teachers</h2></div>
+        <ul class="a-list" id="l-teachers"></ul>
+      </section>
+      <section class="a-panel" aria-labelledby="h-pages">
+        <div class="a-ptitle"><h2 id="h-pages">Top Pages</h2></div>
+        <div class="a-scroll"><table class="a-table"><thead><tr><th>#</th><th>Page</th><th class="a-num">Views</th></tr></thead><tbody id="t-pages"></tbody></table></div>
+      </section>
+      <section class="a-panel" aria-labelledby="h-files">
+        <div class="a-ptitle"><h2 id="h-files">Top Files &amp; Games</h2></div>
+        <div class="a-scroll"><table class="a-table"><thead><tr><th>#</th><th>File / Game</th><th class="a-num">Opens</th></tr></thead><tbody id="t-files"></tbody></table></div>
+      </section>
+    </div>
+  </div>
+</main>
+<footer class="foot"><span>Hocam bu ne? · Original materials. Not affiliated with any official institution.</span><a class="ig" href="https://www.instagram.com/hocambunetr/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true" focusable="false"><defs><radialGradient id="igg" cx=".3" cy="1.05" r="1.25"><stop offset="0" stop-color="#FFDD55"/><stop offset=".12" stop-color="#FFDD55"/><stop offset=".5" stop-color="#FF543E"/><stop offset=".78" stop-color="#C837AB"/><stop offset="1" stop-color="#5B51D8"/></radialGradient></defs><rect x="2" y="2" width="44" height="44" rx="13" fill="url(#igg)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3.4"/><circle cx="24" cy="24" r="6.2" fill="none" stroke="#fff" stroke-width="3.4"/><circle cx="31.6" cy="16.4" r="2.2" fill="#fff"/></svg></a></footer>
+<script src="../assets/auth-config.js?v=27" defer></script>
+<script src="../assets/supabase-js-2.49.1.js?v=27" defer></script>
+<script src="../assets/admin.js?v=27" defer></script>
+</body>
+</html>
