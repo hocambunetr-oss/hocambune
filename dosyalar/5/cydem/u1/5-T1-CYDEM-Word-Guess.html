@@ -220,6 +220,76 @@ body{overflow:hidden;overflow:clip}#stage{contain:layout paint}
 #dots .pb i[style*="width:0%"]{visibility:hidden}
 .port #dots.bar{width:296px;padding:0 12px 0 4px}
 
+
+/* === MOBILE RESPONSIVE OVERRIDE === */
+
+/* ===== Mobile UX trial: phone portrait (unscaled fluid layout; desktop/smartboard untouched) ===== */
+@media (max-width:768px) and (orientation:portrait){
+html,body{position:static!important;width:100%!important;height:auto!important;min-height:100dvh;overflow-x:hidden!important;overflow-y:auto!important;touch-action:pan-y!important;overscroll-behavior:auto}
+#stage,#stage.port{position:relative!important;left:0!important;top:0!important;transform:none!important;width:100%!important;max-width:100%!important;height:auto!important;min-height:100dvh;overflow:visible!important;contain:none!important}
+#stage #ui{position:relative!important;inset:auto!important;width:100%;min-height:100dvh;height:auto!important;padding:10px 10px 8px!important;grid-template-rows:auto auto auto auto!important;gap:10px!important}
+#bg{position:absolute;inset:0;width:100%;height:100%}
+#ov,#fx{position:fixed!important;inset:0!important;overflow-y:auto;overflow-x:hidden;touch-action:pan-y}
+#panelWrap{position:fixed!important;inset:0!important}
+#ov{padding:12px 10px!important;align-items:center}
+header{flex-wrap:wrap!important;gap:6px 8px!important;min-width:0}
+.hr{flex-wrap:wrap!important;max-width:100%;gap:6px!important}
+h1{font-size:34px!important;-webkit-text-stroke-width:5px!important;text-shadow:0 3px 0 var(--navy)!important}
+.sub{font-size:12.5px!important;margin-top:6px!important;white-space:normal!important}
+.pill{height:46px!important;font-size:15px!important;padding:0 12px!important}
+.pill b{font-size:18px!important}
+.btn{min-height:46px!important;font-size:16px!important}
+header .btn{min-height:46px!important;min-width:46px!important}
+.btn.teach,.teach{font-size:14px!important}
+main{min-width:0;min-height:0}
+.card{min-width:0;max-width:100%}
+footer{font-size:13px!important;flex-wrap:wrap;gap:4px 8px}
+footer .hmark{font-size:16px!important}
+.big{width:100%!important;max-width:100%!important;padding:18px 14px 20px!important;margin:auto}
+.big h2{font-size:44px!important;-webkit-text-stroke-width:7px!important}
+.big p{font-size:17px!important}
+.big .btn.xl,.big .btn{min-height:52px!important;font-size:19px!important}
+.panel{width:100%!important;max-width:100%!important;height:100%!important;overflow-y:auto!important;padding:12px 14px!important}
+.panel .btn,.panel .jb,.panel .qb,.panel .seg{min-height:46px!important}
+.panel h4{font-size:13px!important}
+.pnote{font-size:13px!important}
+#rules span,#instr{font-size:13.5px!important;white-space:normal!important;text-align:center}
+}
+@media (max-width:480px) and (orientation:portrait){
+h1{font-size:32px!important}
+#stage #ui{padding:8px 8px 6px!important}
+}
+@media (max-width:768px) and (orientation:portrait){
+.panel .btn,.panel .pg .btn{white-space:normal!important;font-size:15px!important;line-height:1.15!important;padding:4px 8px!important;text-align:center}
+}
+
+@media (max-width:768px) and (orientation:portrait){
+.port main{grid-template-columns:1fr!important;grid-template-rows:auto auto!important;gap:12px!important;margin-bottom:4px}
+.port #side{padding:10px 12px!important;gap:12px!important}
+.port #phone{width:84px!important;height:126px!important}
+.port #sidec{flex:1;min-width:0;gap:10px!important}
+.port #dots.bar,.port #dots{width:100%!important;max-width:300px}
+#hearts{gap:4px!important;flex-wrap:nowrap}
+#hearts svg{width:34px!important;height:31px!important}
+.port #play{padding:14px 10px 12px!important;gap:10px!important}
+.port .clue{padding:14px 10px 10px!important}
+.clue p,.port .clue p{font-size:19px!important;line-height:1.35!important}
+.cbtns .btn{min-height:48px!important;font-size:16px!important;justify-content:center!important}
+#slots{flex-wrap:wrap!important;height:auto!important;min-height:64px;gap:6px!important;padding:4px 0}
+#slots .slot{width:clamp(34px,10.5vw,52px)!important;height:clamp(44px,13vw,66px)!important;font-size:clamp(22px,6.6vw,30px)!important}
+#status{gap:8px!important}
+#fb{font-size:16px!important;min-height:46px!important;padding:4px 10px!important;flex-wrap:wrap}
+#fb.win{font-size:22px!important}
+#status .btn{min-height:48px!important;font-size:16px!important}
+#kb{width:100%;gap:6px!important;margin-top:6px!important}
+.kr{width:100%;gap:5px!important}
+.key,.port .key{flex:1 1 0;width:auto!important;min-width:0;max-width:52px;height:50px!important;font-size:19px!important;border-radius:11px!important;border-width:2.5px!important}
+}
+@media (max-width:480px) and (orientation:portrait){
+.key,.port .key{height:48px!important;font-size:18px!important}
+}
+
+/* === END MOBILE RESPONSIVE OVERRIDE === */
 </style>
 </head>
 <body>
