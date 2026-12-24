@@ -34,11 +34,15 @@
     if (!sb || !user) return Promise.resolve();
     extra = extra || {};
     var meta = user.user_metadata || {};
-    return sb.from('teacher_profiles').select('id').eq('id', user.id).maybeSingle().then(function (r) {
+    return sb.from('teacher_profiles').select('id,is_revoked').eq('id', user.id).maybeSingle().then(function (r) {
       if (r.error) return r;
       if (r.data) {
+        if (r.data.is_revoked === true) return { revoked: true };
         var patch = {};
         if (extra.full_name) patch.full_name = extra.full_name;
+        if (extra.city) patch.city = extra.city;
+        if (extra.country) patch.country = extra.country;
+        if (extra.school_name) patch.school_name = extra.school_name;
         if (extra.levels && extra.levels.length) patch.school_levels = extra.levels;
         if (extra.terms) patch.accepted_terms_at = new Date().toISOString();
         if (!Object.keys(patch).length) return r;
@@ -50,6 +54,10 @@
         school_levels: (extra.levels && extra.levels.length) ? extra.levels : (Array.isArray(meta.school_levels) ? meta.school_levels : [])
       };
       if (extra.terms) row.accepted_terms_at = new Date().toISOString();
+      var city = extra.city || meta.city, country = extra.country || meta.country, school = extra.school_name || meta.school_name;
+      if (city) row.city = String(city).trim();
+      if (country) row.country = String(country).trim();
+      if (school) row.school_name = String(school).trim();
       return sb.from('teacher_profiles').insert(row);
     }).catch(function () { /* profile save must never block sign-in */ });
   }
@@ -78,6 +86,13 @@
     }
     return p.then(function () { clearAuthStorage(); }, function () { clearAuthStorage(); });
   }
+  /* Canceled membership: sign out locally and show an inline message. */
+  var REVOKED_MSG = 'Your teacher membership has been canceled.';
+  function isRevoked(res) { return !!(res && res.revoked === true); }
+  function rejectRevoked() {
+    return signOutSafely().then(function () { showSignedOut(); busy(false); say(REVOKED_MSG); });
+  }
+
   /* Google: used by register.js (data-auth) and by the teachers page button (data-signin). */
   window.hocambuneGoogleSignIn = function () {
     if (!sb) { say('Sign-in is not available right now. Please try again later.'); return; }
@@ -91,12 +106,20 @@
   /* Email/Password registration: called by register.js after its field validation. */
   window.hocambuneRegister = function (data) {
     if (!sb) { say('Registration is not available right now. Please try again later.'); return; }
+    data = data || {};
+    data.full_name = String(data.full_name || '').trim();
+    data.city = String(data.city || '').trim();
+    data.country = String(data.country || '').trim();
+    data.school_name = String(data.school_name || '').trim();
+    if (!data.full_name || !data.city || !data.country || !data.school_name) {
+      say('Please fill in your full name, country, city and school name.'); return;
+    }
     busy(true);
     sb.auth.signUp({
       email: data.email,
       password: data.password,
       options: {
-        data: { full_name: data.full_name, school_levels: data.levels, accepted_terms: true },
+        data: { full_name: data.full_name, school_levels: data.levels, accepted_terms: true, city: data.city, country: data.country, school_name: data.school_name },
         emailRedirectTo: 'https://hocambune.com/teachers/'
       }
     }).then(function (res) {
@@ -106,7 +129,8 @@
         busy(false); say('This email is already registered. Please sign in.'); return;
       }
       if (d.session && d.user) {
-        return saveProfile(d.user, { full_name: data.full_name, levels: data.levels, terms: true }).then(function () {
+        return saveProfile(d.user, { full_name: data.full_name, levels: data.levels, terms: true, city: data.city, country: data.country, school_name: data.school_name }).then(function (r) {
+          if (isRevoked(r)) return rejectRevoked();
           window.location.href = TEACHERS;
         });
       }
@@ -211,11 +235,19 @@
       if (uerr && !session) say(uerr);
       if (!session) { try { sessionStorage.removeItem('hb_oauth_teachers'); } catch (e) {} return; }
       var meta = session.user.user_metadata || {};
-      return saveProfile(session.user, { terms: meta.accepted_terms === true }).then(function () { showSignedIn(session); checkAdmin(session); });
+      return saveProfile(session.user, { terms: meta.accepted_terms === true, city: meta.city, country: meta.country, school_name: meta.school_name }).then(function (r) {
+        if (isRevoked(r)) return rejectRevoked();
+        showSignedIn(session); checkAdmin(session);
+      });
     }).catch(function () { if (uerr) say(uerr); });
     sb.auth.onAuthStateChange(function (ev, session) {
       if (ev === 'SIGNED_OUT') showSignedOut();
-      else if (ev === 'SIGNED_IN' && session) { showSignedIn(session); checkAdmin(session); }
+      else if (ev === 'SIGNED_IN' && session) {
+        sb.from('teacher_profiles').select('is_revoked').eq('id', session.user.id).maybeSingle().then(function (r) {
+          if (r && r.data && r.data.is_revoked === true) { rejectRevoked(); return; }
+          showSignedIn(session); checkAdmin(session);
+        }, function () { showSignedIn(session); checkAdmin(session); });
+      }
     });
   } else if (signin) {
     var e2 = urlError();

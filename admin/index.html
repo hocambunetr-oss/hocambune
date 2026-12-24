@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/luckiest-guy-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=38">
+<link rel="stylesheet" href="../assets/site.css?v=41">
 <style>
 .page-admin{min-height:100vh;display:flex;flex-direction:column}
 .page-admin .foot{display:none}
@@ -85,7 +85,7 @@ button.a-kpi-btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(-
 button.a-kpi-btn:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 .a-modal{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(20,28,70,.45)}
 .a-modal[hidden]{display:none}
-.a-modal-card{background:#fff;border:3px solid var(--navy);border-radius:28px;box-shadow:8px 8px 0 var(--navy);padding:18px 24px 20px;width:min(760px,100%);max-height:calc(100vh - 48px);display:flex;flex-direction:column}
+.a-modal-card{background:#fff;border:3px solid var(--navy);border-radius:28px;box-shadow:8px 8px 0 var(--navy);padding:18px 24px 20px;width:min(1080px,100%);max-height:calc(100vh - 48px);display:flex;flex-direction:column}
 .a-modal-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
 .a-modal-head h2{font-family:"Luckiest Guy";font-weight:400;font-size:24px;color:var(--navy);margin:0;letter-spacing:.4px}
 .a-count{background:#CFEFFF;border:2px solid var(--navy);border-radius:999px;padding:1px 12px;font-weight:700;font-size:13px;color:var(--navy)}
@@ -95,6 +95,22 @@ button.a-kpi-btn:focus-visible{outline:3px solid var(--coral);outline-offset:3px
 .a-modal .a-table{font-size:14px}
 .a-modal .a-table th{position:sticky;top:0;background:#fff;opacity:1;color:var(--navy)}
 .a-modal .a-table th{opacity:.6}
+.a-modal .a-table td{vertical-align:middle}
+.a-act{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.a-cancel{display:inline-flex;align-items:center;border:3px solid var(--navy);background:#FF6F59;color:#fff;font:700 13px Poppins,sans-serif;padding:4px 14px;border-radius:999px;cursor:pointer;box-shadow:2px 2px 0 var(--navy)}
+.a-cancel:hover{background:#f25a43}
+.a-cancel[disabled],.a-restore[disabled]{opacity:.55;cursor:default}
+.a-restore{display:inline-flex;align-items:center;border:3px solid var(--navy);background:#D9F7E8;color:var(--navy);font:700 13px Poppins,sans-serif;padding:4px 14px;border-radius:999px;cursor:pointer;box-shadow:2px 2px 0 var(--navy)}
+.a-badge-canceled{display:inline-flex;align-items:center;border:2px solid #9aa1b8;background:#f1f2f7;color:#5a6580;font:600 12px Poppins,sans-serif;padding:2px 10px;border-radius:999px}
+tr.a-revoked td{color:#8a91a8}
+.a-kpis{grid-template-columns:repeat(5,1fr)}
+.a-kpi.k5{background:#FFF3C4}
+.a-stars{color:#F2B705;letter-spacing:1px;white-space:nowrap;font-size:16px;-webkit-text-stroke:.6px var(--navy)}
+.a-fb-table td.a-fb-msg{white-space:pre-wrap;word-break:break-word;min-width:240px;max-width:460px}
+.a-fb-table td{vertical-align:top}
+.a-fb-from b{display:block}
+.a-fb-from small{color:#5a6580}
+@media (max-width:768px){.a-kpis{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body class="page-admin">
@@ -146,6 +162,7 @@ button.a-kpi-btn:focus-visible{outline:3px solid var(--coral);outline-offset:3px
       <div class="a-kpi k2"><span>Period Views</span><strong id="k-period">0</strong><small id="k-period-sub">Last 30 days</small></div>
       <div class="a-kpi k3"><span>File &amp; Game Opens</span><strong id="k-files">0</strong><small id="k-files-sub">Last 30 days</small></div>
       <button type="button" class="a-kpi k4 a-kpi-btn" id="b-teachers" aria-haspopup="dialog" aria-controls="m-teachers"><span>Registered Teachers</span><strong id="k-teachers">0</strong><small>All time</small></button>
+      <button type="button" class="a-kpi k5 a-kpi-btn" id="b-feedback" aria-haspopup="dialog" aria-controls="m-feedback"><span>Suggestions</span><strong id="k-feedback">0</strong><small id="k-feedback-sub">All time</small></button>
     </div>
     <div class="a-grid">
       <section class="a-panel a-chartpanel" aria-labelledby="h-chart">
@@ -169,14 +186,20 @@ button.a-kpi-btn:focus-visible{outline:3px solid var(--coral);outline-offset:3px
   <div class="a-modal" id="m-teachers" role="dialog" aria-modal="true" aria-labelledby="h-teachers" hidden>
     <div class="a-modal-card">
       <div class="a-modal-head"><h2 id="h-teachers">Registered Teachers</h2><span class="a-count" id="m-teachers-count" hidden></span><button type="button" class="a-pill" id="m-teachers-close">Close</button></div>
-      <div class="a-modal-scroll"><table class="a-table"><thead><tr><th>#</th><th>Name</th><th>Email</th><th>Registered</th></tr></thead><tbody id="t-all-teachers"></tbody></table></div>
+      <div class="a-modal-scroll"><table class="a-table"><thead><tr><th>#</th><th>Name</th><th>Email</th><th>Country</th><th>City</th><th>School</th><th>Registered</th><th>Action</th></tr></thead><tbody id="t-all-teachers"></tbody></table></div>
+    </div>
+  </div>
+  <div class="a-modal" id="m-feedback" role="dialog" aria-modal="true" aria-labelledby="h-feedback" hidden>
+    <div class="a-modal-card">
+      <div class="a-modal-head"><h2 id="h-feedback">Suggestions</h2><span class="a-count" id="m-feedback-count" hidden></span><button type="button" class="a-pill" id="m-feedback-close">Close</button></div>
+      <div class="a-modal-scroll"><table class="a-table a-fb-table"><thead><tr><th>#</th><th>Date</th><th>From</th><th>Rating</th><th>Page</th><th>Message</th><th>Action</th></tr></thead><tbody id="t-feedback"></tbody></table></div>
     </div>
   </div>
 </main>
-<footer class="foot"><span>Hocam bu ne? · Original materials. Not affiliated with any official institution.</span><a class="ig" href="https://www.instagram.com/hocambunetr/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true" focusable="false"><defs><radialGradient id="igg" cx=".3" cy="1.05" r="1.25"><stop offset="0" stop-color="#FFDD55"/><stop offset=".12" stop-color="#FFDD55"/><stop offset=".5" stop-color="#FF543E"/><stop offset=".78" stop-color="#C837AB"/><stop offset="1" stop-color="#5B51D8"/></radialGradient></defs><rect x="2" y="2" width="44" height="44" rx="13" fill="url(#igg)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3.4"/><circle cx="24" cy="24" r="6.2" fill="none" stroke="#fff" stroke-width="3.4"/><circle cx="31.6" cy="16.4" r="2.2" fill="#fff"/></svg></a></footer>
+<footer class="foot"><span>Hocam bu ne? · Original materials. Not affiliated with any official institution.</span><span class="foot-actions"><a class="ig" href="https://www.instagram.com/hocambunetr/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true" focusable="false"><defs><radialGradient id="igg" cx=".3" cy="1.05" r="1.25"><stop offset="0" stop-color="#FFDD55"/><stop offset=".12" stop-color="#FFDD55"/><stop offset=".5" stop-color="#FF543E"/><stop offset=".78" stop-color="#C837AB"/><stop offset="1" stop-color="#5B51D8"/></radialGradient></defs><rect x="2" y="2" width="44" height="44" rx="13" fill="url(#igg)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3.4"/><circle cx="24" cy="24" r="6.2" fill="none" stroke="#fff" stroke-width="3.4"/><circle cx="31.6" cy="16.4" r="2.2" fill="#fff"/></svg></a></span></footer>
 <script src="../assets/auth-config.js?v=28" defer></script>
 <script src="../assets/supabase-js-2.49.1.js?v=28" defer></script>
-<script src="../assets/admin.js?v=40" defer></script>
+<script src="../assets/admin.js?v=42" defer></script>
 <script defer src="../assets/hocambune-idle-teachers.js?v=38" data-idle-ms="5000" data-serkan-base="../assets/idle-serkan" data-selenay-base="../assets/idle-selenay"></script>
 </body>
 </html>

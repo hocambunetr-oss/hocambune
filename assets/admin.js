@@ -43,6 +43,7 @@
     $('k-period').textContent = num(t.period_views);
     $('k-files').textContent = num(t.period_file_clicks);
     $('k-teachers').textContent = num(t.registered_teachers);
+    if ($('k-feedback')) $('k-feedback').textContent = num(t.feedback_count || 0);
     $('k-period-sub').textContent = days === 7 ? 'Last 7 days' : days === 30 ? 'Last 30 days' : 'All time';
     $('k-files-sub').textContent = $('k-period-sub').textContent + ' · ' + num(t.all_time_file_clicks) + ' all time';
     $('a-who').textContent = d.admin_email || '';
@@ -163,10 +164,51 @@
   }
   function teachersMsg(text, retry) {
     $('m-teachers-count').hidden = true;
-    $('t-all-teachers').innerHTML = '<tr><td class="a-empty" colspan="4">' + esc(text) +
+    $('t-all-teachers').innerHTML = '<tr><td class="a-empty" colspan="8">' + esc(text) +
       (retry ? ' <button type="button" class="a-pill" id="m-teachers-retry">Try again</button>' : '') + '</td></tr>';
     var rb = $('m-teachers-retry');
     if (rb) rb.addEventListener('click', loadTeachers);
+  }
+  var teacherRows = [];
+  var toggleBusy = false;
+  function renderTeachers() {
+    var list = teacherRows;
+    var active = list.filter(function (x) { return x.is_revoked !== true; }).length;
+    $('m-teachers-count').textContent = num(active) + (active === 1 ? ' teacher' : ' teachers');
+    $('m-teachers-count').hidden = false;
+    $('t-all-teachers').innerHTML = list.map(function (x, i) {
+      var rev = x.is_revoked === true;
+      var nm = String(x.full_name || '').trim() || 'Teacher';
+      var act = rev
+        ? '<span class="a-badge-canceled">Canceled</span><button type="button" class="a-restore" data-revoke="0" data-id="' + esc(x.id) + '">Restore</button>'
+        : '<button type="button" class="a-cancel" data-revoke="1" data-id="' + esc(x.id) + '">Cancel</button>';
+      return '<tr' + (rev ? ' class="a-revoked"' : '') + '><td class="a-rank">' + (i + 1) + '</td><td class="a-name">' + esc(nm) + '</td><td class="a-name">' + esc(x.email || '—') + '</td>' +
+        '<td>' + esc(x.country || '—') + '</td><td>' + esc(x.city || '—') + '</td><td>' + esc(x.school_name || '—') + '</td>' +
+        '<td>' + esc(fmtDateTime(x.created_at)) + '</td><td><span class="a-act">' + act + '</span></td></tr>';
+    }).join('');
+  }
+  function refreshStats() {
+    sb.rpc('get_admin_stats', { days: days }).then(function (r) {
+      if (!r.error && r.data) render(r.data);
+    }, function () {});
+  }
+  function setRevoked(id, revoked, btn) {
+    if (toggleBusy || !sb) return;
+    var row = teacherRows.filter(function (x) { return x.id === id; })[0] || {};
+    var who = String(row.full_name || '').trim() || row.email || 'this teacher';
+    if (revoked && !window.confirm('Cancel membership for ' + who + '?')) return;
+    toggleBusy = true;
+    if (btn) btn.disabled = true;
+    sb.rpc('set_teacher_revoked', { p_user_id: id, p_revoked: revoked }).then(function (r) {
+      toggleBusy = false;
+      if (r.error) { if (btn) btn.disabled = false; window.alert('Could not update membership. Please try again.'); return; }
+      refreshStats();
+      loadTeachers();
+    }, function () {
+      toggleBusy = false;
+      if (btn) btn.disabled = false;
+      window.alert('Connection problem. Please try again.');
+    });
   }
   function loadTeachers() {
     var seq = ++modalSeq;
@@ -179,9 +221,8 @@
       if (!list.length) { teachersMsg('No registered teachers yet.', false); return; }
       $('m-teachers-count').textContent = num(list.length) + (list.length === 1 ? ' teacher' : ' teachers');
       $('m-teachers-count').hidden = false;
-      $('t-all-teachers').innerHTML = list.map(function (x, i) {
-        return '<tr><td class="a-rank">' + (i + 1) + '</td><td class="a-name">' + esc(String(x.full_name || '').trim() || 'Teacher') + '</td><td class="a-name">' + esc(x.email || '—') + '</td><td>' + esc(fmtDateTime(x.created_at)) + '</td></tr>';
-      }).join('');
+      teacherRows = list;
+      renderTeachers();
     }, function () {
       if (seq !== modalSeq || modal.hidden) return;
       teachersMsg('Connection problem.', true);
@@ -201,6 +242,11 @@
     if (modalReturn && modalReturn.focus) { try { modalReturn.focus(); } catch (e) {} }
   }
   if (modal) {
+    $('t-all-teachers').addEventListener('click', function (ev) {
+      var b = ev.target.closest && ev.target.closest('button[data-revoke]');
+      if (!b) return;
+      setRevoked(b.getAttribute('data-id'), b.getAttribute('data-revoke') === '1', b);
+    });
     $('b-teachers').addEventListener('click', openTeachers);
     $('m-teachers-close').addEventListener('click', closeTeachers);
     modal.addEventListener('click', function (ev) { if (ev.target === modal) closeTeachers(); });
@@ -209,6 +255,104 @@
       if (ev.key === 'Escape') { ev.preventDefault(); closeTeachers(); }
       else if (ev.key === 'Tab') {
         var f = modal.querySelectorAll('button:not([disabled])');
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
+        else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
+      }
+    });
+  }
+
+
+  /* Suggestions (admin-only RPCs get_admin_feedback / delete_admin_feedback). */
+  var fmodal = $('m-feedback');
+  var fReturn = null;
+  var fSeq = 0;
+  var fBusy = false;
+  function feedbackMsg(text, retry) {
+    $('m-feedback-count').hidden = true;
+    $('t-feedback').innerHTML = '<tr><td class="a-empty" colspan="7">' + esc(text) +
+      (retry ? ' <button type="button" class="a-pill" id="m-feedback-retry">Try again</button>' : '') + '</td></tr>';
+    var rb = $('m-feedback-retry');
+    if (rb) rb.addEventListener('click', loadFeedback);
+  }
+  function stars(n) {
+    n = parseInt(n, 10);
+    if (!(n >= 1 && n <= 5)) return '—';
+    var out = '';
+    for (var i = 1; i <= 5; i++) out += i <= n ? '★' : '☆';
+    return '<span class="a-stars" role="img" aria-label="' + n + ' of 5 stars">' + out + '</span>';
+  }
+  function renderFeedback(list) {
+    $('m-feedback-count').textContent = num(list.length) + (list.length === 1 ? ' suggestion' : ' suggestions');
+    $('m-feedback-count').hidden = false;
+    $('t-feedback').innerHTML = list.map(function (x, i) {
+      var nm = String(x.name || '').trim(), em = String(x.email || '').trim();
+      var from = (nm || em) ? '<span class="a-fb-from">' + (nm ? '<b>' + esc(nm) + '</b>' : '') + (em ? '<small>' + esc(em) + '</small>' : '') + '</span>' : 'Anonymous';
+      return '<tr><td class="a-rank">' + (i + 1) + '</td><td>' + esc(fmtDateTime(x.created_at)) + '</td><td>' + from + '</td>' +
+        '<td>' + stars(x.rating) + '</td><td>' + esc(x.page_path || '—') + '</td><td class="a-fb-msg">' + esc(x.message || '') + '</td>' +
+        '<td><button type="button" class="a-cancel" data-fbdel="' + esc(x.id) + '">Delete</button></td></tr>';
+    }).join('');
+  }
+  function loadFeedback() {
+    var seq = ++fSeq;
+    feedbackMsg('Loading…', false);
+    if (!sb) { feedbackMsg('Could not load suggestions.', true); return; }
+    sb.rpc('get_admin_feedback').then(function (r) {
+      if (seq !== fSeq || fmodal.hidden) return;
+      if (r.error) { feedbackMsg('Could not load suggestions.', true); return; }
+      var list = Array.isArray(r.data) ? r.data : [];
+      $('k-feedback').textContent = num(list.length);
+      if (!list.length) { feedbackMsg('No suggestions yet.', false); return; }
+      renderFeedback(list);
+    }, function () {
+      if (seq !== fSeq || fmodal.hidden) return;
+      feedbackMsg('Connection problem.', true);
+    });
+  }
+  function deleteFeedback(id, btn) {
+    if (fBusy || !sb) return;
+    if (!window.confirm('Delete this suggestion?')) return;
+    fBusy = true;
+    if (btn) btn.disabled = true;
+    sb.rpc('delete_admin_feedback', { p_id: id }).then(function (r) {
+      fBusy = false;
+      if (r.error) { if (btn) btn.disabled = false; window.alert('Could not delete. Please try again.'); return; }
+      refreshStats();
+      loadFeedback();
+    }, function () {
+      fBusy = false;
+      if (btn) btn.disabled = false;
+      window.alert('Connection problem. Please try again.');
+    });
+  }
+  function openFeedback() {
+    if (!fmodal || $('v-dash').hidden) return;
+    fReturn = document.activeElement;
+    fmodal.hidden = false;
+    $('m-feedback-close').focus();
+    loadFeedback();
+  }
+  function closeFeedback() {
+    if (!fmodal || fmodal.hidden) return;
+    fmodal.hidden = true;
+    fSeq++;
+    if (fReturn && fReturn.focus) { try { fReturn.focus(); } catch (e) {} }
+  }
+  if (fmodal) {
+    $('t-feedback').addEventListener('click', function (ev) {
+      var b = ev.target.closest && ev.target.closest('button[data-fbdel]');
+      if (!b) return;
+      deleteFeedback(b.getAttribute('data-fbdel'), b);
+    });
+    $('b-feedback').addEventListener('click', openFeedback);
+    $('m-feedback-close').addEventListener('click', closeFeedback);
+    fmodal.addEventListener('click', function (ev) { if (ev.target === fmodal) closeFeedback(); });
+    document.addEventListener('keydown', function (ev) {
+      if (fmodal.hidden) return;
+      if (ev.key === 'Escape') { ev.preventDefault(); closeFeedback(); }
+      else if (ev.key === 'Tab') {
+        var f = fmodal.querySelectorAll('button:not([disabled])');
         if (!f.length) return;
         var first = f[0], last = f[f.length - 1];
         if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
