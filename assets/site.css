@@ -1193,3 +1193,19 @@ a.wx-tbl:active{transform:translate(1px,2px);box-shadow:1px 1px 0 var(--navy)}
 .wx-r22 .wx-mx .wx-q{width:13px;height:13px;font-size:9px;border-radius:4px}
 .wx-r22 .wx-mx thead th{padding-top:3px;padding-bottom:3px}
 .wx-r22 .wx-mx .wx-tot td,.wx-r22 .wx-tot td{padding-top:2px;padding-bottom:2px}
+
+/* WEB-38: 9 Smart Board Games — desktop 5 + 4 (bottom row centered); mobile keeps the 2-column grid */
+@media (min-width:769px){
+.page-games .grid{display:flex;flex-wrap:wrap;justify-content:center}
+.page-games .grid>.card,.page-games .grid>.gslot>.card{flex:0 0 calc((100% - 4 * 22px) / 5);min-width:0}
+}
+@media (min-width:769px) and (max-width:1099px){
+.page-games .grid>.card,.page-games .grid>.gslot>.card{flex-basis:calc((100% - 4 * 14px) / 5)}
+}
+@media (min-width:1100px) and (max-height:700px){
+.page-games .grid>.card,.page-games .grid>.gslot>.card{flex-basis:calc((100% - 4 * 12px) / 5)}
+}
+/* WEB-38: keep the card label + badge on one line in the narrower 5-column cards */
+@media (min-width:769px){
+.page-games .grid .card span{margin-left:6px;margin-right:6px;padding-left:4px;padding-right:4px;white-space:nowrap}
+}
