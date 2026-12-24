@@ -2,7 +2,7 @@
  * hocambune-idle-teachers.js (v31)
  * Tek 5 sn bekleme yöneticisi: Serkan Hoca (sol kenar) veya Selenay Hoca (sağ kenar),
  * her beklemede rastgele biri, aynı anda ikisi değil. Shadow DOM, bağımlılıksız.
- * Kullanım: <script defer src=".../hocambune-idle-teachers.js" data-idle-ms="5000"
+ * Kullanım: <script defer src=".../hocambune-idle-teachers.js" data-idle-ms="10000"
  *   data-serkan-base=".../assets/idle-serkan" data-selenay-base=".../assets/idle-selenay"></script>
  * Test: window.HocambuneIdleTeachers.trigger('serkan' | 'selenay'), .dismiss(), .getActive()
  */
@@ -25,8 +25,8 @@
     return b;
   }
 
-  var idleMs = parseInt((scriptEl && scriptEl.getAttribute("data-idle-ms")) || "5000", 10);
-  if (!Number.isFinite(idleMs) || idleMs < 500) idleMs = 5000;
+  var idleMs = parseInt((scriptEl && scriptEl.getAttribute("data-idle-ms")) || "10000", 10);
+  if (!Number.isFinite(idleMs) || idleMs < 500) idleMs = 10000;
 
   var reducedMotion =
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
