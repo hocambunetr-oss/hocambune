@@ -1,0 +1,95 @@
+/* hocambune WEB-35: Written Exam v4 (exams pages) */
+(function () {
+  var KEY = "hocambune_cydem";
+  var tip = document.getElementById("wx-tip");
+  function views() { return [].slice.call(document.querySelectorAll(".wx-view")); }
+  function active() { return views().filter(function (v) { return !v.hidden; })[0]; }
+  function cydOn() { try { return localStorage.getItem(KEY) === "1"; } catch (e) { return false; } }
+
+  function select(v, s) {
+    v.querySelectorAll(".wx-sp").forEach(function (b) {
+      var on = +b.dataset.s === s; b.classList.toggle("active", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    v.querySelectorAll("[data-s]").forEach(function (c) {
+      if (c.classList.contains("wx-sp")) return;
+      c.classList.toggle("on", +c.dataset.s === s);
+    });
+    var btn = v.querySelector('.wx-sp[data-s="' + s + '"]');
+    var q = btn ? btn.dataset.q : "";
+    v.querySelector(".wx-smt").textContent = "Scenario " + s + " · " + v.dataset.label;
+    v.querySelector(".wx-smm").textContent = q + " Qs";
+  }
+
+  function terms(v) {
+    var t = v.querySelector('.wx-segb[data-term].active').dataset.term;
+    var x = v.querySelector('.wx-segb[data-exam].active').dataset.exam;
+    var ok = t === "1" && x === "2";
+    v.classList.toggle("wx-na", !ok);
+    v.querySelector(".wx-scroll").hidden = !ok;
+    v.querySelector(".wx-cap").style.visibility = ok ? "" : "hidden";
+    v.querySelector(".wx-soon").hidden = ok;
+    v.querySelector(".wx-sgrid").hidden = !ok;
+    v.querySelector(".wx-sempty").hidden = ok;
+    v.querySelectorAll(".wx-b").forEach(function (b) {
+      if (b.classList.contains("wx-tbl")) return;
+      b.style.visibility = "";
+    });
+    if (!ok) {
+      v.querySelector(".wx-smt").textContent = "Term " + t + " · Exam " + x;
+      v.querySelector(".wx-smm").textContent = "Coming soon";
+    } else {
+      var cur = v.querySelector(".wx-sp.active");
+      select(v, cur ? +cur.dataset.s : 1);
+    }
+    hideTip();
+  }
+
+  function showCyd(on) {
+    var vs = views();
+    if (vs.length < 2) return;
+    vs.forEach(function (v) { v.hidden = (v.dataset.cyd === "1") !== on; });
+    var note = document.getElementById("wx-note"); if (note) note.hidden = !on;
+    var cb = document.getElementById("wx-cydem"); if (cb) cb.checked = on;
+    hideTip();
+  }
+
+  function hideTip() { if (tip) tip.hidden = true; }
+  function showTip(p) {
+    if (!tip) return;
+    tip.textContent = p.getAttribute("data-tip") || "";
+    tip.hidden = false;
+    var r = p.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+    var left = r.right + 10, top = r.top + r.height / 2 - h / 2;
+    if (left + w > window.innerWidth - 8) left = r.left - w - 10;
+    if (left < 8) { left = Math.max(8, Math.min(r.left, window.innerWidth - w - 8)); top = r.bottom + 8; if (top + h > window.innerHeight - 8) top = r.top - h - 8; }
+    top = Math.max(8, Math.min(top, window.innerHeight - h - 8));
+    tip.style.left = Math.round(left) + "px"; tip.style.top = Math.round(top) + "px";
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    views().forEach(function (v) {
+      v.querySelectorAll(".wx-sp").forEach(function (b) { b.addEventListener("click", function () { select(v, +b.dataset.s); }); });
+      v.querySelectorAll(".wx-segb").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var attr = b.hasAttribute("data-term") ? "data-term" : "data-exam";
+          v.querySelectorAll(".wx-segb[" + attr + "]").forEach(function (o) { o.classList.toggle("active", o === b); o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+          terms(v);
+        });
+      });
+    });
+    var cb = document.getElementById("wx-cydem");
+    if (cb) {
+      showCyd(cydOn());
+      cb.addEventListener("change", function () { try { localStorage.setItem(KEY, cb.checked ? "1" : "0"); } catch (e) {} showCyd(cb.checked); });
+      window.addEventListener("storage", function (e) { if (e.key === KEY) showCyd(cydOn()); });
+    }
+    document.querySelectorAll(".wx-pill").forEach(function (p) {
+      p.addEventListener("mouseenter", function () { showTip(p); });
+      p.addEventListener("mouseleave", hideTip);
+      p.addEventListener("focus", function () { showTip(p); });
+      p.addEventListener("blur", hideTip);
+      p.addEventListener("click", function () { showTip(p); });
+    });
+    window.addEventListener("scroll", hideTip, true);
+  });
+})();
