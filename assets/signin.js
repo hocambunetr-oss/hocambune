@@ -155,6 +155,13 @@
 
   function showSignedIn(session) {
     if (!signin) return;
+    /* Already showing the signed-in state: keep it (and its admin buttons) instead of rebuilding. */
+    if (signin.querySelector('.si-signed')) {
+      var m0 = signin.querySelector('.si-msg');
+      if (m0) m0.hidden = true;
+      addAdminButtons();
+      return;
+    }
     var btns = signin.querySelector('.si-btns');
     if (btns) btns.hidden = true;
     var old = signin.querySelector('.si-signed');
@@ -180,32 +187,41 @@
     signin.appendChild(wrap);
     var m = signin.querySelector('.si-msg');
     if (m) m.hidden = true;
+    addAdminButtons();
   }
 
   /* Admin: RLS on admin_users returns a row only for admins. Shows two entry buttons: Main Menu and Admin Stats. */
-  var adminChecked = false;
+  var adminChecked = false, adminOK = false;
+  function addAdminButtons() {
+    if (!adminOK || !signin) return;
+    var wrap = signin.querySelector('.si-signed');
+    if (!wrap || wrap.querySelector('.si-admin')) return;
+    var home = document.createElement('a');
+    home.className = 'rbtn si-home';
+    home.href = '../';
+    home.textContent = 'Main Menu';
+    home.style.cssText = 'background:#D9F7E8;color:#141B5C;text-decoration:none;white-space:nowrap;flex-shrink:0';
+    var a = document.createElement('a');
+    a.className = 'rbtn si-admin';
+    a.href = '../admin/';
+    a.textContent = 'Admin Stats';
+    a.style.cssText = 'background:#FFC93C;color:#141B5C;text-decoration:none;white-space:nowrap;flex-shrink:0';
+    var out = wrap.querySelector('.si-logout');
+    wrap.insertBefore(home, out || null);
+    wrap.insertBefore(a, out || null);
+  }
   function checkAdmin(session) {
-    if (!signin || !sb || !session || adminChecked) return;
+    if (!signin || !sb || !session) return;
+    if (adminOK) { addAdminButtons(); return; }
+    if (adminChecked) return;
     adminChecked = true;
     try { sessionStorage.removeItem('hb_oauth_teachers'); sessionStorage.removeItem('hb_admin_skip'); } catch (e) {}
     sb.from('admin_users').select('email').limit(1).then(function (r) {
-      if (r.error || !r.data || !r.data.length) return;
-      var wrap = signin.querySelector('.si-signed');
-      if (!wrap || wrap.querySelector('.si-admin')) return;
-      var home = document.createElement('a');
-      home.className = 'rbtn si-home';
-      home.href = '../';
-      home.textContent = 'Main Menu';
-      home.style.cssText = 'background:#D9F7E8;color:#141B5C;text-decoration:none;white-space:nowrap;flex-shrink:0';
-      var a = document.createElement('a');
-      a.className = 'rbtn si-admin';
-      a.href = '../admin/';
-      a.textContent = 'Admin Stats';
-      a.style.cssText = 'background:#FFC93C;color:#141B5C;text-decoration:none;white-space:nowrap;flex-shrink:0';
-      var out = wrap.querySelector('.si-logout');
-      wrap.insertBefore(home, out || null);
-      wrap.insertBefore(a, out || null);
-    }).catch(function () {});
+      if (r.error) { adminChecked = false; return; }
+      if (!r.data || !r.data.length) return;
+      adminOK = true;
+      addAdminButtons();
+    }).catch(function () { adminChecked = false; });
   }
 
   function showSignedOut() {
