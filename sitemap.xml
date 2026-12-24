@@ -1,18 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://hocambune.com/</loc></url>
+  <url><loc>https://hocambune.com/ingilizce-sinav-kazanimlari/</loc><priority>0.9</priority></url>
   <url><loc>https://hocambune.com/register/</loc></url>
   <url><loc>https://hocambune.com/students/grade-10/exams/</loc></url>
   <url><loc>https://hocambune.com/students/grade-10/games/</loc></url>
   <url><loc>https://hocambune.com/students/grade-10/</loc></url>
+  <url><loc>https://hocambune.com/students/grade-10/unit-1/</loc></url>
   <url><loc>https://hocambune.com/students/grade-10/unit-2/</loc></url>
+  <url><loc>https://hocambune.com/students/grade-10/unit-3/</loc></url>
   <url><loc>https://hocambune.com/students/grade-11/exams/</loc></url>
   <url><loc>https://hocambune.com/students/grade-11/games/</loc></url>
   <url><loc>https://hocambune.com/students/grade-11/</loc></url>
+  <url><loc>https://hocambune.com/students/grade-11/unit-1/</loc></url>
+  <url><loc>https://hocambune.com/students/grade-11/unit-2/</loc></url>
   <url><loc>https://hocambune.com/students/grade-11/unit-3/</loc></url>
+  <url><loc>https://hocambune.com/students/grade-11/unit-4/</loc></url>
   <url><loc>https://hocambune.com/students/grade-12/exams/</loc></url>
   <url><loc>https://hocambune.com/students/grade-12/games/</loc></url>
   <url><loc>https://hocambune.com/students/grade-12/</loc></url>
+  <url><loc>https://hocambune.com/students/grade-12/unit-1/</loc></url>
+  <url><loc>https://hocambune.com/students/grade-12/unit-2/</loc></url>
+  <url><loc>https://hocambune.com/students/grade-12/unit-3/</loc></url>
+  <url><loc>https://hocambune.com/students/grade-12/unit-4/</loc></url>
   <url><loc>https://hocambune.com/students/grade-2/games/cross-puzzle/</loc></url>
   <url><loc>https://hocambune.com/students/grade-2/games/</loc></url>
   <url><loc>https://hocambune.com/students/grade-2/games/letter-mix/</loc></url>
@@ -133,19 +143,30 @@
   <url><loc>https://hocambune.com/students/grade-9/exams/</loc></url>
   <url><loc>https://hocambune.com/students/grade-9/games/</loc></url>
   <url><loc>https://hocambune.com/students/grade-9/</loc></url>
+  <url><loc>https://hocambune.com/students/grade-9/unit-1/</loc></url>
   <url><loc>https://hocambune.com/students/grade-9/unit-2/</loc></url>
+  <url><loc>https://hocambune.com/students/grade-9/unit-3/</loc></url>
   <url><loc>https://hocambune.com/students/</loc></url>
   <url><loc>https://hocambune.com/teachers/grade-10/exams/</loc></url>
   <url><loc>https://hocambune.com/teachers/grade-10/games/</loc></url>
   <url><loc>https://hocambune.com/teachers/grade-10/</loc></url>
+  <url><loc>https://hocambune.com/teachers/grade-10/unit-1/</loc></url>
   <url><loc>https://hocambune.com/teachers/grade-10/unit-2/</loc></url>
+  <url><loc>https://hocambune.com/teachers/grade-10/unit-3/</loc></url>
   <url><loc>https://hocambune.com/teachers/grade-11/exams/</loc></url>
   <url><loc>https://hocambune.com/teachers/grade-11/games/</loc></url>
   <url><loc>https://hocambune.com/teachers/grade-11/</loc></url>
+  <url><loc>https://hocambune.com/teachers/grade-11/unit-1/</loc></url>
+  <url><loc>https://hocambune.com/teachers/grade-11/unit-2/</loc></url>
   <url><loc>https://hocambune.com/teachers/grade-11/unit-3/</loc></url>
+  <url><loc>https://hocambune.com/teachers/grade-11/unit-4/</loc></url>
   <url><loc>https://hocambune.com/teachers/grade-12/exams/</loc></url>
   <url><loc>https://hocambune.com/teachers/grade-12/games/</loc></url>
   <url><loc>https://hocambune.com/teachers/grade-12/</loc></url>
+  <url><loc>https://hocambune.com/teachers/grade-12/unit-1/</loc></url>
+  <url><loc>https://hocambune.com/teachers/grade-12/unit-2/</loc></url>
+  <url><loc>https://hocambune.com/teachers/grade-12/unit-3/</loc></url>
+  <url><loc>https://hocambune.com/teachers/grade-12/unit-4/</loc></url>
   <url><loc>https://hocambune.com/teachers/grade-2/games/cross-puzzle/</loc></url>
   <url><loc>https://hocambune.com/teachers/grade-2/games/</loc></url>
   <url><loc>https://hocambune.com/teachers/grade-2/games/letter-mix/</loc></url>
@@ -266,6 +287,8 @@
   <url><loc>https://hocambune.com/teachers/grade-9/exams/</loc></url>
   <url><loc>https://hocambune.com/teachers/grade-9/games/</loc></url>
   <url><loc>https://hocambune.com/teachers/grade-9/</loc></url>
+  <url><loc>https://hocambune.com/teachers/grade-9/unit-1/</loc></url>
   <url><loc>https://hocambune.com/teachers/grade-9/unit-2/</loc></url>
+  <url><loc>https://hocambune.com/teachers/grade-9/unit-3/</loc></url>
   <url><loc>https://hocambune.com/teachers/</loc></url>
 </urlset>
