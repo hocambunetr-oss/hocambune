@@ -1491,3 +1491,9 @@ body.page-aud .foot .foot-actions{display:none}
 .tgate .tgate-signout{background:#fff}
 .tgate-msg{font:600 14px Poppins,sans-serif;color:#C2412D;margin:0}
 .tgate-back{font:600 15px Poppins,sans-serif;color:#141B5C;text-decoration:underline;margin-top:2px}
+
+/* WEB-56: 10 Smart Board Games, desktop 5 + 5 (same 5-column grid). "Penalty Shootout" label fits on one line with slightly smaller text. */
+@media (min-width:769px){
+.page-games .grid .card.g-long span{font-size:12px;margin-left:2px;margin-right:2px;padding-left:2px;padding-right:2px}
+.page-games .grid .card.g-long span em{font-size:10px;padding:2px 5px;margin-left:3px}
+}
