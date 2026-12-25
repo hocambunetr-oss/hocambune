@@ -49,7 +49,7 @@
     if (vs.length < 2) return;
     vs.forEach(function (v) { v.hidden = (v.dataset.cyd === "1") !== on; });
     var note = document.getElementById("wx-note"); if (note) note.hidden = !on;
-    var cb = document.getElementById("wx-cydem"); if (cb) cb.checked = on;
+    var sw = document.getElementById("cydem-toggle"); if (sw && sw.getAttribute("aria-checked") !== (on ? "true" : "false")) sw.setAttribute("aria-checked", on ? "true" : "false");
     hideTip();
   }
 
@@ -77,10 +77,11 @@
         });
       });
     });
-    var cb = document.getElementById("wx-cydem");
-    if (cb) {
+    var sw = document.getElementById("cydem-toggle");
+    if (sw) {
       showCyd(cydOn());
-      cb.addEventListener("change", function () { try { localStorage.setItem(KEY, cb.checked ? "1" : "0"); } catch (e) {} showCyd(cb.checked); });
+      /* cydem-toggle.js owns the click + localStorage; follow its aria-checked so both stay in sync */
+      new MutationObserver(function () { showCyd(sw.getAttribute("aria-checked") === "true"); }).observe(sw, { attributes: true, attributeFilter: ["aria-checked"] });
       window.addEventListener("storage", function (e) { if (e.key === KEY) showCyd(cydOn()); });
     }
     document.querySelectorAll(".wx-pill").forEach(function (p) {
