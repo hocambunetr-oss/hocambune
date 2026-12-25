@@ -11,11 +11,11 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/luckiest-guy-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=49">
+<link rel="stylesheet" href="../assets/site.css?v=55">
 </head>
 <body class="page-aud">
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><a class="brand" href="../" aria-label="Hocam bu ne? home">Hocam <b>bu ne?</b></a><nav aria-label="Main"></nav><span class="badge teachers"><i></i>Teacher</span></header>
+<header class="top"><a class="brand" href="../" aria-label="Hocam bu ne? home">Hocam <b>bu ne?</b></a><nav aria-label="Main"><a class="nv nv-home" href="./" aria-label="All Grades" title="All Grades"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-5.5h5V20"/></svg></a><a class="nv nv-back" href="../" aria-label="Back" title="Back"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></a><a class="nv nv-units" href="./" data-sec="units" aria-current="page">Unit Packs</a><a class="nv nv-games" href="./" data-sec="games">Games</a><a class="nv nv-exams" href="./" data-sec="exams">Exams</a></nav><span class="badge teachers"><i></i>Teacher</span></header>
 <main id="main" class="wrap aud-teachers">
   <div class="crumbs"><a href="../">Home</a> / <span aria-current="page">Teachers</span></div>
   <div class="entry-head"><h1 class="page-title">Choose your grade</h1>
@@ -45,12 +45,53 @@
     </section>
   </div>
 </main>
+
+<!-- WEB-51: 4cm direct Suggestions card + 6cm scrolling Instagram phone (Choose Your Grade only) -->
+<div class="aud-widgets">
+  <form class="sg-card" id="fb-inline" novalidate aria-labelledby="sg-title">
+    <div class="sg-top"><span class="sg-ico"><svg class="fb-ico" viewBox="0 0 48 48" width="26" height="26" aria-hidden="true" focusable="false"><path d="M15 31.5 9.5 41.5 24 33.5Z" fill="#FFC93C" stroke="#141B5C" stroke-width="3.2" stroke-linejoin="round"/><rect x="3.5" y="4.5" width="41" height="30" rx="12" fill="#FFC93C" stroke="#141B5C" stroke-width="3.2"/><path d="M10 11.5c3-3 8-4 12-3.5" fill="none" stroke="#FFF6CC" stroke-width="3" stroke-linecap="round"/><path d="M24 9.6l3.05 6.2 6.85 1-4.95 4.8 1.17 6.8L24 25.2l-6.12 3.2 1.17-6.8-4.95-4.8 6.85-1z" fill="#FF6F61" stroke="#141B5C" stroke-width="2.2" stroke-linejoin="round"/></svg></span><span class="sg-title" id="sg-title">Suggestions</span>
+      <div class="sg-stars" role="radiogroup" aria-label="Rating (optional)"><button type="button" class="sg-star" role="radio" aria-checked="false" data-v="1" aria-label="1 star" tabindex="0"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z" stroke-linejoin="round"/></svg></button><button type="button" class="sg-star" role="radio" aria-checked="false" data-v="2" aria-label="2 stars" tabindex="-1"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z" stroke-linejoin="round"/></svg></button><button type="button" class="sg-star" role="radio" aria-checked="false" data-v="3" aria-label="3 stars" tabindex="-1"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z" stroke-linejoin="round"/></svg></button><button type="button" class="sg-star" role="radio" aria-checked="false" data-v="4" aria-label="4 stars" tabindex="-1"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z" stroke-linejoin="round"/></svg></button><button type="button" class="sg-star" role="radio" aria-checked="false" data-v="5" aria-label="5 stars" tabindex="-1"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z" stroke-linejoin="round"/></svg></button></div></div>
+    <label class="sr-only" for="sg-message">Your suggestion</label>
+    <textarea id="sg-message" name="message" maxlength="2000" placeholder="Write your suggestion..."></textarea>
+    <div class="sg-bottom"><p class="sg-status" id="sg-status" role="status" aria-live="polite"></p><button type="submit" class="sg-send" id="sg-send">Send</button></div>
+  </form>
+  <a class="ig-phone" href="https://www.instagram.com/hocambunetr/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @hocambunetr" title="Instagram @hocambunetr">
+    <span class="igp-k igp-k-action" aria-hidden="true"></span><span class="igp-k igp-k-vu" aria-hidden="true"></span><span class="igp-k igp-k-vd" aria-hidden="true"></span><span class="igp-k igp-k-pw" aria-hidden="true"></span>
+    <span class="igp-screen" aria-hidden="true">
+      <span class="igp-status"><b>9:41</b><svg viewBox="0 0 46 12" width="30" height="8" aria-hidden="true" focusable="false"><g fill="#000"><rect x="0" y="8" width="2" height="4" rx=".6"/><rect x="3" y="6" width="2" height="6" rx=".6"/><rect x="6" y="3.5" width="2" height="8.5" rx=".6"/><rect x="9" y="1" width="2" height="11" rx=".6"/></g><path d="M15 4.6a9 9 0 0 1 11 0" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round"/><path d="M17.4 7.3a5.4 5.4 0 0 1 6.2 0" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round"/><circle cx="20.5" cy="10" r="1.3" fill="#000"/><rect x="30" y="1" width="13.5" height="10" rx="3" fill="none" stroke="#000" stroke-opacity=".4" stroke-width="1"/><rect x="31.4" y="2.4" width="10.7" height="7.2" rx="1.8" fill="#000"/><path d="M44.6 4.3v3.4a1.8 1.8 0 0 0 0-3.4z" fill="#000" fill-opacity=".4"/></svg></span>
+      <span class="igp-island" aria-hidden="true"></span>
+      <span class="igp-view"><span class="igp-track"><img class="igp-real-img" src="../assets/ig-hocambunetr-profile.webp" width="420" height="879" alt="Hocam bu ne? Instagram @hocambunetr" loading="eager" decoding="async">
+<span class="igp-cnt igp-cnt-flw" data-ig-count="followers">140</span><span class="igp-cnt igp-cnt-flg" data-ig-count="following">0</span>
+      </span></span>
+      <span class="igp-home" aria-hidden="true"></span>
+    </span>
+  </a>
+</div>
 <footer class="foot"><span>Hocam bu ne? · Original materials. Not affiliated with any official institution.</span><span class="foot-actions"><a class="ig" href="https://www.instagram.com/hocambunetr/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true" focusable="false"><defs><radialGradient id="igg" cx=".3" cy="1.05" r="1.25"><stop offset="0" stop-color="#FFDD55"/><stop offset=".12" stop-color="#FFDD55"/><stop offset=".5" stop-color="#FF543E"/><stop offset=".78" stop-color="#C837AB"/><stop offset="1" stop-color="#5B51D8"/></radialGradient></defs><rect x="2" y="2" width="44" height="44" rx="13" fill="url(#igg)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3.4"/><circle cx="24" cy="24" r="6.2" fill="none" stroke="#fff" stroke-width="3.4"/><circle cx="31.6" cy="16.4" r="2.2" fill="#fff"/></svg></a><button type="button" class="fb-open" id="fb-open" aria-haspopup="dialog" aria-controls="fb-modal"><svg class="fb-ico" viewBox="0 0 48 48" width="26" height="26" aria-hidden="true" focusable="false"><path d="M15 31.5 9.5 41.5 24 33.5Z" fill="#FFC93C" stroke="#141B5C" stroke-width="3.2" stroke-linejoin="round"/><rect x="3.5" y="4.5" width="41" height="30" rx="12" fill="#FFC93C" stroke="#141B5C" stroke-width="3.2"/><path d="M10 11.5c3-3 8-4 12-3.5" fill="none" stroke="#FFF6CC" stroke-width="3" stroke-linecap="round"/><path d="M24 9.6l3.05 6.2 6.85 1-4.95 4.8 1.17 6.8L24 25.2l-6.12 3.2 1.17-6.8-4.95-4.8 6.85-1z" fill="#FF6F61" stroke="#141B5C" stroke-width="2.2" stroke-linejoin="round"/></svg><span class="fb-txt">Suggestions</span></button><div class="fb-modal" id="fb-modal" role="dialog" aria-modal="true" aria-labelledby="fb-title" hidden><div class="fb-card"><button type="button" class="fb-x" id="fb-close" aria-label="Close">&times;</button><h2 class="fb-title" id="fb-title">Suggestions &amp; Feedback</h2><p class="fb-sub">Share an idea, request, or note with us.</p><form class="fb-form" id="fb-form" novalidate><div class="fb-rate"><span class="fb-label" id="fb-rate-label">Rating (optional)</span><div class="fb-stars" id="fb-stars" role="radiogroup" aria-labelledby="fb-rate-label"><button type="button" class="fb-star" role="radio" aria-checked="false" data-v="1" aria-label="1 star" tabindex="0"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z" stroke-linejoin="round"/></svg></button><button type="button" class="fb-star" role="radio" aria-checked="false" data-v="2" aria-label="2 stars" tabindex="-1"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z" stroke-linejoin="round"/></svg></button><button type="button" class="fb-star" role="radio" aria-checked="false" data-v="3" aria-label="3 stars" tabindex="-1"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z" stroke-linejoin="round"/></svg></button><button type="button" class="fb-star" role="radio" aria-checked="false" data-v="4" aria-label="4 stars" tabindex="-1"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z" stroke-linejoin="round"/></svg></button><button type="button" class="fb-star" role="radio" aria-checked="false" data-v="5" aria-label="5 stars" tabindex="-1"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z" stroke-linejoin="round"/></svg></button></div></div><div class="fb-row"><div class="fb-field"><label for="fb-name">Name (optional)</label><input id="fb-name" name="name" type="text" maxlength="120" autocomplete="name"></div><div class="fb-field"><label for="fb-email">Email (optional)</label><input id="fb-email" name="email" type="email" maxlength="160" autocomplete="email"></div></div><div class="fb-field"><label for="fb-message">Message</label><textarea id="fb-message" name="message" rows="4" maxlength="2000" required></textarea></div><p class="fb-msg" id="fb-status" role="status" aria-live="polite" hidden></p><button type="submit" class="fb-send" id="fb-send">Send</button></form></div></div></span></footer>
 <script src="../assets/auth-config.js?v=28" defer></script>
 <script src="../assets/supabase-js-2.49.1.js?v=28" defer></script>
 <script src="../assets/signin.js?v=42" defer></script>
+<script>
+(function(){
+  var nav=document.querySelector('.top nav');if(!nav)return;
+  var secs=[].slice.call(nav.querySelectorAll('a[data-sec]'));
+  var grades=[].slice.call(document.querySelectorAll('a.gnum'));
+  function pick(sec){
+    secs.forEach(function(a){if(a.getAttribute('data-sec')===sec)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    grades.forEach(function(g){
+      var n=parseInt(g.textContent,10),base='grade-'+n+'/';
+      if(sec==='exams'&&n<5){
+        g.removeAttribute('href');g.setAttribute('aria-disabled','true');g.setAttribute('title','Exams start from Grade 5');g.style.opacity='.4';g.style.cursor='not-allowed';
+      }else{
+        g.setAttribute('href',sec==='units'?base:base+sec+'/');g.removeAttribute('aria-disabled');g.removeAttribute('title');g.style.opacity='';g.style.cursor='';
+      }
+    });
+  }
+  secs.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();pick(a.getAttribute('data-sec'));});});
+  pick('units');
+})();
+</script>
 <script src="../assets/track.js?v=29" defer></script>
-<script src="../assets/feedback.js?v=1" defer></script>
-<script defer src="../assets/hocambune-idle-teachers.js?v=39" data-idle-ms="10000" data-serkan-base="../assets/idle-serkan" data-selenay-base="../assets/idle-selenay"></script>
+<script src="../assets/feedback.js?v=3" defer></script>
 </body>
 </html>

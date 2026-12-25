@@ -1,0 +1,942 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5. Sınıf ÇYDEM · Study Edition (All Outcomes) — hocambune</title>
+<style>
+:root {
+  --navy: #1F2F56;
+  --navy-dark: #15213D;
+  --coral: #E94E35;
+  --gold: #F7B538;
+  --gold-soft: #FDE68A;
+  --teal: #2A9D8F;
+  --cream: #FAF7F2;
+  --card: #FFFFFF;
+  --ink: #0F172A;
+  --muted: #475569;
+  --border: #E2E8F0;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Segoe UI', 'DejaVu Sans', system-ui, -apple-system, sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+}
+.app {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+}
+/* Top bar */
+.topbar {
+  height: 54px;
+  background: var(--navy);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  gap: 12px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(15,23,42,0.18);
+}
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.brand-pill {
+  background: var(--coral);
+  color: #FFFFFF;
+  font-weight: 900;
+  font-size: 14px;
+  letter-spacing: 0.3px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.cydem-pill {
+  background: var(--coral);
+  color: #FFFFFF;
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+.grade-badge {
+  background: var(--gold);
+  color: var(--navy-dark);
+  font-weight: 800;
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+.top-sub {
+  font-size: 14px;
+  font-weight: 600;
+  color: #E2E8F0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.tbtn {
+  border: 1.5px solid rgba(255,255,255,0.28);
+  background: rgba(255,255,255,0.1);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.tbtn:hover { background: rgba(255,255,255,0.22); }
+.tbtn.active { background: var(--coral); border-color: var(--coral); }
+.tbtn.gold { background: var(--gold); color: var(--navy-dark); border-color: var(--gold); }
+
+/* Outcome tab strip */
+.tabbar {
+  height: 44px;
+  background: #FFFFFF;
+  border-bottom: 1.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  flex-shrink: 0;
+  scrollbar-width: thin;
+}
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: #F8FAFC;
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.14s;
+}
+.tab:hover { border-color: var(--navy); background: #EFF6FF; }
+.tab.active {
+  background: var(--navy);
+  color: #FFFFFF;
+  border-color: var(--navy);
+}
+.tab-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--teal);
+}
+.tab-dot.writing { background: var(--coral); }
+
+/* Workspace */
+.workspace {
+  flex: 1;
+  min-height: 0;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+}
+.sec-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--border);
+  border-left: 5px solid var(--navy);
+  border-radius: 10px;
+  padding: 8px 14px;
+  flex-shrink: 0;
+}
+.sec-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.sec-letter {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--navy);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.sec-instr {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.sec-outcome-chip {
+  background: #EEF2FF;
+  color: var(--navy);
+  border: 1px solid #C7D2FE;
+  border-radius: 6px;
+  padding: 3px 9px;
+  font-size: 12.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.sec-pts-chip {
+  background: var(--gold-soft);
+  color: #78350F;
+  border-radius: 6px;
+  padding: 3px 9px;
+  font-size: 12.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* Split view for reading */
+.split {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 14px;
+}
+.panel {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  box-shadow: 0 2px 8px rgba(15,23,42,0.05);
+  overflow: hidden;
+}
+.panel-head {
+  padding: 9px 15px;
+  background: #F8FAFC;
+  border-bottom: 1.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--navy);
+  flex-shrink: 0;
+}
+.panel-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 15px 18px;
+}
+.stim-content {
+  font-size: 18px;
+  line-height: 1.62;
+  color: #0F172A;
+}
+.stim-content p { margin: 0 0 10px; }
+.stim-content p:last-child { margin-bottom: 0; }
+.dial-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+  align-items: flex-start;
+}
+.spk-badge {
+  background: var(--navy);
+  color: #FFFFFF;
+  font-size: 13.5px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+.card-row {
+  background: #FAF7F2;
+  border: 1px solid #E2E8F0;
+  border-left: 4px solid var(--teal);
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin-bottom: 9px;
+}
+.card-row:last-child { margin-bottom: 0; }
+.htable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16.5px;
+  line-height: 1.45;
+}
+.htable th, .htable td {
+  border: 1.5px solid #CBD5E1;
+  padding: 8px 11px;
+  text-align: left;
+  vertical-align: top;
+}
+.htable th {
+  background: #EEF2FF;
+  color: var(--navy);
+  font-weight: 800;
+}
+.htable-note {
+  margin-top: 12px;
+  padding: 10px 13px;
+  background: #FFFBEB;
+  border: 1.5px solid #FDE68A;
+  border-radius: 8px;
+  font-size: 16.5px;
+  line-height: 1.55;
+}
+
+/* Evidence highlight mark */
+mark.ev-hl {
+  background: var(--gold-soft);
+  color: #0F172A;
+  border-bottom: 3px solid var(--coral);
+  border-radius: 4px;
+  padding: 1px 4px;
+  font-weight: 600;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.ev-tag {
+  display: inline-block;
+  background: var(--coral);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 0 5px;
+  border-radius: 4px;
+  margin-right: 4px;
+  vertical-align: 1px;
+}
+
+/* Questions */
+.q-card {
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 14px;
+  margin-bottom: 10px;
+  background: #FFFFFF;
+}
+.q-card:last-child { margin-bottom: 0; }
+.q-top {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 17px;
+  line-height: 1.4;
+  margin-bottom: 9px;
+}
+.q-id {
+  background: var(--navy);
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 5px;
+  flex-shrink: 0;
+}
+.q-text { flex: 1; font-weight: 600; }
+.q-pt {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.q-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.qbtn {
+  border: none;
+  border-radius: 7px;
+  padding: 6px 12px;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.1s, opacity 0.15s;
+}
+.qbtn:active { transform: scale(0.97); }
+.qbtn-hint { background: #E6F6F4; color: #115E59; border: 1.5px solid var(--teal); }
+.qbtn-hint.on { background: var(--teal); color: #FFFFFF; }
+.qbtn-ev { background: #FEF3C7; color: #92400E; border: 1.5px solid var(--gold); }
+.qbtn-ev.on { background: var(--gold); color: var(--navy-dark); }
+.qbtn-ans { background: #EEF2FF; color: var(--navy); border: 1.5px solid var(--navy); }
+.qbtn-ans.on { background: var(--coral); color: #FFFFFF; border-color: var(--coral); }
+
+.reveal-box {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 15.5px;
+  line-height: 1.45;
+  display: none;
+}
+.reveal-box.show { display: block; }
+.hint-box {
+  background: #F0FDFA;
+  border-left: 4px solid var(--teal);
+  color: #134E4A;
+}
+.ans-box {
+  background: #FFF1F2;
+  border-left: 4px solid var(--coral);
+  color: #0F172A;
+  font-weight: 700;
+}
+
+/* Writing focused single-card workspace */
+.writing-wrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+}
+.writing-card {
+  width: 100%;
+  max-width: 980px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(15,23,42,0.06);
+}
+.writing-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 24px;
+}
+.w-prompt {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 12px;
+  line-height: 1.45;
+}
+.w-checklist {
+  background: #FAF7F2;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 14px;
+  font-size: 15.5px;
+}
+.w-checklist strong { color: var(--navy); display: block; margin-bottom: 5px; }
+.w-checklist ul { margin: 0; padding-left: 20px; }
+.w-checklist li { margin-bottom: 4px; }
+.model-box {
+  background: #F8FAFC;
+  border: 1.5px solid #CBD5E1;
+  border-left: 5px solid var(--navy);
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-size: 18px;
+  line-height: 1.65;
+  margin-top: 12px;
+  display: none;
+}
+.model-box.show { display: block; }
+mark.mh-hl {
+  background: var(--gold-soft);
+  border-bottom: 3px solid var(--teal);
+  border-radius: 4px;
+  padding: 1px 4px;
+  font-weight: 700;
+}
+
+/* Bottom stepper */
+.bottombar {
+  height: 52px;
+  background: #FFFFFF;
+  border-top: 1.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  flex-shrink: 0;
+}
+.step-btn {
+  background: var(--navy);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.step-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.step-info {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+/* Pen canvas overlay */
+#penCanvas {
+  position: fixed;
+  inset: 54px 0 52px 0;
+  width: 100vw;
+  height: calc(100vh - 106px);
+  pointer-events: none;
+  z-index: 40;
+}
+#penCanvas.drawing { pointer-events: auto; cursor: crosshair; }
+.pen-tools {
+  display: none;
+  align-items: center;
+  gap: 6px;
+}
+.pen-tools.show { display: inline-flex; }
+.swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid #FFFFFF;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand-group">
+      <span class="brand-pill">hocambune</span>
+      <span class="cydem-pill">ÇYDEM</span>
+      <span class="grade-badge">5. Sınıf · A1</span>
+      <span class="top-sub">Study Edition · All Outcomes (Secondary School)</span>
+    </div>
+    <div class="top-actions">
+      <div class="pen-tools" id="penTools">
+        <span class="swatch" style="background:#E94E35" onclick="setPenColor('#E94E35')" title="Coral"></span>
+        <span class="swatch" style="background:#1F2F56" onclick="setPenColor('#1F2F56')" title="Navy"></span>
+        <span class="swatch" style="background:#2A9D8F" onclick="setPenColor('#2A9D8F')" title="Teal"></span>
+        <button class="tbtn" onclick="clearPen()">Clear Pen</button>
+      </div>
+      <button class="tbtn gold" id="btnShowAll" onclick="toggleShowAll()">Show All Answers</button>
+      <button class="tbtn" onclick="resetSection()">Reset</button>
+      <button class="tbtn" id="btnPen" onclick="togglePen()">Pen</button>
+      <button class="tbtn" onclick="toggleFullscreen()">Fullscreen</button>
+    </div>
+  </header>
+
+  <nav class="tabbar" id="tabbar"></nav>
+
+  <main class="workspace" id="workspace"></main>
+
+  <footer class="bottombar">
+    <button class="step-btn" id="btnPrev" onclick="goStep(-1)">← Prev</button>
+    <div class="step-info" id="stepInfo"></div>
+    <button class="step-btn" id="btnNext" onclick="goStep(1)">Next →</button>
+  </footer>
+</div>
+<canvas id="penCanvas"></canvas>
+
+<script>
+const EXAM = {"grade": "5-CYDEM", "is_cydem": true, "display_grade": "5th GRADE (ÇYDEM)", "school_header": "2026-2027 ________ SECONDARY SCHOOL", "exam_title": "5th GRADE (ÇYDEM) 1st TERM 2nd WRITTEN EXAM — ALL OUTCOMES STUDY EXAM", "cefr": "A1", "themes": ["Theme 1 School Life", "Theme 2 Classroom Life", "Theme 3 Personal Life", "Theme 4 Family Life", "Theme 5 Life in the Neighbourhood & City"], "total_points": 100, "sections": [{"letter": "A", "outcome_code": "ENG.5.1.R2", "outcome_desc": "Students can bring information about the current content on “school life with school rules; people, roles and responsibilities at school; school routines; national days and celebrations” through skimming (looking...", "theme": "THEME 1: SCHOOL LIFE", "skill": "reading", "points": 6, "instruction": "Skim the school poster quickly and answer the questions.", "stimulus": {"type": "cards", "title": "VICTORY DAY PROGRAMME AT HILLVIEW SCHOOL", "text": "Event: Victory Day Programme\nDate: 30 August\nTime: 10:00 – 11:30\nPlace: Hillview School Courtyard\nActivities: Flag parade by Class 5-C, folk songs by the school choir, a short poetry performance\nRule: Students must wear a white shirt and dark trousers or a dark skirt."}, "questions": [{"prompt": "On what date is the Victory Day Programme?", "points": 2, "answer": "It is on 30 August.", "hint": "Afişte 'Date:' satırına hızlıca göz at.", "evidence_span": "Date: 30 August", "evidence_spans": ["Date: 30 August"], "id": "A1"}, {"prompt": "In which place will the Victory Day Programme be held?", "points": 2, "answer": "It will take place in the Hillview School Courtyard.", "hint": "Yer bilgisi için 'Place:' satırına bak.", "evidence_span": "Place: Hillview School Courtyard", "evidence_spans": ["Place: Hillview School Courtyard"], "id": "A2"}, {"prompt": "Which class will do the flag parade?", "points": 2, "answer": "Class 5-C will do the flag parade.", "hint": "'Activities:' satırında 'flag parade' ifadesinden önceki sınıfı bul.", "evidence_span": "Flag parade by Class 5-C", "evidence_spans": ["Flag parade by Class 5-C"], "id": "A3"}]}, {"letter": "B", "outcome_code": "ENG.5.1.R3", "outcome_desc": "Students can make meaning of / derive meaning from the current content about “school life with school rules; people, roles and responsibilities at school; school routines; national days and celebrations” by reading...", "theme": "THEME 1: SCHOOL LIFE", "skill": "reading", "points": 6, "instruction": "Read the text carefully and answer the questions.", "stimulus": {"type": "passage", "title": "A Busy Monday at Lakeside School", "text": "Hello! I am Nehir, and I am in Class 5-D at Lakeside School. Every Monday, our school day starts with a short assembly in the garden. Our principal, Mrs. Akın, reads the weekly news there. After the assembly, I go to the science lab because I help the school staff prepare the science equipment. At lunchtime, I eat with my friends in the canteen. Our school rules say that we must not run on the stairs and that we must keep our classrooms tidy."}, "questions": [{"prompt": "How does the school day start every Monday?", "points": 2, "answer": "It starts with a short assembly in the garden.", "hint": "Metinde 'Every Monday' ile başlayan cümleyi dikkatlice oku.", "evidence_span": "Every Monday, our school day starts with a short assembly in the garden.", "evidence_spans": ["Every Monday, our school day starts with a short assembly in the garden."], "id": "B1"}, {"prompt": "Who reads the weekly news at the assembly?", "points": 2, "answer": "The principal, Mrs. Akın, reads the weekly news.", "hint": "'weekly news' ifadesini bul ve cümlenin öznesine bak.", "evidence_span": "Our principal, Mrs. Akın, reads the weekly news there.", "evidence_spans": ["Our principal, Mrs. Akın, reads the weekly news there."], "id": "B2"}, {"prompt": "Why does Nehir go to the science lab?", "points": 2, "answer": "Because she helps the school staff prepare the science equipment.", "hint": "'because' ile başlayan neden cümlesine dikkat et.", "evidence_span": "I go to the science lab because I help the school staff prepare the science equipment.", "evidence_spans": ["I go to the science lab because I help the school staff prepare the science equipment."], "id": "B3"}]}, {"letter": "C", "outcome_code": "ENG.5.2.R2", "outcome_desc": "Students can bring information about the current content on “classroom life with classroom rules and instructions; roles, responsibilities and relationships in the classroom; daily and study routines and activities...", "theme": "THEME 2: CLASSROOM LIFE", "skill": "reading", "points": 6, "instruction": "Skim the classroom notice quickly and answer the questions.", "stimulus": {"type": "cards", "title": "CLASS 5-E READING CORNER NOTICE", "text": "Books on the shelf: 240 storybooks and 120 comics\nReading time: every Tuesday and Thursday, 13:10 – 13:40\nBook monitor: Kerem (he checks the books every Friday)\nClassroom rule: Return each book to the same shelf.\nNext activity: The 3rd reading quiz is on 12 January."}, "questions": [{"prompt": "How many storybooks are on the shelf?", "points": 2, "answer": "There are 240 storybooks.", "hint": "'Books on the shelf:' satırındaki ilk sayıya bak.", "evidence_span": "240 storybooks", "evidence_spans": ["240 storybooks"], "id": "C1"}, {"prompt": "When is the reading time?", "points": 2, "answer": "It is every Tuesday and Thursday, 13:10 – 13:40.", "hint": "'Reading time:' satırındaki gün ve saatleri oku.", "evidence_span": "Reading time: every Tuesday and Thursday, 13:10 – 13:40", "evidence_spans": ["Reading time: every Tuesday and Thursday, 13:10 – 13:40"], "id": "C2"}, {"prompt": "Who is the book monitor?", "points": 2, "answer": "Kerem is the book monitor.", "hint": "'Book monitor:' satırında isim yazıyor.", "evidence_span": "Book monitor: Kerem", "evidence_spans": ["Book monitor: Kerem"], "id": "C3"}]}, {"letter": "D", "outcome_code": "ENG.5.2.R3", "outcome_desc": "Students can make meaning of / derive meaning from the current content about “classroom life with classroom rules and instructions; roles, responsibilities and relationships in the classroom; daily and study routines...", "theme": "THEME 2: CLASSROOM LIFE", "skill": "reading", "points": 6, "instruction": "Read the classroom dialogue carefully and answer the questions.", "stimulus": {"type": "dialogue", "title": "Before the Group Project", "text": "Sude: Hi, Doruk! Are you ready for our group project?\nDoruk: Almost. I have got the coloured pens, but I can't find the glue.\nSude: Don't worry. There is some glue in the cupboard next to the window.\nDoruk: Thanks! Who is going to present our poster?\nSude: You are, because you speak clearly and slowly.\nDoruk: OK. Let's practise together after the lesson."}, "questions": [{"prompt": "What can't Doruk find?", "points": 2, "answer": "He can't find the glue.", "hint": "Doruk'un ilk cümlesinde 'but' sonrasına bak.", "evidence_span": "I have got the coloured pens, but I can't find the glue.", "evidence_spans": ["I have got the coloured pens, but I can't find the glue."], "id": "D1"}, {"prompt": "Where is the glue?", "points": 2, "answer": "It is in the cupboard next to the window.", "hint": "Sude'nin 'There is some glue' cümlesini oku.", "evidence_span": "There is some glue in the cupboard next to the window.", "evidence_spans": ["There is some glue in the cupboard next to the window."], "id": "D2"}, {"prompt": "Why is Doruk going to present the poster?", "points": 2, "answer": "Because he speaks clearly and slowly.", "hint": "Sude'nin 'because' ile verdiği nedeni bul.", "evidence_span": "You are, because you speak clearly and slowly.", "evidence_spans": ["You are, because you speak clearly and slowly."], "id": "D3"}]}, {"letter": "E", "outcome_code": "ENG.5.3.R2", "outcome_desc": "Students can bring information about the current content on “personal life with body parts and physical appearance and (features); clothing and dressing; personality traits” through skimming (looking quickly at) the...", "theme": "THEME 3: PERSONAL LIFE", "skill": "reading", "points": 6, "instruction": "Skim the two profile cards quickly and answer the questions.", "stimulus": {"type": "cards", "title": "Costume Day Profiles", "text": "(a) Name: Poyraz\n(a) Costume: a pirate with a black hat and an eye patch\n(a) Hair: short curly hair\n(a) Personality: funny and brave\n(b) Name: Aylin\n(b) Costume: an astronaut with a silver suit\n(b) Hair: long straight hair\n(b) Personality: quiet and clever"}, "questions": [{"prompt": "What is Poyraz's costume?", "points": 2, "answer": "He is a pirate with a black hat and an eye patch.", "hint": "(a) kartında 'Costume:' satırına bak.", "evidence_span": "(a) Costume: a pirate with a black hat and an eye patch", "evidence_spans": ["(a) Costume: a pirate with a black hat and an eye patch"], "id": "E1"}, {"prompt": "Who has got long straight hair?", "points": 2, "answer": "Aylin has got long straight hair.", "hint": "İki kartta 'Hair:' satırlarını karşılaştır.", "evidence_span": "(b) Hair: long straight hair", "evidence_spans": ["(b) Hair: long straight hair"], "id": "E2"}, {"prompt": "What is Aylin's personality like?", "points": 2, "answer": "She is quiet and clever.", "hint": "(b) kartında 'Personality:' satırını oku.", "evidence_span": "(b) Personality: quiet and clever", "evidence_spans": ["(b) Personality: quiet and clever"], "id": "E3"}]}, {"letter": "F", "outcome_code": "ENG.5.3.R3", "outcome_desc": "Students can make meaning of / derive meaning from the current content about “personal life with body parts and physical appearance and (features); clothing and dressing; personality traits” by reading it carefully.", "theme": "THEME 3: PERSONAL LIFE", "skill": "reading", "points": 6, "instruction": "Read the text carefully and answer the questions.", "stimulus": {"type": "passage", "title": "My Grandfather's Old Photos", "text": "Last weekend, I looked at my grandfather's old photos with him. In one photo, he is a young man with a thick moustache and wavy hair. He is wearing a brown jacket, a white shirt and a striped tie. My grandfather says he was very shy when he was young, but now he is talkative and tells funny stories. In another photo, my grandmother is wearing a long green dress and small earrings. She looks elegant and kind."}, "questions": [{"prompt": "What does the grandfather look like in the old photo?", "points": 2, "answer": "He is a young man with a thick moustache and wavy hair.", "hint": "'In one photo' cümlesinde yüz özelliklerini bul.", "evidence_span": "he is a young man with a thick moustache and wavy hair.", "evidence_spans": ["he is a young man with a thick moustache and wavy hair."], "id": "F1"}, {"prompt": "What is the grandfather wearing in the photo?", "points": 2, "answer": "He is wearing a brown jacket, a white shirt and a striped tie.", "hint": "'He is wearing' ile başlayan cümleyi dikkatlice oku.", "evidence_span": "He is wearing a brown jacket, a white shirt and a striped tie.", "evidence_spans": ["He is wearing a brown jacket, a white shirt and a striped tie."], "id": "F2"}, {"prompt": "How is the grandfather different now?", "points": 2, "answer": "He was shy when he was young, but now he is talkative.", "hint": "'but now' ifadesinden sonraki kişilik özelliğine bak.", "evidence_span": "he was very shy when he was young, but now he is talkative and tells funny stories.", "evidence_spans": ["he was very shy when he was young, but now he is talkative and tells funny stories."], "id": "F3"}]}, {"letter": "G", "outcome_code": "ENG.5.3.V1", "outcome_desc": "Students can select and use the target vocabulary of the current content about “personal life with body parts and physical appearance and (features); clothing and dressing; personality traits” accurately,...", "theme": "THEME 3: PERSONAL LIFE", "skill": "reading", "points": 6, "instruction": "Read the short description and write the exact word from the text for each description.", "stimulus": {"type": "passage", "title": "Getting Ready for the Winter Party", "text": "My sister Melis is getting ready for the winter party. She puts on a warm woollen scarf around her neck and leather gloves on her hands. She has got rosy cheeks and light freckles on her nose. Melis is kind, so she lends her purple cardigan to her friend."}, "questions": [{"prompt": "A piece of clothing that you wear around your neck to keep warm:", "points": 2, "answer": "scarf", "hint": "'around her neck' ifadesinin hemen önündeki kıyafeti bul.", "evidence_span": "a warm woollen scarf around her neck", "evidence_spans": ["a warm woollen scarf around her neck"], "id": "G1"}, {"prompt": "Small light brown spots on the skin, especially on the face:", "points": 2, "answer": "freckles", "hint": "'on her nose' ifadesinden önceki yüz özelliğini bul.", "evidence_span": "light freckles on her nose", "evidence_spans": ["light freckles on her nose"], "id": "G2"}, {"prompt": "A person who is friendly, caring and nice to others:", "points": 2, "answer": "kind", "hint": "'so she lends' cümlesinin başındaki kişilik sıfatını bul.", "evidence_span": "Melis is kind, so she lends her purple cardigan", "evidence_spans": ["Melis is kind, so she lends her purple cardigan"], "id": "G3"}]}, {"letter": "H", "outcome_code": "ENG.5.3.G1", "outcome_desc": "Students can select and use the target grammatical elements of the current content about “personal life with body parts and physical appearance and (features); clothing and dressing; personality traits” accurately,...", "theme": "THEME 3: PERSONAL LIFE", "skill": "reading", "points": 6, "instruction": "Read the short paragraph and complete the grammar sentences.", "stimulus": {"type": "passage", "title": "Two Friends at the School Concert", "text": "Baran and Umut are friends, but they look different. Baran has got short brown hair, and Umut has got long dark hair. Baran is shorter than Umut. At the school concert, Baran is wearing a blue waistcoat, and Umut is wearing a grey jumper."}, "questions": [{"prompt": "Complete: Umut ________ long dark hair.", "points": 2, "answer": "has got", "hint": "Metinde 'Umut' ile 'long dark hair' arasındaki yapıya bak.", "evidence_span": "Umut has got long dark hair.", "evidence_spans": ["Umut has got long dark hair."], "id": "H1"}, {"prompt": "Complete with the comparative form of 'short': Baran is ________ than Umut.", "points": 2, "answer": "shorter", "hint": "Karşılaştırmada kısa sıfatlara '-er' eklenir; metinden kontrol et.", "evidence_span": "Baran is shorter than Umut.", "evidence_spans": ["Baran is shorter than Umut."], "id": "H2"}, {"prompt": "Complete with the present continuous: At the school concert, Umut ________ a grey jumper.", "points": 2, "answer": "is wearing", "hint": "'At the school concert' cümlesinde şu an yapılan eylemi bul.", "evidence_span": "Umut is wearing a grey jumper.", "evidence_spans": ["Umut is wearing a grey jumper."], "id": "H3"}]}, {"letter": "I", "outcome_code": "ENG.5.3.W3", "outcome_desc": "Students can organise a content for the assigned writing task on the current content “personal life with body parts and physical appearance and (features); clothing and dressing; personality traits” based on the...", "theme": "THEME 3: PERSONAL LIFE", "skill": "writing", "points": 6, "instruction": "Read the model and write a similar paragraph (4–5 sentences) describing your best friend. Model: 'My best friend is Can. He has got short black hair and brown eyes. He usually wears jeans and a hoodie. He is honest and patient. I like him because he always helps me.'", "stimulus": {"type": "none", "title": "", "text": ""}, "questions": [{"prompt": "Write a similar paragraph (4–5 sentences) describing your best friend.", "points": 6, "answer": "My best friend is Eylül. She has got long brown hair and green eyes. She usually wears a blue skirt and a white T-shirt. She is cheerful and friendly. I like her because she makes me laugh.", "hint": "Modeldeki kalıpları kullan: 'My best friend is...', 'has got...', 'usually wears...', 'She/He is...', 'because...'.", "evidence_span": "", "evidence_spans": [], "model_highlights": ["My best friend is", "has got", "usually wears", "because"], "id": "I1"}]}, {"letter": "J", "outcome_code": "ENG.5.3.W4", "outcome_desc": "Students can individually construct/form content for the assigned writing task on the current content “personal life with body parts and physical appearance and (features); clothing and dressing; personality traits”.", "theme": "THEME 3: PERSONAL LIFE", "skill": "writing", "points": 5, "instruction": "Write a short paragraph (4–5 sentences) about what you and your family wear on a cold winter day. You can write about coats, boots, hats, scarves and colours.", "stimulus": {"type": "none", "title": "", "text": ""}, "questions": [{"prompt": "Write 4–5 sentences about what you and your family wear on a cold winter day.", "points": 5, "answer": "On a cold winter day, I wear a thick red coat and black boots. My brother wears a woolly hat and warm gloves. My mother wears a long grey scarf. We all wear comfortable clothes to stay warm.", "hint": "'On a cold winter day, I wear...', 'My brother/mother wears...' gibi geniş zaman cümleleri kur.", "evidence_span": "", "evidence_spans": [], "model_highlights": ["On a cold winter day", "I wear", "My brother wears", "to stay warm"], "id": "J1"}]}, {"letter": "K", "outcome_code": "ENG.5.4.R2", "outcome_desc": "Students can bring information about the current content on “family life with family members’ jobs and workplaces; daily and job routines of family members; different types of houses” through skimming (looking...", "theme": "THEME 4: FAMILY LIFE", "skill": "reading", "points": 6, "instruction": "Skim the family card quickly and answer the questions.", "stimulus": {"type": "cards", "title": "The Yıldız Family", "text": "Mother: Sevgi – dentist – works at a dental clinic\nFather: Hakan – mechanic – works at a car garage\nDaughter: İpek – student – Class 5-B\nSon: Alp – student – Class 3-A\nHome: a two-storey house with a small balcony\nWeekend plan: They are going to visit their cousins."}, "questions": [{"prompt": "What is Sevgi's job?", "points": 2, "answer": "She is a dentist.", "hint": "'Mother:' satırındaki meslek adına bak.", "evidence_span": "Mother: Sevgi – dentist", "evidence_spans": ["Mother: Sevgi – dentist"], "id": "K1"}, {"prompt": "Where does Hakan work?", "points": 2, "answer": "He works at a car garage.", "hint": "'Father:' satırında 'works at' sonrasını oku.", "evidence_span": "Father: Hakan – mechanic – works at a car garage", "evidence_spans": ["Father: Hakan – mechanic – works at a car garage"], "id": "K2"}, {"prompt": "What kind of home does the family live in?", "points": 2, "answer": "They live in a two-storey house with a small balcony.", "hint": "'Home:' satırındaki ev türünü bul.", "evidence_span": "Home: a two-storey house with a small balcony", "evidence_spans": ["Home: a two-storey house with a small balcony"], "id": "K3"}]}, {"letter": "L", "outcome_code": "ENG.5.4.R3", "outcome_desc": "Students can make meaning of / derive meaning from the current content about “family life with family members’ jobs and workplaces; daily and job routines of family members; different types of houses” by reading it...", "theme": "THEME 4: FAMILY LIFE", "skill": "reading", "points": 6, "instruction": "Read the text carefully and answer the questions.", "stimulus": {"type": "passage", "title": "A Day with My Aunt", "text": "My aunt Yasemin is a vet. She works at a pet clinic beside the river. She starts work at eight o'clock and looks after sick cats and dogs all day. She lives in a cosy flat on the fourth floor. In the evening, she is often tired, but she always reads a story to my little cousin before bedtime. Next Saturday, she is going to take us to the animal shelter."}, "questions": [{"prompt": "Where does Yasemin work?", "points": 2, "answer": "She works at a pet clinic beside the river.", "hint": "'She works at' ile başlayan cümleyi bul.", "evidence_span": "She works at a pet clinic beside the river.", "evidence_spans": ["She works at a pet clinic beside the river."], "id": "L1"}, {"prompt": "What does Yasemin do all day?", "points": 2, "answer": "She looks after sick cats and dogs.", "hint": "'starts work at eight o'clock' cümlesinin devamını oku.", "evidence_span": "looks after sick cats and dogs all day.", "evidence_spans": ["looks after sick cats and dogs all day."], "id": "L2"}, {"prompt": "What is Yasemin going to do next Saturday?", "points": 2, "answer": "She is going to take us to the animal shelter.", "hint": "Metnin son cümlesinde 'Next Saturday' ifadesine bak.", "evidence_span": "Next Saturday, she is going to take us to the animal shelter.", "evidence_spans": ["Next Saturday, she is going to take us to the animal shelter."], "id": "L3"}]}, {"letter": "M", "outcome_code": "ENG.5.4.V1", "outcome_desc": "Students can select and use the target vocabulary of the current content about “family life with family members’ jobs and workplaces; daily and job routines of family members; different types of houses” accurately,...", "theme": "THEME 4: FAMILY LIFE", "skill": "reading", "points": 6, "instruction": "Read the short text and write the exact word or phrase from the text for each description.", "stimulus": {"type": "passage", "title": "Summer at the Lake", "text": "Last summer, my family stayed in a small holiday house near a lake. My uncle Tarık is an engineer, and he designs machines for big factories. In the mornings, my cousin Lale and I fed the ducks. In the evenings, we watched the boats from the terrace."}, "questions": [{"prompt": "A cosy place where a family stays during a vacation:", "points": 2, "answer": "small holiday house", "hint": "'near a lake' ifadesinden önceki kalacak yer ifadesini bul.", "evidence_span": "stayed in a small holiday house near a lake.", "evidence_spans": ["stayed in a small holiday house near a lake."], "id": "M1"}, {"prompt": "A person who designs or builds machines and technical systems:", "points": 2, "answer": "engineer", "hint": "'designs machines for big factories' cümlesindeki meslek adına bak.", "evidence_span": "My uncle Tarık is an engineer", "evidence_spans": ["My uncle Tarık is an engineer"], "id": "M2"}, {"prompt": "The child of your aunt or uncle:", "points": 2, "answer": "cousin", "hint": "'and I fed the ducks' ifadesinden önceki akrabalık kelimesini bul.", "evidence_span": "my cousin Lale and I fed the ducks.", "evidence_spans": ["my cousin Lale and I fed the ducks."], "id": "M3"}]}, {"letter": "N", "outcome_code": "ENG.5.4.G1", "outcome_desc": "Students can select and use the target grammatical elements of the current content about “family life with family members’ jobs and workplaces; daily and job routines of family members; different types of houses”...", "theme": "THEME 4: FAMILY LIFE", "skill": "reading", "points": 6, "instruction": "Read the weekend plan and complete each sentence with 'going to' and the verb in brackets.", "stimulus": {"type": "passage", "title": "Our Weekend Plan", "text": "This weekend, our family is going to have a busy time. My father is going to wash the car on Saturday morning. My mother is going to bake a cake for our guests. My sister and I are going to tidy the balcony. In the evening, we are going to play a board game together."}, "questions": [{"prompt": "My father ________ (wash) the car on Saturday morning.", "points": 2, "answer": "is going to wash", "hint": "Metinde 'My father' ile başlayan gelecek planını bul.", "evidence_span": "My father is going to wash the car on Saturday morning.", "evidence_spans": ["My father is going to wash the car on Saturday morning."], "id": "N1"}, {"prompt": "My mother ________ (bake) a cake for our guests.", "points": 2, "answer": "is going to bake", "hint": "'My mother' cümlesindeki 'going to' yapısını aynen yaz.", "evidence_span": "My mother is going to bake a cake for our guests.", "evidence_spans": ["My mother is going to bake a cake for our guests."], "id": "N2"}, {"prompt": "My sister and I ________ (tidy) the balcony.", "points": 2, "answer": "are going to tidy", "hint": "Çoğul özne 'My sister and I' için 'going to' öncesindeki yardımcı fiile dikkat et.", "evidence_span": "My sister and I are going to tidy the balcony.", "evidence_spans": ["My sister and I are going to tidy the balcony."], "id": "N3"}]}, {"letter": "O", "outcome_code": "ENG.5.5.R2", "outcome_desc": "Students can bring information about the current content on “life in the neighbourhood and city with attractions and recreational places, services, and transportation in the neighbourhood and the city” through...", "theme": "THEME 5: LIFE IN THE NEIGHBOURHOOD & CITY", "skill": "reading", "points": 6, "instruction": "Skim the town guide quickly and answer the questions.", "stimulus": {"type": "table", "title": "Discover Sunridge Town", "text": "Place | Opening Hours | How to Get There\nTown Aquarium | 10:00 – 18:00 | Tram line 2\nPuppet Theatre | 11:00 – 17:00 | Bus number 14\nRiverside Park | 07:00 – 21:00 | On foot or by bike\nCity Library | 09:00 – 19:00 | Metro"}, "questions": [{"prompt": "What time does the Town Aquarium open?", "points": 2, "answer": "It opens at 10:00.", "hint": "'Town Aquarium' satırındaki açılış saatine bak.", "evidence_span": "Town Aquarium | 10:00 – 18:00", "evidence_spans": ["Town Aquarium | 10:00 – 18:00"], "id": "O1"}, {"prompt": "Which bus goes to the Puppet Theatre?", "points": 2, "answer": "Bus number 14 goes to the Puppet Theatre.", "hint": "'Puppet Theatre' satırının son sütununu oku.", "evidence_span": "Bus number 14", "evidence_spans": ["Bus number 14"], "id": "O2"}, {"prompt": "How can you get to the City Library?", "points": 2, "answer": "You can get there by metro.", "hint": "'City Library' satırında ulaşım bilgisini bul.", "evidence_span": "City Library | 09:00 – 19:00 | Metro", "evidence_spans": ["City Library | 09:00 – 19:00 | Metro"], "id": "O3"}]}, {"letter": "P", "outcome_code": "ENG.5.5.R3", "outcome_desc": "Students can make meaning of / derive meaning from the current content about “life in the neighbourhood and city with attractions and recreational places, services, and transportation in the neighbourhood and the...", "theme": "THEME 5: LIFE IN THE NEIGHBOURHOOD & CITY", "skill": "reading", "points": 6, "instruction": "Read the dialogue carefully and answer the questions.", "stimulus": {"type": "dialogue", "title": "A New Student in Town", "text": "Mina: Hi! Could you tell me the way to the sports centre?\nRüzgar: You can take the tram from the stop opposite the bakery.\nMina: Is it far from here?\nRüzgar: No, it is only three stops away.\nMina: Great! Is there a swimming pool there?\nRüzgar: Yes, and there is a café next to the pool where you can drink fresh juice."}, "questions": [{"prompt": "Where is the tram stop?", "points": 2, "answer": "It is opposite the bakery.", "hint": "Rüzgar'ın ilk cevabında 'from the stop' sonrasını oku.", "evidence_span": "You can take the tram from the stop opposite the bakery.", "evidence_spans": ["You can take the tram from the stop opposite the bakery."], "id": "P1"}, {"prompt": "How far is the sports centre?", "points": 2, "answer": "It is only three stops away.", "hint": "'Is it far from here?' sorusunun cevabına bak.", "evidence_span": "No, it is only three stops away.", "evidence_spans": ["No, it is only three stops away."], "id": "P2"}, {"prompt": "What can you drink at the café next to the pool?", "points": 2, "answer": "You can drink fresh juice.", "hint": "Diyaloğun son cümlesinde 'drink' sonrasını bul.", "evidence_span": "a café next to the pool where you can drink fresh juice.", "evidence_spans": ["a café next to the pool where you can drink fresh juice."], "id": "P3"}]}, {"letter": "Q", "outcome_code": "ENG.5.5.G1", "outcome_desc": "Students can select and use the target grammatical elements of the current content about “life in the neighbourhood and city with attractions and recreational places, services, and transportation in the neighbourhood...", "theme": "THEME 5: LIFE IN THE NEIGHBOURHOOD & CITY", "skill": "reading", "points": 5, "instruction": "Read the sentences about the neighbourhood and complete each one with the correct question tag.", "stimulus": {"type": "passage", "title": "Our Neighbourhood Quiz", "text": "The park is near our house, isn't it? You like the new museum, don't you? They take the bus to the city centre, don't they? Your cousin lives in this street, doesn't he? We can walk to the market, can't we?"}, "questions": [{"prompt": "The park is near our house, ________?", "points": 1, "answer": "isn't it", "hint": "Olumlu 'is' cümlesinin soru eki olumsuz olur; metindeki ilk cümleye bak.", "evidence_span": "The park is near our house, isn't it?", "evidence_spans": ["The park is near our house, isn't it?"], "id": "Q1"}, {"prompt": "You like the new museum, ________?", "points": 1, "answer": "don't you", "hint": "Geniş zamanda 'you' ile olumlu cümlenin soru eki 'don't you' olur.", "evidence_span": "You like the new museum, don't you?", "evidence_spans": ["You like the new museum, don't you?"], "id": "Q2"}, {"prompt": "They take the bus to the city centre, ________?", "points": 1, "answer": "don't they", "hint": "'They' öznesiyle geniş zaman soru ekini metinde bul.", "evidence_span": "They take the bus to the city centre, don't they?", "evidence_spans": ["They take the bus to the city centre, don't they?"], "id": "Q3"}, {"prompt": "Your cousin lives in this street, ________?", "points": 1, "answer": "doesn't he", "hint": "Tekil üçüncü şahıs geniş zaman olumlu cümlede soru eki 'doesn't' ile yapılır.", "evidence_span": "Your cousin lives in this street, doesn't he?", "evidence_spans": ["Your cousin lives in this street, doesn't he?"], "id": "Q4"}, {"prompt": "We can walk to the market, ________?", "points": 1, "answer": "can't we", "hint": "Olumlu 'can' cümlesinin soru eki 'can't' olur.", "evidence_span": "We can walk to the market, can't we?", "evidence_spans": ["We can walk to the market, can't we?"], "id": "Q5"}]}]};
+let curIdx = 0;
+const state = {
+  hints: {},
+  ev: {},
+  ans: {},
+  mh: {}
+};
+
+function escHtml(s) {
+  return String(s || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function applyBoldWords(escapedStr, boldWords) {
+  if (!boldWords || !boldWords.length) return escapedStr;
+  let out = escapedStr;
+  for (const w of boldWords) {
+    const re = new RegExp('\\b(' + w.replace(/[^a-zA-Z0-9_-]/g, '') + ')\\b', 'g');
+    out = out.replace(re, '<strong>$1</strong>');
+  }
+  return out;
+}
+
+function renderLineWithHighlights(rawLine, activeSpans, boldWords) {
+  // activeSpans: array of { qid, span }
+  const matches = [];
+  for (const item of activeSpans) {
+    if (!item.span) continue;
+    let idx = rawLine.indexOf(item.span);
+    if (idx !== -1) {
+      matches.push({ start: idx, end: idx + item.span.length, qid: item.qid });
+    }
+  }
+  if (!matches.length) {
+    return applyBoldWords(escHtml(rawLine), boldWords);
+  }
+  matches.sort((a, b) => a.start - b.start || (b.end - b.start) - (a.end - a.start));
+  const merged = [];
+  for (const m of matches) {
+    if (merged.length && m.start < merged[merged.length - 1].end) {
+      const prev = merged[merged.length - 1];
+      prev.end = Math.max(prev.end, m.end);
+      if (!prev.qids.includes(m.qid)) prev.qids.push(m.qid);
+    } else {
+      merged.push({ start: m.start, end: m.end, qids: [m.qid] });
+    }
+  }
+  let out = '';
+  let cur = 0;
+  for (const seg of merged) {
+    if (seg.start > cur) {
+      out += applyBoldWords(escHtml(rawLine.slice(cur, seg.start)), boldWords);
+    }
+    const tags = seg.qids.map(id => '<span class="ev-tag">' + escHtml(id) + '</span>').join('');
+    const inner = applyBoldWords(escHtml(rawLine.slice(seg.start, seg.end)), boldWords);
+    out += '<mark class="ev-hl" data-qid="' + escHtml(seg.qids.join(',')) + '">' + tags + inner + '</mark>';
+    cur = seg.end;
+  }
+  if (cur < rawLine.length) {
+    out += applyBoldWords(escHtml(rawLine.slice(cur)), boldWords);
+  }
+  return out;
+}
+
+function renderStimulusHTML(sec) {
+  const stim = sec.stimulus;
+  const boldWords = stim.bold_words || [];
+  const activeSpans = [];
+  for (const q of sec.questions) {
+    if (state.ev[q.id]) {
+      for (const sp of (q.evidence_spans || [])) {
+        for (const sub of String(sp).split('\n').map(x => x.trim()).filter(Boolean)) {
+          activeSpans.push({ qid: q.id, span: sub });
+        }
+      }
+    }
+  }
+  const raw = stim.text || '';
+
+  if (stim.type === 'table') {
+    const lines = raw.split('\n').map(l => l.trim()).filter(Boolean);
+    const rows = [];
+    const notes = [];
+    for (const ln of lines) {
+      if (ln.includes('|')) rows.push(ln);
+      else notes.push(ln);
+    }
+    let htmlOut = '';
+    if (rows.length) {
+      const parsed = rows.map(r => r.split('|').map(c => c.trim()));
+      const ncols = Math.max(...parsed.map(r => r.length));
+      htmlOut += '<table class="htable">';
+      rows.forEach((rawRow, rIdx) => {
+        const cells = parsed[rIdx];
+        while (cells.length < ncols) cells.push('');
+        const isHeader = rIdx === 0 && /^(day|time|student|name|club|city|person|place|country|activity|item|category)/i.test(cells[0]);
+        const tag = isHeader ? 'th' : 'td';
+        // Check if any activeSpan matches the full rawRow (containing '|')
+        const rowMatches = activeSpans.filter(a => rawRow.includes(a.span) && a.span.includes('|'));
+        const cellSpans = activeSpans.filter(a => !a.span.includes('|'));
+        htmlOut += '<tr>';
+        cells.forEach((cellText, cIdx) => {
+          if (rowMatches.length) {
+            const qids = [...new Set(rowMatches.map(m => m.qid))];
+            const badge = cIdx === 0 ? qids.map(id => '<span class="ev-tag">' + escHtml(id) + '</span>').join('') : '';
+            htmlOut += '<' + tag + '><mark class="ev-hl" data-qid="' + escHtml(qids.join(',')) + '">' + badge + applyBoldWords(escHtml(cellText), boldWords) + '</mark></' + tag + '>';
+          } else {
+            htmlOut += '<' + tag + '>' + renderLineWithHighlights(cellText, cellSpans, boldWords) + '</' + tag + '>';
+          }
+        });
+        htmlOut += '</tr>';
+      });
+      htmlOut += '</table>';
+    }
+    for (const n of notes) {
+      htmlOut += '<div class="htable-note">' + renderLineWithHighlights(n, activeSpans, boldWords) + '</div>';
+    }
+    return htmlOut;
+  }
+
+  if (stim.type === 'dialogue') {
+    const lines = raw.split('\n').map(l => l.trim()).filter(Boolean);
+    return lines.map(ln => {
+      const ci = ln.indexOf(':');
+      if (ci > 0 && ci <= 28) {
+        const spk = ln.slice(0, ci).trim();
+        const rest = ln.slice(ci + 1).trim();
+        const fullMatch = activeSpans.some(a => ln.includes(a.span) && !rest.includes(a.span));
+        if (fullMatch) {
+          return '<div class="dial-row"><div>' + renderLineWithHighlights(ln, activeSpans, boldWords) + '</div></div>';
+        }
+        return '<div class="dial-row"><span class="spk-badge">' + escHtml(spk) + '</span><div>' + renderLineWithHighlights(rest, activeSpans, boldWords) + '</div></div>';
+      }
+      return '<div class="dial-row"><div>' + renderLineWithHighlights(ln, activeSpans, boldWords) + '</div></div>';
+    }).join('');
+  }
+
+  if (stim.type === 'cards') {
+    const lines = raw.split('\n').map(l => l.trim()).filter(Boolean);
+    return lines.map(ln => '<div class="card-row">' + renderLineWithHighlights(ln, activeSpans, boldWords) + '</div>').join('');
+  }
+
+  // passage
+  const paras = raw.split('\n').map(l => l.trim()).filter(Boolean);
+  return paras.map(p => '<p>' + renderLineWithHighlights(p, activeSpans, boldWords) + '</p>').join('');
+}
+
+function renderModelAnswer(q, showHighlights) {
+  const ans = q.answer || '';
+  const hs = q.model_highlights || [];
+  if (!showHighlights || !hs.length) {
+    return escHtml(ans).replace(/\n/g, '<br>');
+  }
+  const matches = [];
+  for (const h of hs) {
+    const idx = ans.indexOf(h);
+    if (idx !== -1) matches.push({ start: idx, end: idx + h.length });
+  }
+  matches.sort((a, b) => a.start - b.start);
+  const merged = [];
+  for (const m of matches) {
+    if (merged.length && m.start < merged[merged.length - 1].end) {
+      merged[merged.length - 1].end = Math.max(merged[merged.length - 1].end, m.end);
+    } else merged.push({ ...m });
+  }
+  let out = '', cur = 0;
+  for (const seg of merged) {
+    if (seg.start > cur) out += escHtml(ans.slice(cur, seg.start));
+    out += '<mark class="mh-hl">' + escHtml(ans.slice(seg.start, seg.end)) + '</mark>';
+    cur = seg.end;
+  }
+  if (cur < ans.length) out += escHtml(ans.slice(cur));
+  return out.replace(/\n/g, '<br>');
+}
+
+function renderTabs() {
+  const tb = document.getElementById('tabbar');
+  tb.innerHTML = EXAM.sections.map((sec, i) => {
+    const isW = sec.stimulus.type === 'none';
+    return '<button class="tab' + (i === curIdx ? ' active' : '') + '" onclick="selectSection(' + i + ')">' +
+      '<span class="tab-dot' + (isW ? ' writing' : '') + '"></span>' +
+      escHtml(sec.letter) + ' · ' + escHtml(sec.outcome_code) +
+      '</button>';
+  }).join('');
+  const activeTab = tb.querySelector('.tab.active');
+  if (activeTab) activeTab.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+}
+
+function renderWorkspace(scrollToQid) {
+  const sec = EXAM.sections[curIdx];
+  const ws = document.getElementById('workspace');
+  const isWriting = sec.stimulus.type === 'none';
+
+  const banner =
+    '<div class="sec-banner">' +
+      '<div class="sec-banner-left">' +
+        '<span class="sec-letter">' + escHtml(sec.letter) + '</span>' +
+        '<span class="sec-instr">' + escHtml(sec.instruction) + '</span>' +
+      '</div>' +
+      '<div style="display:flex;gap:8px;align-items:center;flex-shrink:0;">' +
+        '<span class="sec-outcome-chip">' + escHtml(sec.outcome_code) + '</span>' +
+        '<span class="sec-pts-chip">' + sec.points + ' pts</span>' +
+      '</div>' +
+    '</div>';
+
+  if (isWriting) {
+    const q = sec.questions[0];
+    const hOn = !!state.hints[q.id];
+    const aOn = !!state.ans[q.id];
+    const mOn = !!state.mh[q.id];
+    const checklistItems = [
+      'Follow the outcome target: ' + sec.outcome_desc,
+      'Check grammar, punctuation, and sentence connectors.',
+      (q.model_highlights && q.model_highlights.length)
+        ? 'Try using key structures (' + q.model_highlights.length + ' highlighted patterns in the model answer).'
+        : 'Write complete, clear English sentences.'
+    ];
+    ws.innerHTML = banner +
+      '<div class="writing-wrap"><div class="writing-card">' +
+        '<div class="panel-head"><span>Writing Task · ' + escHtml(q.id) + '</span><span>' + q.points + ' pts</span></div>' +
+        '<div class="writing-body">' +
+          '<div class="w-prompt">' + escHtml(q.prompt) + '</div>' +
+          '<div class="w-checklist"><strong>Writing Checklist</strong><ul>' +
+            checklistItems.map(c => '<li>' + escHtml(c) + '</li>').join('') +
+          '</ul></div>' +
+          '<div class="q-btns">' +
+            '<button class="qbtn qbtn-hint' + (hOn ? ' on' : '') + '" data-action="hint" data-qid="' + escHtml(q.id) + '" onclick="toggleHint(this.dataset.qid)">İpucu</button>' +
+            '<button class="qbtn qbtn-ans' + (aOn ? ' on' : '') + '" data-action="ans" data-qid="' + escHtml(q.id) + '" onclick="toggleAns(this.dataset.qid)">Örnek Cevap</button>' +
+            '<button class="qbtn qbtn-ev' + (mOn ? ' on' : '') + '" data-action="mh" data-qid="' + escHtml(q.id) + '" onclick="toggleMh(this.dataset.qid)">Yapıları Vurgula</button>' +
+          '</div>' +
+          '<div class="reveal-box hint-box' + (hOn ? ' show' : '') + '"><strong>İpucu:</strong> ' + escHtml(q.hint) + '</div>' +
+          '<div class="model-box' + (aOn ? ' show' : '') + '">' + renderModelAnswer(q, mOn) + '</div>' +
+        '</div>' +
+      '</div></div>';
+  } else {
+    const qHtml = sec.questions.map(q => {
+      const hOn = !!state.hints[q.id];
+      const eOn = !!state.ev[q.id];
+      const aOn = !!state.ans[q.id];
+      return '<div class="q-card">' +
+        '<div class="q-top">' +
+          '<span class="q-id">' + escHtml(q.id) + '</span>' +
+          '<span class="q-text">' + escHtml(q.prompt) + '</span>' +
+          '<span class="q-pt">' + q.points + ' pts</span>' +
+        '</div>' +
+        '<div class="q-btns">' +
+          '<button class="qbtn qbtn-hint' + (hOn ? ' on' : '') + '" data-action="hint" data-qid="' + escHtml(q.id) + '" onclick="toggleHint(this.dataset.qid)">İpucu</button>' +
+          '<button class="qbtn qbtn-ev' + (eOn ? ' on' : '') + '" data-action="ev" data-qid="' + escHtml(q.id) + '" onclick="toggleEv(this.dataset.qid)">Metinde Göster</button>' +
+          '<button class="qbtn qbtn-ans' + (aOn ? ' on' : '') + '" data-action="ans" data-qid="' + escHtml(q.id) + '" onclick="toggleAns(this.dataset.qid)">Cevabı Göster</button>' +
+        '</div>' +
+        '<div class="reveal-box hint-box' + (hOn ? ' show' : '') + '"><strong>İpucu:</strong> ' + escHtml(q.hint) + '</div>' +
+        '<div class="reveal-box ans-box' + (aOn ? ' show' : '') + '"><strong>Cevap:</strong> ' + escHtml(q.answer) + '</div>' +
+      '</div>';
+    }).join('');
+
+    ws.innerHTML = banner +
+      '<div class="split">' +
+        '<div class="panel">' +
+          '<div class="panel-head"><span>' + escHtml(sec.stimulus.title || 'Reading / Context') + '</span><span style="font-size:12px;color:#64748B;">Reading / Context</span></div>' +
+          '<div class="panel-body" id="stimPanel"><div class="stim-content">' + renderStimulusHTML(sec) + '</div></div>' +
+        '</div>' +
+        '<div class="panel">' +
+          '<div class="panel-head"><span>Questions (' + sec.questions.length + ')</span><span style="font-size:12px;color:#64748B;">Interactive</span></div>' +
+          '<div class="panel-body">' + qHtml + '</div>' +
+        '</div>' +
+      '</div>';
+
+    if (scrollToQid) {
+      const sp = document.getElementById('stimPanel');
+      if (sp) {
+        const mk = sp.querySelector('mark.ev-hl[data-qid*="' + scrollToQid + '"]');
+        if (mk) mk.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+  }
+
+  document.getElementById('stepInfo').textContent =
+    'Section ' + (curIdx + 1) + ' / ' + EXAM.sections.length + ' · ' + sec.letter + ' (' + sec.outcome_code + ')';
+  document.getElementById('btnPrev').disabled = curIdx === 0;
+  document.getElementById('btnNext').disabled = curIdx === EXAM.sections.length - 1;
+}
+
+function selectSection(i) { curIdx = i; renderTabs(); renderWorkspace(); }
+function goStep(d) {
+  const ni = curIdx + d;
+  if (ni >= 0 && ni < EXAM.sections.length) selectSection(ni);
+}
+function toggleHint(qid) { state.hints[qid] = !state.hints[qid]; renderWorkspace(); }
+function toggleEv(qid) {
+  state.ev[qid] = !state.ev[qid];
+  renderWorkspace(state.ev[qid] ? qid : null);
+}
+function toggleAns(qid) { state.ans[qid] = !state.ans[qid]; renderWorkspace(); }
+function toggleMh(qid) {
+  state.mh[qid] = !state.mh[qid];
+  if (state.mh[qid]) state.ans[qid] = true;
+  renderWorkspace();
+}
+function toggleShowAll() {
+  const sec = EXAM.sections[curIdx];
+  const allOn = sec.questions.every(q => state.ans[q.id]);
+  for (const q of sec.questions) {
+    state.ans[q.id] = !allOn;
+    if (sec.stimulus.type !== 'none') state.ev[q.id] = !allOn;
+    else state.mh[q.id] = !allOn;
+  }
+  renderWorkspace();
+}
+function resetSection() {
+  const sec = EXAM.sections[curIdx];
+  for (const q of sec.questions) {
+    state.hints[q.id] = false;
+    state.ev[q.id] = false;
+    state.ans[q.id] = false;
+    state.mh[q.id] = false;
+  }
+  clearPen();
+  renderWorkspace();
+}
+function toggleFullscreen() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+  else document.exitFullscreen().catch(() => {});
+}
+
+// Pen overlay
+const canvas = document.getElementById('penCanvas');
+const ctx = canvas.getContext('2d');
+let penActive = false, drawing = false, penColor = '#E94E35';
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight - 106;
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+function togglePen() {
+  penActive = !penActive;
+  canvas.classList.toggle('drawing', penActive);
+  document.getElementById('btnPen').classList.toggle('active', penActive);
+  document.getElementById('penTools').classList.toggle('show', penActive);
+}
+function setPenColor(c) { penColor = c; }
+function clearPen() { ctx.clearRect(0, 0, canvas.width, canvas.height); }
+canvas.addEventListener('pointerdown', e => {
+  if (!penActive) return;
+  drawing = true;
+  ctx.strokeStyle = penColor;
+  ctx.lineWidth = 3.2;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(e.offsetX, e.offsetY);
+});
+canvas.addEventListener('pointermove', e => {
+  if (!drawing) return;
+  ctx.lineTo(e.offsetX, e.offsetY);
+  ctx.stroke();
+});
+window.addEventListener('pointerup', () => { drawing = false; });
+
+window.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') goStep(1);
+  if (e.key === 'ArrowLeft') goStep(-1);
+});
+
+renderTabs();
+renderWorkspace();
+</script>
+</body>
+</html>
