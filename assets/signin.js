@@ -10,6 +10,8 @@
       });
     } catch (e) { sb = null; }
   }
+  window.hocambuneTeacherGateClient = sb; /* WEB-55: shared client for the teachers gate */
+  var ON_TEACHERS = /^\/teachers\//.test(window.location.pathname);
 
   function msgBox() { return document.querySelector('.reg-status') || document.querySelector('.si-msg'); }
   function say(text) { var m = msgBox(); if (!m) return; m.textContent = text; m.hidden = false; }
@@ -48,6 +50,11 @@
         if (!Object.keys(patch).length) return r;
         return sb.from('teacher_profiles').update(patch).eq('id', user.id);
       }
+      /* WEB-55: merely signing in no longer creates a teacher registration.
+         A new row is created only by the registration form, or by Google sign-in started on /register/. */
+      var fromRegister = false;
+      try { fromRegister = sessionStorage.getItem('hb_reg_google') === '1'; } catch (e) {}
+      if (!extra.terms && !fromRegister) return { missing: true };
       var row = {
         id: user.id,
         full_name: extra.full_name || meta.full_name || meta.name || '',
@@ -90,15 +97,29 @@
   var REVOKED_MSG = 'Your teacher membership has been canceled.';
   function isRevoked(res) { return !!(res && res.revoked === true); }
   function rejectRevoked() {
+    if (ON_TEACHERS) return Promise.resolve(); /* WEB-55: the gate shows the inactive message and Sign out */
     return signOutSafely().then(function () { showSignedOut(); busy(false); say(REVOKED_MSG); });
   }
 
   /* Google: used by register.js (data-auth) and by the teachers page button (data-signin). */
-  window.hocambuneGoogleSignIn = function () {
+  function nextDest() {
+    var n = '';
+    try { n = new URLSearchParams(window.location.search).get('next') || ''; } catch (e) {}
+    if (!/^\/teachers\//.test(n) || n.indexOf('//') >= 0 || n.indexOf('..') >= 0 || n.indexOf('\\') >= 0) return TEACHERS;
+    return window.location.origin + n;
+  }
+  window.hocambuneNextDest = nextDest;
+  window.hocambuneGoogleSignIn = function (redirectTo) {
     if (!sb) { say('Sign-in is not available right now. Please try again later.'); return; }
     busy(true);
-    try { if (signin) sessionStorage.setItem('hb_oauth_teachers', '1'); } catch (e) {}
-    sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: TEACHERS, queryParams: { prompt: 'select_account' } } }).then(function (res) {
+    var dest = TEACHERS;
+    if (typeof redirectTo === 'string' && redirectTo.indexOf(window.location.origin + '/teachers/') === 0) dest = redirectTo;
+    try {
+      if (signin) sessionStorage.setItem('hb_oauth_teachers', '1');
+      if (/^\/register\//.test(window.location.pathname)) sessionStorage.setItem('hb_reg_google', '1');
+      if (/^\/register\//.test(window.location.pathname)) { var nd = nextDest(); if (nd !== TEACHERS) sessionStorage.setItem('hb_gate_next', nd.slice(window.location.origin.length)); }
+    } catch (e) {}
+    sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: dest, queryParams: { prompt: 'select_account' } } }).then(function (res) {
       if (res && res.error) { busy(false); say(friendly(res.error)); }
     }).catch(function (err) { busy(false); say(friendly(err)); });
   };
@@ -131,7 +152,7 @@
       if (d.session && d.user) {
         return saveProfile(d.user, { full_name: data.full_name, levels: data.levels, terms: true, city: data.city, country: data.country, school_name: data.school_name }).then(function (r) {
           if (isRevoked(r)) return rejectRevoked();
-          window.location.href = TEACHERS;
+          window.location.href = nextDest();
         });
       }
       busy(false);
@@ -139,6 +160,25 @@
       var form = document.getElementById('reg-form');
       if (form && form.elements.password) form.elements.password.value = '';
     }).catch(function (err) { busy(false); say(friendly(err)); });
+  };
+
+  /* WEB-55: /register/ — a Google user who is signed in but has no teacher_profiles row completes registration here. */
+  window.hocambuneCompleteRegistration = function (data) {
+    if (!sb) { say('Registration is not available right now. Please try again later.'); return Promise.resolve(false); }
+    return sb.auth.getSession().then(function (res) {
+      var session = res && res.data && res.data.session;
+      if (!session) return false;
+      data = data || {};
+      busy(true);
+      try { sessionStorage.setItem('hb_reg_google', '1'); } catch (e) {}
+      return saveProfile(session.user, { full_name: data.full_name, levels: data.levels, terms: true, city: data.city, country: data.country, school_name: data.school_name, register: true }).then(function (r) {
+        try { sessionStorage.removeItem('hb_reg_google'); } catch (e) {}
+        if (isRevoked(r)) { busy(false); say(REVOKED_MSG); return true; }
+        if (r && r.error) { busy(false); say(friendly(r.error)); return true; }
+        window.location.href = nextDest();
+        return true;
+      });
+    }).catch(function () { return false; });
   };
 
   /* Teachers page: Google button + signed-in state. */

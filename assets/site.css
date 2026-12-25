@@ -1476,3 +1476,18 @@ body.page-aud .foot .foot-actions{display:none}
 .gate:hover .go::before,.gate:focus-visible .go::before{transform:translateX(-70%);opacity:1}
 @media (max-width:768px){.gate .go{width:92px;height:40px}.gate .go .knob{width:28px;height:28px}.gate .go .knob svg{width:16px;height:16px}.gate:hover .go .knob,.gate:focus-visible .go .knob{transform:translateX(-52px)}}
 @media (prefers-reduced-motion:reduce){.gate .go .knob,.gate .go::before{transition:none!important}}
+/* WEB-55: teachers registration gate */
+.tgate{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#F6F5EE;padding:16px}
+.tgate-card{width:560px;max-width:100%;background:#fff;border:4px solid #141B5C;border-radius:32px;box-shadow:8px 8px 0 #141B5C;padding:22px 40px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.tgate-brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:"Luckiest Guy";font-size:30px;color:#141B5C;letter-spacing:.5px}
+.tgate-brand img{width:64px;height:64px;border-radius:50%}
+.tgate-brand b{color:#FF765E}
+.tgate-pane{display:none;flex-direction:column;align-items:center;gap:12px}
+.tgate[data-state="anon"] .tgate-anon,.tgate[data-state="inactive"] .tgate-inactive,.tgate[data-state="error"] .tgate-error{display:flex}
+.tgate-title{font-family:"Luckiest Guy";font-weight:400;font-size:46px;line-height:1;margin:4px 0 0;color:#141B5C}
+.tgate-sub{font:600 16px/1.45 Poppins,sans-serif;color:#1B2266;margin:0;max-width:440px}
+.tgate .gbtn{margin-top:4px;padding:13px 28px;font-size:17px;box-shadow:0 5px 0 #141B5C;background:#FFC93C}
+.tgate .gbtn:hover{background:#FFD966;transform:translateY(-1px)}
+.tgate .tgate-signout{background:#fff}
+.tgate-msg{font:600 14px Poppins,sans-serif;color:#C2412D;margin:0}
+.tgate-back{font:600 15px Poppins,sans-serif;color:#141B5C;text-decoration:underline;margin-top:2px}

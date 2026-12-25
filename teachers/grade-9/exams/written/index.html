@@ -11,9 +11,10 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../../../../assets/favicon-32.png">
 <link rel="apple-touch-icon" href="../../../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../../../assets/fonts/luckiest-guy-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../../../assets/site.css?v=55">
+<link rel="stylesheet" href="../../../../assets/site.css?v=56">
 <script src="../../../../assets/written-exam.js?v=5" defer></script>
-</head>
+<style id="tgate-css">html:not(.tgate-ok) body>*:not(#tgate){display:none!important}html:not(.tgate-ok) body{background:#F6F5EE}#tgate[hidden]{display:none!important}</style>
+<noscript><style>html body>#tgate{display:flex!important}#tgate .tgate-google{display:none}</style><p style="position:fixed;top:70%;left:0;right:0;text-align:center;font:600 16px Poppins,sans-serif;color:#141B5C;z-index:100000">Please enable JavaScript to sign in.</p></noscript></head>
 <body class="page-exams page-wx">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><a class="brand" href="../../../../" aria-label="Hocam bu ne? home">Hocam <b>bu ne?</b></a><nav aria-label="Main"><a class="nv nv-home" href="../../../../teachers/" aria-label="All Grades" title="All Grades"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-5.5h5V20"/></svg></a><a class="nv nv-back" href="../" aria-label="Back" title="Back"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></a><a class="nv nv-units" href="../../../../teachers/grade-9/#unit-packs">Unit Packs</a><a class="nv nv-games" href="../../../../teachers/grade-9/games/">Games</a><a class="nv nv-exams" href="../../../../teachers/grade-9/exams/" aria-current="page">Exams</a></nav><span class="badge teachers"><i></i>Teacher</span></header>
@@ -62,9 +63,34 @@
 </main>
 <div class="wx-tip" id="wx-tip" role="tooltip" hidden></div>
 
+<div id="tgate" class="tgate" data-state="anon" role="dialog" aria-modal="true" aria-labelledby="tgate-title">
+  <div class="tgate-card">
+    <a class="tgate-brand" href="/" aria-label="Hocam bu ne? home"><img src="/assets/logo-160.webp" width="64" height="64" alt=""><span>Hocam <b>bu ne?</b></span></a>
+    <div class="tgate-pane tgate-anon">
+      <h1 id="tgate-title" class="tgate-title">Teachers Only</h1>
+      <p class="tgate-sub">Sign in with Google and complete your free teacher registration to access all teacher materials.</p>
+      <button class="gbtn tgate-google" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h6.2a5.3 5.3 0 0 1-2.3 3.5v2.9h3.7c2.2-2 3.4-5 3.4-8.4z"/><path fill="#34A853" d="M12 24c3.1 0 5.7-1 7.6-2.8l-3.7-2.9c-1 .7-2.4 1.1-3.9 1.1-3 0-5.5-2-6.4-4.7H1.8v3A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.6 14.7a7.2 7.2 0 0 1 0-4.6v-3H1.8a12 12 0 0 0 0 10.6z"/><path fill="#EA4335" d="M12 4.8c1.7 0 3.2.6 4.4 1.7l3.3-3.3A12 12 0 0 0 1.8 7.1l3.8 3C6.5 6.8 9 4.8 12 4.8z"/></svg>Sign in with Google</button>
+    </div>
+    <div class="tgate-pane tgate-inactive">
+      <h1 class="tgate-title">Teacher Membership Inactive</h1>
+      <p class="tgate-sub">Your teacher access is currently inactive.</p>
+      <button class="gbtn tgate-signout" type="button">Sign out</button>
+    </div>
+    <div class="tgate-pane tgate-error">
+      <h1 class="tgate-title">Teachers Only</h1>
+      <p class="tgate-sub">We could not check your teacher access.</p>
+      <button class="gbtn tgate-retry" type="button">Try again</button>
+    </div>
+    <p class="tgate-msg" role="status" aria-live="polite" hidden></p>
+    <a class="tgate-back" href="/">&larr; Back to Home</a>
+  </div>
+</div>
 <footer class="foot"><span>Hocam bu ne? · Original materials. Not affiliated with any official institution.</span><span class="foot-actions"><a class="ig" href="https://www.instagram.com/hocambunetr/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true" focusable="false"><defs><radialGradient id="igg" cx=".3" cy="1.05" r="1.25"><stop offset="0" stop-color="#FFDD55"/><stop offset=".12" stop-color="#FFDD55"/><stop offset=".5" stop-color="#FF543E"/><stop offset=".78" stop-color="#C837AB"/><stop offset="1" stop-color="#5B51D8"/></radialGradient></defs><rect x="2" y="2" width="44" height="44" rx="13" fill="url(#igg)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3.4"/><circle cx="24" cy="24" r="6.2" fill="none" stroke="#fff" stroke-width="3.4"/><circle cx="31.6" cy="16.4" r="2.2" fill="#fff"/></svg></a><button type="button" class="fb-open" id="fb-open" aria-haspopup="dialog" aria-controls="fb-modal"><svg class="fb-ico" viewBox="0 0 48 48" width="26" height="26" aria-hidden="true" focusable="false"><path d="M15 31.5 9.5 41.5 24 33.5Z" fill="#FFC93C" stroke="#141B5C" stroke-width="3.2" stroke-linejoin="round"/><rect x="3.5" y="4.5" width="41" height="30" rx="12" fill="#FFC93C" stroke="#141B5C" stroke-width="3.2"/><path d="M10 11.5c3-3 8-4 12-3.5" fill="none" stroke="#FFF6CC" stroke-width="3" stroke-linecap="round"/><path d="M24 9.6l3.05 6.2 6.85 1-4.95 4.8 1.17 6.8L24 25.2l-6.12 3.2 1.17-6.8-4.95-4.8 6.85-1z" fill="#FF6F61" stroke="#141B5C" stroke-width="2.2" stroke-linejoin="round"/></svg><span class="fb-txt">Suggestions</span></button><div class="fb-modal" id="fb-modal" role="dialog" aria-modal="true" aria-labelledby="fb-title" hidden><div class="fb-card"><button type="button" class="fb-x" id="fb-close" aria-label="Close">&times;</button><h2 class="fb-title" id="fb-title">Suggestions &amp; Feedback</h2><p class="fb-sub">Share an idea, request, or note with us.</p><form class="fb-form" id="fb-form" novalidate><div class="fb-rate"><span class="fb-label" id="fb-rate-label">Rating (optional)</span><div class="fb-stars" id="fb-stars" role="radiogroup" aria-labelledby="fb-rate-label"><button type="button" class="fb-star" role="radio" aria-checked="false" data-v="1" aria-label="1 star" tabindex="0"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z" stroke-linejoin="round"/></svg></button><button type="button" class="fb-star" role="radio" aria-checked="false" data-v="2" aria-label="2 stars" tabindex="-1"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z" stroke-linejoin="round"/></svg></button><button type="button" class="fb-star" role="radio" aria-checked="false" data-v="3" aria-label="3 stars" tabindex="-1"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z" stroke-linejoin="round"/></svg></button><button type="button" class="fb-star" role="radio" aria-checked="false" data-v="4" aria-label="4 stars" tabindex="-1"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z" stroke-linejoin="round"/></svg></button><button type="button" class="fb-star" role="radio" aria-checked="false" data-v="5" aria-label="5 stars" tabindex="-1"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z" stroke-linejoin="round"/></svg></button></div></div><div class="fb-row"><div class="fb-field"><label for="fb-name">Name (optional)</label><input id="fb-name" name="name" type="text" maxlength="120" autocomplete="name"></div><div class="fb-field"><label for="fb-email">Email (optional)</label><input id="fb-email" name="email" type="email" maxlength="160" autocomplete="email"></div></div><div class="fb-field"><label for="fb-message">Message</label><textarea id="fb-message" name="message" rows="4" maxlength="2000" required></textarea></div><p class="fb-msg" id="fb-status" role="status" aria-live="polite" hidden></p><button type="submit" class="fb-send" id="fb-send">Send</button></form></div></div></span></footer>
 <script src="../../../../assets/track.js?v=29" defer></script>
 <script src="../../../../assets/auth-config.js?v=28" defer></script>
 <script src="../../../../assets/feedback.js?v=3" defer></script>
+<script src="../../../../assets/supabase-js-2.49.1.js?v=28" defer></script>
+<script src="../../../../assets/signin.js?v=43" defer></script>
+<script src="../../../../assets/teacher-gate.js?v=1" defer></script>
 </body>
 </html>
