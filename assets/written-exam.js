@@ -7,38 +7,51 @@
   function cydOn() { try { return localStorage.getItem(KEY) === "1"; } catch (e) { return false; } }
 
 
-  /* WEB-46: Term 1 · Exam 2 student exam PDF for the selected scenario (ÇYDEM-aware on Grades 5-7) */
+  /* WEB-46/WEB-48: Term 1 · Exam 2 exam PDF, Word and Answer Key for the selected scenario (ÇYDEM-aware on Grades 5-7) */
   var GRADE = (location.pathname.match(/grade-(\d+)/) || [])[1] || '';
   function pdfSync(v) {
-    var el = v.querySelector('.wx-pdf');
-    if (!el || !GRADE) return;
+    if (!GRADE) return;
     var t = v.querySelector('.wx-segb[data-term].active').dataset.term;
     var x = v.querySelector('.wx-segb[data-exam].active').dataset.exam;
     var ok = t === '1' && x === '2';
-    if (ok) {
-      var cur = v.querySelector('.wx-sp.active');
-      var s = cur ? +cur.dataset.s : 1;
-      var grp = GRADE + (v.dataset.cyd === '1' ? '-cydem' : '') + '-d1-y2';
-      var a = el;
-      if (el.tagName !== 'A') {
-        a = document.createElement('a');
-        a.className = el.className;
-        a.innerHTML = '<span>PDF</span>';
-        el.parentNode.replaceChild(a, el);
+    var cur = v.querySelector('.wx-sp.active');
+    var s = cur ? +cur.dataset.s : 1;
+    var grp = GRADE + (v.dataset.cyd === '1' ? '-cydem' : '') + '-d1-y2';
+    var base = '../../../../dosyalar/yazili/d1-y2/' + grp + '-senaryo' + s;
+    /* WEB-46 PDF; WEB-48 Word (.docx) + Answer Key, all Term 1 · Exam 2 only */
+    [['.wx-pdf', 'PDF', base + '.pdf', false],
+     ['.wx-word', 'Word (.docx)', base + '.docx', true],
+     ['.wx-key', 'Answer Key', base + '-cevap-anahtari.pdf', false]].forEach(function (d) {
+      var el = v.querySelector(d[0]);
+      if (!el) return;
+      if (ok) {
+        var a = el;
+        if (el.tagName !== 'A') {
+          a = document.createElement('a');
+          a.className = el.className;
+          a.innerHTML = '<span>' + d[1] + '</span>';
+          el.parentNode.replaceChild(a, el);
+        }
+        a.setAttribute('href', d[2]);
+        if (d[3]) {
+          a.setAttribute('download', '');
+          a.removeAttribute('target');
+          a.removeAttribute('rel');
+        } else {
+          a.setAttribute('target', '_blank');
+          a.setAttribute('rel', 'noopener noreferrer');
+        }
+        a.removeAttribute('aria-disabled');
+        a.removeAttribute('title');
+      } else if (el.tagName === 'A') {
+        var sp = document.createElement('span');
+        sp.className = el.className;
+        sp.setAttribute('aria-disabled', 'true');
+        sp.setAttribute('title', 'Soon');
+        sp.innerHTML = '<span>' + d[1] + '</span><em>Soon</em>';
+        el.parentNode.replaceChild(sp, el);
       }
-      a.setAttribute('href', '../../../../dosyalar/yazili/d1-y2/' + grp + '-senaryo' + s + '.pdf');
-      a.setAttribute('target', '_blank');
-      a.setAttribute('rel', 'noopener noreferrer');
-      a.removeAttribute('aria-disabled');
-      a.removeAttribute('title');
-    } else if (el.tagName === 'A') {
-      var sp = document.createElement('span');
-      sp.className = el.className;
-      sp.setAttribute('aria-disabled', 'true');
-      sp.setAttribute('title', 'Soon');
-      sp.innerHTML = '<span>PDF</span><em>Soon</em>';
-      el.parentNode.replaceChild(sp, el);
-    }
+    });
   }
 
   function select(v, s) {

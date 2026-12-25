@@ -1,0 +1,931 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11. Sınıf · Study Edition (All Outcomes) — hocambune</title>
+<style>
+:root {
+  --navy: #1F2F56;
+  --navy-dark: #15213D;
+  --coral: #E94E35;
+  --gold: #F7B538;
+  --gold-soft: #FDE68A;
+  --teal: #2A9D8F;
+  --cream: #FAF7F2;
+  --card: #FFFFFF;
+  --ink: #0F172A;
+  --muted: #475569;
+  --border: #E2E8F0;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Segoe UI', 'DejaVu Sans', system-ui, -apple-system, sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+}
+.app {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+}
+/* Top bar */
+.topbar {
+  height: 54px;
+  background: var(--navy);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  gap: 12px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(15,23,42,0.18);
+}
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.brand-pill {
+  background: var(--coral);
+  color: #FFFFFF;
+  font-weight: 900;
+  font-size: 14px;
+  letter-spacing: 0.3px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.grade-badge {
+  background: var(--gold);
+  color: var(--navy-dark);
+  font-weight: 800;
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+.top-sub {
+  font-size: 14px;
+  font-weight: 600;
+  color: #E2E8F0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.tbtn {
+  border: 1.5px solid rgba(255,255,255,0.28);
+  background: rgba(255,255,255,0.1);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.tbtn:hover { background: rgba(255,255,255,0.22); }
+.tbtn.active { background: var(--coral); border-color: var(--coral); }
+.tbtn.gold { background: var(--gold); color: var(--navy-dark); border-color: var(--gold); }
+
+/* Outcome tab strip */
+.tabbar {
+  height: 44px;
+  background: #FFFFFF;
+  border-bottom: 1.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  flex-shrink: 0;
+  scrollbar-width: thin;
+}
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: #F8FAFC;
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.14s;
+}
+.tab:hover { border-color: var(--navy); background: #EFF6FF; }
+.tab.active {
+  background: var(--navy);
+  color: #FFFFFF;
+  border-color: var(--navy);
+}
+.tab-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--teal);
+}
+.tab-dot.writing { background: var(--coral); }
+
+/* Workspace */
+.workspace {
+  flex: 1;
+  min-height: 0;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+}
+.sec-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--border);
+  border-left: 5px solid var(--navy);
+  border-radius: 10px;
+  padding: 8px 14px;
+  flex-shrink: 0;
+}
+.sec-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.sec-letter {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--navy);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.sec-instr {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.sec-outcome-chip {
+  background: #EEF2FF;
+  color: var(--navy);
+  border: 1px solid #C7D2FE;
+  border-radius: 6px;
+  padding: 3px 9px;
+  font-size: 12.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.sec-pts-chip {
+  background: var(--gold-soft);
+  color: #78350F;
+  border-radius: 6px;
+  padding: 3px 9px;
+  font-size: 12.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* Split view for reading */
+.split {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 14px;
+}
+.panel {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  box-shadow: 0 2px 8px rgba(15,23,42,0.05);
+  overflow: hidden;
+}
+.panel-head {
+  padding: 9px 15px;
+  background: #F8FAFC;
+  border-bottom: 1.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--navy);
+  flex-shrink: 0;
+}
+.panel-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 15px 18px;
+}
+.stim-content {
+  font-size: 18px;
+  line-height: 1.62;
+  color: #0F172A;
+}
+.stim-content p { margin: 0 0 10px; }
+.stim-content p:last-child { margin-bottom: 0; }
+.dial-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+  align-items: flex-start;
+}
+.spk-badge {
+  background: var(--navy);
+  color: #FFFFFF;
+  font-size: 13.5px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+.card-row {
+  background: #FAF7F2;
+  border: 1px solid #E2E8F0;
+  border-left: 4px solid var(--teal);
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin-bottom: 9px;
+}
+.card-row:last-child { margin-bottom: 0; }
+.htable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16.5px;
+  line-height: 1.45;
+}
+.htable th, .htable td {
+  border: 1.5px solid #CBD5E1;
+  padding: 8px 11px;
+  text-align: left;
+  vertical-align: top;
+}
+.htable th {
+  background: #EEF2FF;
+  color: var(--navy);
+  font-weight: 800;
+}
+.htable-note {
+  margin-top: 12px;
+  padding: 10px 13px;
+  background: #FFFBEB;
+  border: 1.5px solid #FDE68A;
+  border-radius: 8px;
+  font-size: 16.5px;
+  line-height: 1.55;
+}
+
+/* Evidence highlight mark */
+mark.ev-hl {
+  background: var(--gold-soft);
+  color: #0F172A;
+  border-bottom: 3px solid var(--coral);
+  border-radius: 4px;
+  padding: 1px 4px;
+  font-weight: 600;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.ev-tag {
+  display: inline-block;
+  background: var(--coral);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 0 5px;
+  border-radius: 4px;
+  margin-right: 4px;
+  vertical-align: 1px;
+}
+
+/* Questions */
+.q-card {
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 14px;
+  margin-bottom: 10px;
+  background: #FFFFFF;
+}
+.q-card:last-child { margin-bottom: 0; }
+.q-top {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 17px;
+  line-height: 1.4;
+  margin-bottom: 9px;
+}
+.q-id {
+  background: var(--navy);
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 5px;
+  flex-shrink: 0;
+}
+.q-text { flex: 1; font-weight: 600; }
+.q-pt {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.q-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.qbtn {
+  border: none;
+  border-radius: 7px;
+  padding: 6px 12px;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.1s, opacity 0.15s;
+}
+.qbtn:active { transform: scale(0.97); }
+.qbtn-hint { background: #E6F6F4; color: #115E59; border: 1.5px solid var(--teal); }
+.qbtn-hint.on { background: var(--teal); color: #FFFFFF; }
+.qbtn-ev { background: #FEF3C7; color: #92400E; border: 1.5px solid var(--gold); }
+.qbtn-ev.on { background: var(--gold); color: var(--navy-dark); }
+.qbtn-ans { background: #EEF2FF; color: var(--navy); border: 1.5px solid var(--navy); }
+.qbtn-ans.on { background: var(--coral); color: #FFFFFF; border-color: var(--coral); }
+
+.reveal-box {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 15.5px;
+  line-height: 1.45;
+  display: none;
+}
+.reveal-box.show { display: block; }
+.hint-box {
+  background: #F0FDFA;
+  border-left: 4px solid var(--teal);
+  color: #134E4A;
+}
+.ans-box {
+  background: #FFF1F2;
+  border-left: 4px solid var(--coral);
+  color: #0F172A;
+  font-weight: 700;
+}
+
+/* Writing focused single-card workspace */
+.writing-wrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+}
+.writing-card {
+  width: 100%;
+  max-width: 980px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(15,23,42,0.06);
+}
+.writing-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 24px;
+}
+.w-prompt {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 12px;
+  line-height: 1.45;
+}
+.w-checklist {
+  background: #FAF7F2;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 14px;
+  font-size: 15.5px;
+}
+.w-checklist strong { color: var(--navy); display: block; margin-bottom: 5px; }
+.w-checklist ul { margin: 0; padding-left: 20px; }
+.w-checklist li { margin-bottom: 4px; }
+.model-box {
+  background: #F8FAFC;
+  border: 1.5px solid #CBD5E1;
+  border-left: 5px solid var(--navy);
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-size: 18px;
+  line-height: 1.65;
+  margin-top: 12px;
+  display: none;
+}
+.model-box.show { display: block; }
+mark.mh-hl {
+  background: var(--gold-soft);
+  border-bottom: 3px solid var(--teal);
+  border-radius: 4px;
+  padding: 1px 4px;
+  font-weight: 700;
+}
+
+/* Bottom stepper */
+.bottombar {
+  height: 52px;
+  background: #FFFFFF;
+  border-top: 1.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  flex-shrink: 0;
+}
+.step-btn {
+  background: var(--navy);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.step-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.step-info {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+/* Pen canvas overlay */
+#penCanvas {
+  position: fixed;
+  inset: 54px 0 52px 0;
+  width: 100vw;
+  height: calc(100vh - 106px);
+  pointer-events: none;
+  z-index: 40;
+}
+#penCanvas.drawing { pointer-events: auto; cursor: crosshair; }
+.pen-tools {
+  display: none;
+  align-items: center;
+  gap: 6px;
+}
+.pen-tools.show { display: inline-flex; }
+.swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid #FFFFFF;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand-group">
+      <span class="brand-pill">hocambune</span>
+      <span class="grade-badge">11. Sınıf · B1+/B2</span>
+      <span class="top-sub">Study Edition · All Outcomes (High School)</span>
+    </div>
+    <div class="top-actions">
+      <div class="pen-tools" id="penTools">
+        <span class="swatch" style="background:#E94E35" onclick="setPenColor('#E94E35')" title="Coral"></span>
+        <span class="swatch" style="background:#1F2F56" onclick="setPenColor('#1F2F56')" title="Navy"></span>
+        <span class="swatch" style="background:#2A9D8F" onclick="setPenColor('#2A9D8F')" title="Teal"></span>
+        <button class="tbtn" onclick="clearPen()">Clear Pen</button>
+      </div>
+      <button class="tbtn gold" id="btnShowAll" onclick="toggleShowAll()">Show All Answers</button>
+      <button class="tbtn" onclick="resetSection()">Reset</button>
+      <button class="tbtn" id="btnPen" onclick="togglePen()">Pen</button>
+      <button class="tbtn" onclick="toggleFullscreen()">Fullscreen</button>
+    </div>
+  </header>
+
+  <nav class="tabbar" id="tabbar"></nav>
+
+  <main class="workspace" id="workspace"></main>
+
+  <footer class="bottombar">
+    <button class="step-btn" id="btnPrev" onclick="goStep(-1)">← Prev</button>
+    <div class="step-info" id="stepInfo"></div>
+    <button class="step-btn" id="btnNext" onclick="goStep(1)">Next →</button>
+  </footer>
+</div>
+<canvas id="penCanvas"></canvas>
+
+<script>
+const EXAM = {"grade": 11, "school_header": "2026-2027 ____ HIGH SCHOOL", "exam_title": "11th GRADE 1st TERM 2nd WRITTEN EXAM — ALL OUTCOMES STUDY EXAM", "cefr": "B1+/B2", "total_points": 100, "sections": [{"letter": "A", "outcome_code": "E11.1.R1", "outcome_desc": "Analyze different job ads from newspapers/websites to match them with CVs.", "skill": "reading", "points": 8, "instruction": "Read the job advertisements and candidate profiles carefully, then answer the questions.", "stimulus": {"type": "cards", "title": "Job Ads & Candidate Profiles", "text": "AD 1 — Solar Field Technician (İzmir): Requires a vocational certificate in electrical systems, comfort working outdoors at heights, and a driving licence.\nAD 2 — Junior UX Researcher (Ankara): Requires a degree in Psychology or Design, strong interviewing skills, and experience running usability tests.\nAD 3 — Maritime Logistics Coordinator (Mersin): Requires fluency in English and Spanish, spreadsheet proficiency, and experience tracking international cargo shipments.\nCANDIDATE A (Baran): B.A. in Industrial Design; conducted 40+ user interviews for a mobile banking app.\nCANDIDATE B (Selin): Multilingual graduate fluent in English and Spanish; spent two summers managing port customs spreadsheets.\nCANDIDATE C (Yusuf): Certified electrical technician with clean driving licence; enjoys rooftop solar installations."}, "questions": [{"id": "A1", "prompt": "Which job ad best matches Baran, and why?", "points": 2, "answer": "AD 2 (Junior UX Researcher), because he has a degree in Industrial Design and conducted 40+ user interviews.", "hint": "Baran'ın profilindeki tasarım ve kullanıcı görüşmesi deneyimini AD 2 ile eşleştir.", "evidence_span": "CANDIDATE A (Baran): B.A. in Industrial Design; conducted 40+ user interviews for a mobile banking app.", "evidence_spans": ["CANDIDATE A (Baran): B.A. in Industrial Design; conducted 40+ user interviews for a mobile banking app."]}, {"id": "A2", "prompt": "Which job ad best matches Selin?", "points": 2, "answer": "AD 3 (Maritime Logistics Coordinator).", "hint": "Selin'in İngilizce-İspanyolca dil becerisi ve liman/tablo deneyimine bak.", "evidence_span": "CANDIDATE B (Selin): Multilingual graduate fluent in English and Spanish; spent two summers managing port customs spreadsheets.", "evidence_spans": ["CANDIDATE B (Selin): Multilingual graduate fluent in English and Spanish; spent two summers managing port customs spreadsheets."]}, {"id": "A3", "prompt": "Which job ad best matches Yusuf?", "points": 2, "answer": "AD 1 (Solar Field Technician).", "hint": "Yusuf'un elektrik sertifikası, ehliyet ve çatı güneş paneli deneyimine bak.", "evidence_span": "CANDIDATE C (Yusuf): Certified electrical technician with clean driving licence; enjoys rooftop solar installations.", "evidence_spans": ["CANDIDATE C (Yusuf): Certified electrical technician with clean driving licence; enjoys rooftop solar installations."]}, {"id": "A4", "prompt": "Which two specific requirements in AD 1 involve working conditions or transport?", "points": 2, "answer": "Comfort working outdoors at heights and a driving licence.", "hint": "AD 1 satırının ikinci yarısına bak.", "evidence_span": "comfort working outdoors at heights, and a driving licence.", "evidence_spans": ["comfort working outdoors at heights, and a driving licence."]}]}, {"letter": "B", "outcome_code": "E11.1.R2", "outcome_desc": "Find the main idea of a text on successful entrepreneurs of the 21st century.", "skill": "reading", "points": 8, "instruction": "Read the article about a modern entrepreneur and answer the questions.", "stimulus": {"type": "passage", "title": "Turning Coffee Grounds into Clean Fuel", "text": "When mechanical engineer Arda Karaca noticed that cafés in his city threw away tonnes of wet coffee grounds every week, he saw an untapped resource instead of waste. After two years of kitchen-table prototypes and several failed funding pitches, he founded a green start-up that dries and compresses coffee waste into clean-burning heating logs for bakeries. Today, his company recycles waste from over three hundred cafés and proves that persistent problem-solving around everyday waste can build both a profitable business and a cleaner city."}, "questions": [{"id": "B1", "prompt": "What is the main idea of the passage?", "points": 4, "answer": "With persistence and creativity, everyday waste like used coffee grounds can be turned into a profitable, environmentally friendly business.", "hint": "Son cümledeki genel sonuca ('proves that...') odaklan.", "evidence_span": "proves that persistent problem-solving around everyday waste can build both a profitable business and a cleaner city.", "evidence_spans": ["proves that persistent problem-solving around everyday waste can build both a profitable business and a cleaner city."]}, {"id": "B2", "prompt": "What obstacles did Arda face before founding his green start-up?", "points": 4, "answer": "Two years of kitchen-table prototypes and several failed funding pitches.", "hint": "İkinci cümlenin başındaki 'After...' ifadesine bak.", "evidence_span": "After two years of kitchen-table prototypes and several failed funding pitches", "evidence_spans": ["After two years of kitchen-table prototypes and several failed funding pitches"]}]}, {"letter": "C", "outcome_code": "E11.2.R1", "outcome_desc": "Identify lexis and expressions related to past abilities in a text.", "skill": "reading", "points": 8, "instruction": "Read the memoir excerpt and answer the questions about past abilities.", "stimulus": {"type": "passage", "title": "Growing Up Near the Sea", "text": "When I was ten, I couldn't swim in deep water without a life vest, though I was able to float calmly near the shore. My older sister, however, was a natural athlete who could dive off the wooden pier effortlessly. After a whole summer of daily lessons with a patient lifeguard, I finally managed to swim fifty metres across the bay on my own and succeeded in overcoming my fear of open water."}, "questions": [{"id": "C1", "prompt": "Which expression shows something the writer lacked the ability to do at age ten?", "points": 2, "answer": "couldn't swim (in deep water without a life vest).", "hint": "İlk cümledeki olumsuz geçmiş yetenek yapısına ('couldn't...') bak.", "evidence_span": "I couldn't swim in deep water without a life vest", "evidence_spans": ["I couldn't swim in deep water without a life vest"]}, {"id": "C2", "prompt": "What was the writer's older sister able to do effortlessly?", "points": 2, "answer": "She could dive off the wooden pier effortlessly.", "hint": "İkinci cümlede 'could' ile anlatılan yeteneğe bak.", "evidence_span": "could dive off the wooden pier effortlessly.", "evidence_spans": ["could dive off the wooden pier effortlessly."]}, {"id": "C3", "prompt": "Which phrase shows a specific difficult achievement the writer accomplished across the bay?", "points": 2, "answer": "managed to swim (fifty metres across the bay).", "hint": "Son cümlede 'finally' kelimesinden sonra gelen 'managed to...' yapısını bul.", "evidence_span": "I finally managed to swim fifty metres across the bay on my own", "evidence_spans": ["I finally managed to swim fifty metres across the bay on my own"]}, {"id": "C4", "prompt": "Which other expression in the last sentence means 'was successful in'?", "points": 2, "answer": "succeeded in (overcoming my fear of open water).", "hint": "Son cümlenin ikinci yarısındaki 'succeeded in + V-ing' yapısına bak.", "evidence_span": "succeeded in overcoming my fear of open water.", "evidence_spans": ["succeeded in overcoming my fear of open water."]}]}, {"letter": "D", "outcome_code": "E11.2.R2", "outcome_desc": "Paraphrase information in a text about people's choices.", "skill": "reading", "points": 8, "instruction": "Read the text about two students' hobby choices and paraphrase the underlined/key ideas in your own words.", "stimulus": {"type": "passage", "title": "Choosing Meaningful Hobbies", "text": "Rather than spending his entire allowance on video games, eleventh grader Kerem chose to invest in a second-hand film camera and learn street photography. Meanwhile, his classmate İpek turned down an invitation to join a competitive swimming squad so she could dedicate her weekends to volunteering at a local animal shelter."}, "questions": [{"id": "D1", "prompt": "Paraphrase Kerem's choice in your own words without copying the exact sentence.", "points": 4, "answer": "Instead of using all his pocket money to buy video games, Kerem decided to buy a used camera and take up street photography.", "hint": "'Rather than spending...' yerine 'Instead of using...', 'second-hand' yerine 'used' gibi eş anlamlı ifadeler kullan.", "evidence_span": "Rather than spending his entire allowance on video games, eleventh grader Kerem chose to invest in a second-hand film camera and learn street photography.", "evidence_spans": ["Rather than spending his entire allowance on video games, eleventh grader Kerem chose to invest in a second-hand film camera and learn street photography."]}, {"id": "D2", "prompt": "Paraphrase İpek's decision and reason in your own words.", "points": 4, "answer": "İpek refused an offer to join a competitive swimming team because she wanted to spend her weekends helping out at a nearby animal shelter.", "hint": "'turned down' = 'refused/declined', 'dedicate her weekends to' = 'spend her weekends...' şeklinde yeniden ifade et.", "evidence_span": "his classmate İpek turned down an invitation to join a competitive swimming squad so she could dedicate her weekends to volunteering at a local animal shelter.", "evidence_spans": ["his classmate İpek turned down an invitation to join a competitive swimming squad so she could dedicate her weekends to volunteering at a local animal shelter."]}]}, {"letter": "E", "outcome_code": "E11.3.R1", "outcome_desc": "Answer questions about a text on people's habits and experiences in the past.", "skill": "reading", "points": 8, "instruction": "Read the text about past community habits and answer the questions.", "stimulus": {"type": "passage", "title": "Evenings Before Streaming", "text": "In the early 1980s, my grandmother's neighbourhood in Bursa had a completely different evening rhythm. Families used to gather in shared courtyards after dinner, sipping freshly brewed tea while children played hopscotch under the streetlamps. People didn't use to rely on mobile phones to arrange visits; neighbours would simply knock on the door with a plate of warm pastries. Whenever the power went out during winter storms, everyone would light candles and listen to my grandfather's folk tales until midnight."}, "questions": [{"id": "E1", "prompt": "Where did families use to gather after dinner in the early 1980s?", "points": 2, "answer": "In shared courtyards.", "hint": "İkinci cümlede 'used to gather' ifadesinin devamına bak.", "evidence_span": "Families used to gather in shared courtyards after dinner", "evidence_spans": ["Families used to gather in shared courtyards after dinner"]}, {"id": "E2", "prompt": "How did neighbours arrange visits without mobile phones?", "points": 2, "answer": "They would simply knock on the door with a plate of warm pastries.", "hint": "Üçüncü cümlede noktalı virgülden sonraki bölüme bak.", "evidence_span": "neighbours would simply knock on the door with a plate of warm pastries.", "evidence_spans": ["neighbours would simply knock on the door with a plate of warm pastries."]}, {"id": "E3", "prompt": "What did everyone do whenever the power went out during winter storms?", "points": 2, "answer": "They would light candles and listen to the grandfather's folk tales until midnight.", "hint": "Son cümlede 'everyone would...' sonrasına bak.", "evidence_span": "everyone would light candles and listen to my grandfather's folk tales until midnight.", "evidence_spans": ["everyone would light candles and listen to my grandfather's folk tales until midnight."]}, {"id": "E4", "prompt": "Which two grammar structures in the text express repeated past habits?", "points": 2, "answer": "'used to' (and 'didn't use to') and 'would'.", "hint": "Metinde geçmiş alışkanlıklar için kullanılan iki yardımcı yapıya bak.", "evidence_span": "Families used to gather in shared courtyards after dinner", "evidence_spans": ["Families used to gather in shared courtyards after dinner", "People didn't use to rely on mobile phones", "neighbours would simply knock on the door", "everyone would light candles and listen to my grandfather's folk tales"]}]}, {"letter": "F", "outcome_code": "E11.3.R2", "outcome_desc": "Analyze a short story (plot, setting, climax, characters) to summarize it.", "skill": "reading", "points": 8, "instruction": "Read the short story and analyze its key literary elements.", "stimulus": {"type": "passage", "title": "The Lantern on the Pier", "text": "On a foggy November evening at a quiet harbour in Sinop, sixteen-year-old Tarık was locking his father's fishing boat when he heard a faint bark from the stone breakwater. He ran down the slippery steps with a brass lantern and spotted a soaked puppy trapped between two wet boulders as the tide began to rise. Just as a heavy wave crashed over the lower stones, Tarık braced his feet, reached down carefully, and pulled the shivering puppy safely into his woollen coat. Walking home under the harbour lights, Tarık smiled as the rescued dog finally fell asleep in his arms."}, "questions": [{"id": "F1", "prompt": "What is the setting (time and place) of the story?", "points": 2, "answer": "A foggy November evening at a quiet harbour in Sinop.", "hint": "İlk cümlenin başındaki zaman ve mekân bilgisine bak.", "evidence_span": "On a foggy November evening at a quiet harbour in Sinop", "evidence_spans": ["On a foggy November evening at a quiet harbour in Sinop"]}, {"id": "F2", "prompt": "Who are the main characters in the story?", "points": 2, "answer": "Sixteen-year-old Tarık and a trapped soaked puppy.", "hint": "Hikâyedeki ana kişi ve kurtarılan hayvana bak.", "evidence_span": "sixteen-year-old Tarık was locking his father's fishing boat", "evidence_spans": ["sixteen-year-old Tarık was locking his father's fishing boat", "a soaked puppy trapped between two wet boulders"]}, {"id": "F3", "prompt": "What is the climax (most tense turning point) of the story?", "points": 2, "answer": "Just as a heavy wave crashed over the stones, Tarık reached down and pulled the puppy safely into his coat.", "hint": "En heyecanlı anı gösteren 'Just as a heavy wave...' cümlesine bak.", "evidence_span": "Just as a heavy wave crashed over the lower stones, Tarık braced his feet, reached down carefully, and pulled the shivering puppy safely into his woollen coat.", "evidence_spans": ["Just as a heavy wave crashed over the lower stones, Tarık braced his feet, reached down carefully, and pulled the shivering puppy safely into his woollen coat."]}, {"id": "F4", "prompt": "Write a one-sentence summary of the plot.", "points": 2, "answer": "On a foggy night in Sinop, Tarık risks the rising tide at the harbour to rescue a trapped puppy and safely carries it home.", "hint": "Kimin, nerede, neyi nasıl kurtardığını tek cümlede özetle.", "evidence_span": "heard a faint bark from the stone breakwater", "evidence_spans": ["heard a faint bark from the stone breakwater", "spotted a soaked puppy trapped between two wet boulders as the tide began to rise", "pulled the shivering puppy safely into his woollen coat", "Walking home under the harbour lights, Tarık smiled as the rescued dog finally fell asleep in his arms."]}]}, {"letter": "G", "outcome_code": "E11.3.R3", "outcome_desc": "Identify thesis statement, topic sentences, supporting points, and examples in a sample essay about a challenge.", "skill": "reading", "points": 8, "instruction": "Read the sample essay excerpt and identify its structural parts.", "stimulus": {"type": "passage", "title": "Overcoming Procrastination in High School", "text": "[Paragraph 1] Many high school students struggle to finish long assignments on time, not because they lack ability, but because large tasks feel overwhelming. Dividing major projects into tiny daily milestones is the most reliable way to overcome procrastination.\n[Paragraph 2] First, breaking a big goal into small steps lowers mental resistance. When a student plans to write just one paragraph per afternoon instead of an entire essay in one night, starting the task feels effortless. For example, a history research paper becomes far less stressful when Monday is for outlining, Tuesday for gathering sources, and Wednesday for drafting.\n[Paragraph 3] Second, tracking small daily wins builds steady momentum. Crossing off a completed thirty-minute task on a wall calendar gives students a visible sense of progress that encourages them to keep going the next day."}, "questions": [{"id": "G1", "prompt": "Quote or identify the thesis statement of the essay.", "points": 2, "answer": "Dividing major projects into tiny daily milestones is the most reliable way to overcome procrastination.", "hint": "1. paragrafın son cümlesindeki ana tez cümlesine bak.", "evidence_span": "Dividing major projects into tiny daily milestones is the most reliable way to overcome procrastination.", "evidence_spans": ["Dividing major projects into tiny daily milestones is the most reliable way to overcome procrastination."]}, {"id": "G2", "prompt": "What is the topic sentence of Paragraph 2?", "points": 2, "answer": "First, breaking a big goal into small steps lowers mental resistance.", "hint": "2. paragrafın ilk cümlesine bak.", "evidence_span": "First, breaking a big goal into small steps lowers mental resistance.", "evidence_spans": ["First, breaking a big goal into small steps lowers mental resistance."]}, {"id": "G3", "prompt": "Give the concrete example used in Paragraph 2.", "points": 2, "answer": "A history research paper where Monday is for outlining, Tuesday for gathering sources, and Wednesday for drafting.", "hint": "'For example,' ile başlayan cümleye bak.", "evidence_span": "For example, a history research paper becomes far less stressful when Monday is for outlining, Tuesday for gathering sources, and Wednesday for drafting.", "evidence_spans": ["For example, a history research paper becomes far less stressful when Monday is for outlining, Tuesday for gathering sources, and Wednesday for drafting."]}, {"id": "G4", "prompt": "What supporting point is presented in Paragraph 3?", "points": 2, "answer": "Tracking small daily wins builds steady momentum by giving students a visible sense of progress.", "hint": "3. paragrafın ana fikrine bak.", "evidence_span": "Second, tracking small daily wins builds steady momentum.", "evidence_spans": ["Second, tracking small daily wins builds steady momentum."]}]}, {"letter": "H", "outcome_code": "E11.3.W1", "outcome_desc": "Complete the missing parts of a short story with their own words.", "skill": "writing", "points": 9, "instruction": "Read the story opening below and write a coherent continuation and ending (5–6 sentences) in the Past Simple and Past Continuous tenses.\nOpening: 'As heavy snow began to cover the mountain road, the school bus engine coughed and stopped five kilometres from the village. Inside the bus, twenty students looked out at the darkening pine trees...'", "stimulus": {"type": "none", "title": "", "text": ""}, "questions": [{"id": "H1", "prompt": "Complete the short story with a clear climax and resolution (5–6 sentences).", "points": 9, "answer": "While the driver was checking the battery with a torch, our teacher calmly asked everyone to put on their extra scarves and share warm tea from our flasks. Suddenly, the wind howled louder and the phone signal disappeared completely. Just as we started to worry, we saw two bright orange headlights climbing slowly up the snowy bend. It was a local forestry truck whose driver had noticed our hazard lights from the valley below. Within twenty minutes, he helped jump-start the bus engine and guided us safely into the village square. Everyone cheered loudly, grateful for both teamwork and a timely rescue.", "hint": "Past Continuous ('was checking') ve Past Simple ('saw', 'helped') kullanarak gerilim (climax) ve güvenli bir çözüm yaz.", "evidence_span": "", "model_highlights": ["While the driver was checking", "Suddenly,", "Just as we started", "guided us safely"], "evidence_spans": []}]}, {"letter": "I", "outcome_code": "E11.4.R1", "outcome_desc": "Order the events in the biography of a famous person, inventor, or scientist.", "skill": "reading", "points": 8, "instruction": "Read the scrambled biography events of Turkish astrophysicist Dilhan Eryurt and answer the ordering questions.", "stimulus": {"type": "cards", "title": "Biography Events: Prof. Dr. Dilhan Eryurt", "text": "(a) In 1969, she received the NASA Apollo Achievement Award for her pioneering research on the evolution of the Sun.\n(b) She was born in İzmir in 1926 and later graduated from the Department of Mathematics and Astronomy at İstanbul University in 1946.\n(c) After returning to Türkiye in 1968, she founded the Astrophysics Department at Middle East Technical University (METU).\n(d) In 1961, she joined NASA's Goddard Institute for Space Studies as the first Turkish scientist to work there."}, "questions": [{"id": "I1", "prompt": "Write the correct chronological order of the four events using their letters (e.g. x - y - z - w).", "points": 2, "answer": "b - d - c - a (1926/1946 -> 1961 -> 1968 -> 1969).", "hint": "Her maddedeki yılları (1926, 1961, 1968, 1969) küçükten büyüğe sırala.", "evidence_span": "(a) In 1969, she received the NASA Apollo Achievement Award", "evidence_spans": ["(a) In 1969, she received the NASA Apollo Achievement Award", "(b) She was born in İzmir in 1926 and later graduated from the Department of Mathematics and Astronomy at İstanbul University in 1946.", "(c) After returning to Türkiye in 1968, she founded the Astrophysics Department", "(d) In 1961, she joined NASA's Goddard Institute for Space Studies"]}, {"id": "I2", "prompt": "Which event happened in 1961?", "points": 2, "answer": "Event (d): She joined NASA's Goddard Institute for Space Studies as the first Turkish scientist there.", "hint": "'In 1961' ile başlayan maddeye bak.", "evidence_span": "In 1961, she joined NASA's Goddard Institute for Space Studies as the first Turkish scientist to work there.", "evidence_spans": ["In 1961, she joined NASA's Goddard Institute for Space Studies as the first Turkish scientist to work there."]}, {"id": "I3", "prompt": "What department did she found after returning to Türkiye in 1968?", "points": 2, "answer": "The Astrophysics Department at Middle East Technical University (METU).", "hint": "(c) maddesindeki 'founded' fiilinin devamına bak.", "evidence_span": "she founded the Astrophysics Department at Middle East Technical University (METU).", "evidence_spans": ["she founded the Astrophysics Department at Middle East Technical University (METU)."]}, {"id": "I4", "prompt": "Why did she receive the NASA Apollo Achievement Award in 1969?", "points": 2, "answer": "For her pioneering research on the evolution of the Sun.", "hint": "(a) maddesinde 'for her...' kısmına bak.", "evidence_span": "for her pioneering research on the evolution of the Sun.", "evidence_spans": ["for her pioneering research on the evolution of the Sun."]}]}, {"letter": "J", "outcome_code": "E11.4.W1", "outcome_desc": "Write an essay about a well-known figure from Turkish history.", "skill": "writing", "points": 10, "instruction": "Write a well-structured short essay (3 short paragraphs: Introduction, Key Achievements, Legacy/Conclusion; approx. 100–130 words) about a well-known figure from Turkish history (e.g. Sabiha Gökçen, Piri Reis, Yunus Emre, or Naim Süleymanoğlu).", "stimulus": {"type": "none", "title": "", "text": ""}, "questions": [{"id": "J1", "prompt": "Write a 3-paragraph short essay on a well-known figure from Turkish history.", "points": 10, "answer": "Sabiha Gökçen is one of the most inspiring pioneers in Turkish history. Born in Bursa in 1913, she was adopted by Mustafa Kemal Atatürk and encouraged to pursue her passion for aviation at a time when very few women flew aircraft.\n\nAfter completing rigorous glider and flight training in Ankara and abroad, she earned her pilot's licence in 1936 and became the world's first female combat pilot. Throughout her distinguished career, she flew over 8,000 hours, trained numerous young aviators at the Turkish Aeronautical Association, and completed a landmark Balkan goodwill tour in 1938.\n\nToday, İstanbul's second international airport bears her name in honour of her courage. Sabiha Gökçen's determination continues to motivate generations of young people to aim high.", "hint": "3 paragraf kur: 1) Giriş ve kim olduğu, 2) Tarihli başarıları, 3) Günümüze bıraktığı miras.", "evidence_span": "", "model_highlights": ["one of the most inspiring pioneers", "earned her pilot's licence", "Throughout her distinguished career", "continues to motivate"], "evidence_spans": []}]}, {"letter": "K", "outcome_code": "E11.5.R1", "outcome_desc": "Analyze a text to distinguish expressions used to express wishes, regrets, and unreal past.", "skill": "reading", "points": 8, "instruction": "Read the reflection post and answer the questions about wishes, regrets, and unreal past.", "stimulus": {"type": "passage", "title": "Looking Back on My Audition", "text": "After missing the final note at yesterday's violin audition, I kept thinking about what went wrong. I wish I had practised the slow movement more carefully last week instead of rushing through it. If only I hadn't stayed up watching a match the night before, my hands wouldn't have felt so stiff on stage! Right now, I wish I were less nervous in front of judges. Still, if I had prepared better, I would have enjoyed the performance much more—and I definitely will next term."}, "questions": [{"id": "K1", "prompt": "Which sentence expresses a regret about not practising enough last week?", "points": 2, "answer": "I wish I had practised the slow movement more carefully last week instead of rushing through it.", "hint": "Geçmiş pişmanlık için 'I wish + Past Perfect (had + V3)' cümlesini bul.", "evidence_span": "I wish I had practised the slow movement more carefully last week instead of rushing through it.", "evidence_spans": ["I wish I had practised the slow movement more carefully last week instead of rushing through it."]}, {"id": "K2", "prompt": "Which expression introduces a strong regret about staying up late the night before?", "points": 2, "answer": "If only I hadn't stayed up watching a match the night before...", "hint": "'If only + hadn't + V3' kalıbına bak.", "evidence_span": "If only I hadn't stayed up watching a match the night before, my hands wouldn't have felt so stiff on stage!", "evidence_spans": ["If only I hadn't stayed up watching a match the night before, my hands wouldn't have felt so stiff on stage!"]}, {"id": "K3", "prompt": "Which sentence expresses a wish about the PRESENT (not the past)?", "points": 2, "answer": "Right now, I wish I were less nervous in front of judges.", "hint": "Şimdiki zamana dair dilek 'wish + Past Simple (were)' ile kurulur.", "evidence_span": "Right now, I wish I were less nervous in front of judges.", "evidence_spans": ["Right now, I wish I were less nervous in front of judges."]}, {"id": "K4", "prompt": "Identify the Third Conditional (unreal past) sentence in the text.", "points": 2, "answer": "if I had prepared better, I would have enjoyed the performance much more", "hint": "'if + had + V3, ... would have + V3' yapısını son cümlede bul.", "evidence_span": "if I had prepared better, I would have enjoyed the performance much more", "evidence_spans": ["if I had prepared better, I would have enjoyed the performance much more"]}]}, {"letter": "L", "outcome_code": "E11.5.W1", "outcome_desc": "Write opinions and regrets according to #Iwish.", "skill": "writing", "points": 9, "instruction": "Write 4 original '#Iwish' sentences (2 about present wishes using 'I wish + Past Simple' and 2 about past regrets using 'I wish / If only + Past Perfect'), adding a brief reason for each.", "stimulus": {"type": "none", "title": "", "text": ""}, "questions": [{"id": "L1", "prompt": "Write 4 #Iwish statements (2 present wishes, 2 past regrets) with brief reasons.", "points": 9, "answer": "1. #Iwish I spoke Japanese fluently, because I would love to read classic novels in their original language.\n2. #Iwish our city had more safe bicycle lanes, so students could cycle to school every morning.\n3. #Iwish I had started learning to play the piano when I was younger, as it takes more time to practise now.\n4. #Iwish — If only I hadn't forgotten to back up my science slides last month, I wouldn't have had to rebuild them overnight!", "hint": "İlk ikide 'I wish + V2 / could' (şimdi), son ikide 'I wish / If only + had(n't) + V3' (geçmiş pişmanlık) kullan.", "evidence_span": "", "model_highlights": ["#Iwish I spoke", "#Iwish our city had", "#Iwish I had started", "If only I hadn't forgotten"], "evidence_spans": []}]}]};
+let curIdx = 0;
+const state = {
+  hints: {},
+  ev: {},
+  ans: {},
+  mh: {}
+};
+
+function escHtml(s) {
+  return String(s || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function applyBoldWords(escapedStr, boldWords) {
+  if (!boldWords || !boldWords.length) return escapedStr;
+  let out = escapedStr;
+  for (const w of boldWords) {
+    const re = new RegExp('\\b(' + w.replace(/[^a-zA-Z0-9_-]/g, '') + ')\\b', 'g');
+    out = out.replace(re, '<strong>$1</strong>');
+  }
+  return out;
+}
+
+function renderLineWithHighlights(rawLine, activeSpans, boldWords) {
+  // activeSpans: array of { qid, span }
+  const matches = [];
+  for (const item of activeSpans) {
+    if (!item.span) continue;
+    let idx = rawLine.indexOf(item.span);
+    if (idx !== -1) {
+      matches.push({ start: idx, end: idx + item.span.length, qid: item.qid });
+    }
+  }
+  if (!matches.length) {
+    return applyBoldWords(escHtml(rawLine), boldWords);
+  }
+  matches.sort((a, b) => a.start - b.start || (b.end - b.start) - (a.end - a.start));
+  const merged = [];
+  for (const m of matches) {
+    if (merged.length && m.start < merged[merged.length - 1].end) {
+      const prev = merged[merged.length - 1];
+      prev.end = Math.max(prev.end, m.end);
+      if (!prev.qids.includes(m.qid)) prev.qids.push(m.qid);
+    } else {
+      merged.push({ start: m.start, end: m.end, qids: [m.qid] });
+    }
+  }
+  let out = '';
+  let cur = 0;
+  for (const seg of merged) {
+    if (seg.start > cur) {
+      out += applyBoldWords(escHtml(rawLine.slice(cur, seg.start)), boldWords);
+    }
+    const tags = seg.qids.map(id => '<span class="ev-tag">' + escHtml(id) + '</span>').join('');
+    const inner = applyBoldWords(escHtml(rawLine.slice(seg.start, seg.end)), boldWords);
+    out += '<mark class="ev-hl" data-qid="' + escHtml(seg.qids.join(',')) + '">' + tags + inner + '</mark>';
+    cur = seg.end;
+  }
+  if (cur < rawLine.length) {
+    out += applyBoldWords(escHtml(rawLine.slice(cur)), boldWords);
+  }
+  return out;
+}
+
+function renderStimulusHTML(sec) {
+  const stim = sec.stimulus;
+  const boldWords = stim.bold_words || [];
+  const activeSpans = [];
+  for (const q of sec.questions) {
+    if (state.ev[q.id]) {
+      for (const sp of (q.evidence_spans || [])) {
+        for (const sub of String(sp).split('\n').map(x => x.trim()).filter(Boolean)) {
+          activeSpans.push({ qid: q.id, span: sub });
+        }
+      }
+    }
+  }
+  const raw = stim.text || '';
+
+  if (stim.type === 'table') {
+    const lines = raw.split('\n').map(l => l.trim()).filter(Boolean);
+    const rows = [];
+    const notes = [];
+    for (const ln of lines) {
+      if (ln.includes('|')) rows.push(ln);
+      else notes.push(ln);
+    }
+    let htmlOut = '';
+    if (rows.length) {
+      const parsed = rows.map(r => r.split('|').map(c => c.trim()));
+      const ncols = Math.max(...parsed.map(r => r.length));
+      htmlOut += '<table class="htable">';
+      rows.forEach((rawRow, rIdx) => {
+        const cells = parsed[rIdx];
+        while (cells.length < ncols) cells.push('');
+        const isHeader = rIdx === 0 && /^(day|time|student|name|club|city|person|place|country|activity|item|category)/i.test(cells[0]);
+        const tag = isHeader ? 'th' : 'td';
+        // Check if any activeSpan matches the full rawRow (containing '|')
+        const rowMatches = activeSpans.filter(a => rawRow.includes(a.span) && a.span.includes('|'));
+        const cellSpans = activeSpans.filter(a => !a.span.includes('|'));
+        htmlOut += '<tr>';
+        cells.forEach((cellText, cIdx) => {
+          if (rowMatches.length) {
+            const qids = [...new Set(rowMatches.map(m => m.qid))];
+            const badge = cIdx === 0 ? qids.map(id => '<span class="ev-tag">' + escHtml(id) + '</span>').join('') : '';
+            htmlOut += '<' + tag + '><mark class="ev-hl" data-qid="' + escHtml(qids.join(',')) + '">' + badge + applyBoldWords(escHtml(cellText), boldWords) + '</mark></' + tag + '>';
+          } else {
+            htmlOut += '<' + tag + '>' + renderLineWithHighlights(cellText, cellSpans, boldWords) + '</' + tag + '>';
+          }
+        });
+        htmlOut += '</tr>';
+      });
+      htmlOut += '</table>';
+    }
+    for (const n of notes) {
+      htmlOut += '<div class="htable-note">' + renderLineWithHighlights(n, activeSpans, boldWords) + '</div>';
+    }
+    return htmlOut;
+  }
+
+  if (stim.type === 'dialogue') {
+    const lines = raw.split('\n').map(l => l.trim()).filter(Boolean);
+    return lines.map(ln => {
+      const ci = ln.indexOf(':');
+      if (ci > 0 && ci <= 28) {
+        const spk = ln.slice(0, ci).trim();
+        const rest = ln.slice(ci + 1).trim();
+        const fullMatch = activeSpans.some(a => ln.includes(a.span) && !rest.includes(a.span));
+        if (fullMatch) {
+          return '<div class="dial-row"><div>' + renderLineWithHighlights(ln, activeSpans, boldWords) + '</div></div>';
+        }
+        return '<div class="dial-row"><span class="spk-badge">' + escHtml(spk) + '</span><div>' + renderLineWithHighlights(rest, activeSpans, boldWords) + '</div></div>';
+      }
+      return '<div class="dial-row"><div>' + renderLineWithHighlights(ln, activeSpans, boldWords) + '</div></div>';
+    }).join('');
+  }
+
+  if (stim.type === 'cards') {
+    const lines = raw.split('\n').map(l => l.trim()).filter(Boolean);
+    return lines.map(ln => '<div class="card-row">' + renderLineWithHighlights(ln, activeSpans, boldWords) + '</div>').join('');
+  }
+
+  // passage
+  const paras = raw.split('\n').map(l => l.trim()).filter(Boolean);
+  return paras.map(p => '<p>' + renderLineWithHighlights(p, activeSpans, boldWords) + '</p>').join('');
+}
+
+function renderModelAnswer(q, showHighlights) {
+  const ans = q.answer || '';
+  const hs = q.model_highlights || [];
+  if (!showHighlights || !hs.length) {
+    return escHtml(ans).replace(/\n/g, '<br>');
+  }
+  const matches = [];
+  for (const h of hs) {
+    const idx = ans.indexOf(h);
+    if (idx !== -1) matches.push({ start: idx, end: idx + h.length });
+  }
+  matches.sort((a, b) => a.start - b.start);
+  const merged = [];
+  for (const m of matches) {
+    if (merged.length && m.start < merged[merged.length - 1].end) {
+      merged[merged.length - 1].end = Math.max(merged[merged.length - 1].end, m.end);
+    } else merged.push({ ...m });
+  }
+  let out = '', cur = 0;
+  for (const seg of merged) {
+    if (seg.start > cur) out += escHtml(ans.slice(cur, seg.start));
+    out += '<mark class="mh-hl">' + escHtml(ans.slice(seg.start, seg.end)) + '</mark>';
+    cur = seg.end;
+  }
+  if (cur < ans.length) out += escHtml(ans.slice(cur));
+  return out.replace(/\n/g, '<br>');
+}
+
+function renderTabs() {
+  const tb = document.getElementById('tabbar');
+  tb.innerHTML = EXAM.sections.map((sec, i) => {
+    const isW = sec.stimulus.type === 'none';
+    return '<button class="tab' + (i === curIdx ? ' active' : '') + '" onclick="selectSection(' + i + ')">' +
+      '<span class="tab-dot' + (isW ? ' writing' : '') + '"></span>' +
+      escHtml(sec.letter) + ' · ' + escHtml(sec.outcome_code) +
+      '</button>';
+  }).join('');
+  const activeTab = tb.querySelector('.tab.active');
+  if (activeTab) activeTab.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+}
+
+function renderWorkspace(scrollToQid) {
+  const sec = EXAM.sections[curIdx];
+  const ws = document.getElementById('workspace');
+  const isWriting = sec.stimulus.type === 'none';
+
+  const banner =
+    '<div class="sec-banner">' +
+      '<div class="sec-banner-left">' +
+        '<span class="sec-letter">' + escHtml(sec.letter) + '</span>' +
+        '<span class="sec-instr">' + escHtml(sec.instruction) + '</span>' +
+      '</div>' +
+      '<div style="display:flex;gap:8px;align-items:center;flex-shrink:0;">' +
+        '<span class="sec-outcome-chip">' + escHtml(sec.outcome_code) + '</span>' +
+        '<span class="sec-pts-chip">' + sec.points + ' pts</span>' +
+      '</div>' +
+    '</div>';
+
+  if (isWriting) {
+    const q = sec.questions[0];
+    const hOn = !!state.hints[q.id];
+    const aOn = !!state.ans[q.id];
+    const mOn = !!state.mh[q.id];
+    const checklistItems = [
+      'Follow the outcome target: ' + sec.outcome_desc,
+      'Check grammar, punctuation, and sentence connectors.',
+      (q.model_highlights && q.model_highlights.length)
+        ? 'Try using key structures (' + q.model_highlights.length + ' highlighted patterns in the model answer).'
+        : 'Write complete, clear English sentences.'
+    ];
+    ws.innerHTML = banner +
+      '<div class="writing-wrap"><div class="writing-card">' +
+        '<div class="panel-head"><span>Writing Task · ' + escHtml(q.id) + '</span><span>' + q.points + ' pts</span></div>' +
+        '<div class="writing-body">' +
+          '<div class="w-prompt">' + escHtml(q.prompt) + '</div>' +
+          '<div class="w-checklist"><strong>Writing Checklist</strong><ul>' +
+            checklistItems.map(c => '<li>' + escHtml(c) + '</li>').join('') +
+          '</ul></div>' +
+          '<div class="q-btns">' +
+            '<button class="qbtn qbtn-hint' + (hOn ? ' on' : '') + '" data-action="hint" data-qid="' + escHtml(q.id) + '" onclick="toggleHint(this.dataset.qid)">İpucu</button>' +
+            '<button class="qbtn qbtn-ans' + (aOn ? ' on' : '') + '" data-action="ans" data-qid="' + escHtml(q.id) + '" onclick="toggleAns(this.dataset.qid)">Örnek Cevap</button>' +
+            '<button class="qbtn qbtn-ev' + (mOn ? ' on' : '') + '" data-action="mh" data-qid="' + escHtml(q.id) + '" onclick="toggleMh(this.dataset.qid)">Yapıları Vurgula</button>' +
+          '</div>' +
+          '<div class="reveal-box hint-box' + (hOn ? ' show' : '') + '"><strong>İpucu:</strong> ' + escHtml(q.hint) + '</div>' +
+          '<div class="model-box' + (aOn ? ' show' : '') + '">' + renderModelAnswer(q, mOn) + '</div>' +
+        '</div>' +
+      '</div></div>';
+  } else {
+    const qHtml = sec.questions.map(q => {
+      const hOn = !!state.hints[q.id];
+      const eOn = !!state.ev[q.id];
+      const aOn = !!state.ans[q.id];
+      return '<div class="q-card">' +
+        '<div class="q-top">' +
+          '<span class="q-id">' + escHtml(q.id) + '</span>' +
+          '<span class="q-text">' + escHtml(q.prompt) + '</span>' +
+          '<span class="q-pt">' + q.points + ' pts</span>' +
+        '</div>' +
+        '<div class="q-btns">' +
+          '<button class="qbtn qbtn-hint' + (hOn ? ' on' : '') + '" data-action="hint" data-qid="' + escHtml(q.id) + '" onclick="toggleHint(this.dataset.qid)">İpucu</button>' +
+          '<button class="qbtn qbtn-ev' + (eOn ? ' on' : '') + '" data-action="ev" data-qid="' + escHtml(q.id) + '" onclick="toggleEv(this.dataset.qid)">Metinde Göster</button>' +
+          '<button class="qbtn qbtn-ans' + (aOn ? ' on' : '') + '" data-action="ans" data-qid="' + escHtml(q.id) + '" onclick="toggleAns(this.dataset.qid)">Cevabı Göster</button>' +
+        '</div>' +
+        '<div class="reveal-box hint-box' + (hOn ? ' show' : '') + '"><strong>İpucu:</strong> ' + escHtml(q.hint) + '</div>' +
+        '<div class="reveal-box ans-box' + (aOn ? ' show' : '') + '"><strong>Cevap:</strong> ' + escHtml(q.answer) + '</div>' +
+      '</div>';
+    }).join('');
+
+    ws.innerHTML = banner +
+      '<div class="split">' +
+        '<div class="panel">' +
+          '<div class="panel-head"><span>' + escHtml(sec.stimulus.title || 'Reading / Context') + '</span><span style="font-size:12px;color:#64748B;">Reading / Context</span></div>' +
+          '<div class="panel-body" id="stimPanel"><div class="stim-content">' + renderStimulusHTML(sec) + '</div></div>' +
+        '</div>' +
+        '<div class="panel">' +
+          '<div class="panel-head"><span>Questions (' + sec.questions.length + ')</span><span style="font-size:12px;color:#64748B;">Interactive</span></div>' +
+          '<div class="panel-body">' + qHtml + '</div>' +
+        '</div>' +
+      '</div>';
+
+    if (scrollToQid) {
+      const sp = document.getElementById('stimPanel');
+      if (sp) {
+        const mk = sp.querySelector('mark.ev-hl[data-qid*="' + scrollToQid + '"]');
+        if (mk) mk.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+  }
+
+  document.getElementById('stepInfo').textContent =
+    'Section ' + (curIdx + 1) + ' / ' + EXAM.sections.length + ' · ' + sec.letter + ' (' + sec.outcome_code + ')';
+  document.getElementById('btnPrev').disabled = curIdx === 0;
+  document.getElementById('btnNext').disabled = curIdx === EXAM.sections.length - 1;
+}
+
+function selectSection(i) { curIdx = i; renderTabs(); renderWorkspace(); }
+function goStep(d) {
+  const ni = curIdx + d;
+  if (ni >= 0 && ni < EXAM.sections.length) selectSection(ni);
+}
+function toggleHint(qid) { state.hints[qid] = !state.hints[qid]; renderWorkspace(); }
+function toggleEv(qid) {
+  state.ev[qid] = !state.ev[qid];
+  renderWorkspace(state.ev[qid] ? qid : null);
+}
+function toggleAns(qid) { state.ans[qid] = !state.ans[qid]; renderWorkspace(); }
+function toggleMh(qid) {
+  state.mh[qid] = !state.mh[qid];
+  if (state.mh[qid]) state.ans[qid] = true;
+  renderWorkspace();
+}
+function toggleShowAll() {
+  const sec = EXAM.sections[curIdx];
+  const allOn = sec.questions.every(q => state.ans[q.id]);
+  for (const q of sec.questions) {
+    state.ans[q.id] = !allOn;
+    if (sec.stimulus.type !== 'none') state.ev[q.id] = !allOn;
+    else state.mh[q.id] = !allOn;
+  }
+  renderWorkspace();
+}
+function resetSection() {
+  const sec = EXAM.sections[curIdx];
+  for (const q of sec.questions) {
+    state.hints[q.id] = false;
+    state.ev[q.id] = false;
+    state.ans[q.id] = false;
+    state.mh[q.id] = false;
+  }
+  clearPen();
+  renderWorkspace();
+}
+function toggleFullscreen() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+  else document.exitFullscreen().catch(() => {});
+}
+
+// Pen overlay
+const canvas = document.getElementById('penCanvas');
+const ctx = canvas.getContext('2d');
+let penActive = false, drawing = false, penColor = '#E94E35';
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight - 106;
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+function togglePen() {
+  penActive = !penActive;
+  canvas.classList.toggle('drawing', penActive);
+  document.getElementById('btnPen').classList.toggle('active', penActive);
+  document.getElementById('penTools').classList.toggle('show', penActive);
+}
+function setPenColor(c) { penColor = c; }
+function clearPen() { ctx.clearRect(0, 0, canvas.width, canvas.height); }
+canvas.addEventListener('pointerdown', e => {
+  if (!penActive) return;
+  drawing = true;
+  ctx.strokeStyle = penColor;
+  ctx.lineWidth = 3.2;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(e.offsetX, e.offsetY);
+});
+canvas.addEventListener('pointermove', e => {
+  if (!drawing) return;
+  ctx.lineTo(e.offsetX, e.offsetY);
+  ctx.stroke();
+});
+window.addEventListener('pointerup', () => { drawing = false; });
+
+window.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') goStep(1);
+  if (e.key === 'ArrowLeft') goStep(-1);
+});
+
+renderTabs();
+renderWorkspace();
+</script>
+</body>
+</html>

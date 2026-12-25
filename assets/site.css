@@ -1308,3 +1308,89 @@ body.page-home>main.home>.gates{width:100%}
 @media (max-width:768px){
   body>footer.foot{margin-top:-20px}
 }
+
+/* WEB-47: Students Written Exam = Learning Outcomes table + single All-Outcomes Study Exam (Grades 5-12) */
+.sx-view{display:grid;grid-template-columns:minmax(0,1.86fr) minmax(0,1fr);gap:14px;align-items:stretch;width:100%}
+.sx-scroll{flex:1;min-height:0;display:flex;flex-direction:column}
+.sx-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;flex:1;min-height:0}
+.sx-mx{width:100%;height:100%;table-layout:fixed;font-size:11px}
+.sx-mx thead th{padding:4px 4px;font-size:10.5px}
+.sx-mx thead th:first-child{width:25%;text-align:left;padding-left:8px}
+.sx-mx thead th:nth-child(2){width:7%;text-align:center;padding-left:2px}
+.sx-mx thead th:nth-child(3){width:17%;text-align:left;padding-left:6px}
+.sx-mx thead th:nth-child(4){width:auto;text-align:left;padding-left:6px}
+.sx-mx thead th:last-child{width:8%;border-radius:0 9px 0 0}
+.sx-mx tbody td{border-top:1px solid #E5E7EB}
+.sx-mx .wx-un{font-size:12.5px}
+.sx-two .sx-mx .wx-un{font-size:11.5px}
+.sx-two .sx-mx thead th:first-child{width:24%}
+.sx-two .sx-mx thead th:nth-child(2){width:9%}
+.sx-two .sx-mx thead th:nth-child(3){width:24%}
+.sx-two .sx-mx thead th:last-child{width:9%}
+.sx-two .sx-mx thead th:nth-child(4){display:none}
+.sx-two .sx-mx td.sx-d{display:none}
+td.sx-p{text-align:center;padding:1px 2px!important;border-right:1px solid #E5E7EB}
+.sx-part{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:17px;border-radius:5px;background:#FFF2EF;border:1.1px solid #FF765E;color:var(--navy);font-size:10px;font-weight:800}
+td.sx-d{padding:1px 6px!important;border-right:1px solid #E5E7EB;color:#2B3566;font-weight:500}
+td.sx-d span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.2}
+td.sx-q{text-align:center}
+.sx-mx .wx-tot td:first-child{text-align:right;padding-right:8px}
+.sx-right{justify-content:stretch}
+.sx-card{flex:1;background:#fff;border:2px solid var(--navy);border-radius:12px;padding:14px 14px;box-shadow:3px 3px 0 #10B981;display:flex;flex-direction:column;gap:8px;min-height:0}
+.sx-ch{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sx-badge{font-family:"Luckiest Guy",Poppins,sans-serif;font-weight:400;font-size:15px;color:var(--navy);background:#FFD23F;border:2px solid var(--navy);border-radius:999px;padding:2px 12px;box-shadow:2px 2px 0 var(--navy);letter-spacing:.02em}
+.sx-title{margin:6px 0 0;font-size:17px;font-weight:700;color:var(--navy);line-height:1.25}
+.sx-sub{margin:0;font-size:12.5px;font-weight:600;color:#3B4478;line-height:1.35}
+.sx-dl{display:grid;grid-template-columns:1fr;gap:12px;margin-top:auto;padding-top:6px}
+.sx-dl .wx-b{height:46px;font-size:14px;border-radius:11px;box-shadow:3px 4px 0 var(--navy)}
+.sx-html{background:#10B981}
+.sx-dl a.wx-b:hover{transform:translate(-1px,-1px);box-shadow:4px 5px 0 var(--navy)}
+.sx-dl a.wx-b:active{transform:translate(1px,2px);box-shadow:1px 1px 0 var(--navy)}
+.sx-dl a.wx-b:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+a.wx-key:hover{transform:translate(-1px,-1px);box-shadow:3px 4px 0 var(--navy)}
+@media (min-width:1000px){
+  .page-sx .sx-scroll{overflow:hidden}
+  .page-sx .sx-cols .sx-mx{height:100%}
+}
+@media (max-width:999px){
+  .sx-view{grid-template-columns:1fr}
+  .sx-cols{grid-template-columns:1fr}
+  .sx-mx{height:auto;min-width:0}
+  .sx-scroll{overflow-x:auto}
+  .sx-two .sx-mx thead th:nth-child(4),.sx-two .sx-mx td.sx-d{display:table-cell}
+}
+@media (max-width:560px){
+  .sx-mx thead th:nth-child(4),.sx-mx td.sx-d{display:none}
+  .sx-mx thead th:first-child{width:34%}
+  .sx-mx thead th:nth-child(3){width:auto}
+  .sx-dl .wx-b{height:44px}
+}
+/* WEB-47 fix: keep long outcome tables (Grade 12, 14 rows) inside the card at 1280x640 */
+.sx-view > *{min-height:0}
+.sx-scroll{overflow:hidden}
+.sx-mx:not(.sx-cols .sx-mx) td.sx-d span{-webkit-line-clamp:2}
+.sx-view:not(.sx-two) .sx-mx tbody td{padding-top:0;padding-bottom:0}
+.sx-view:not(.sx-two) .sx-mx td.sx-d span{line-height:1.15}
+.sx-view:not(.sx-two) .sx-mx thead th{padding-top:3px;padding-bottom:3px}
+.sx-view:not(.sx-two) .sx-mx .wx-tot td{padding-top:2px;padding-bottom:2px}
+/* WEB-47 fix 2: Grade 12 (14 rows) — single-line outcome descriptions so the Total row stays inside the card */
+.sx-view.sx-many .sx-mx td.sx-d span{-webkit-line-clamp:1;line-clamp:1}
+
+/* WEB-47b: Student outcomes tables fill the rounded box; 2-column tables omit the hidden description column */
+.page-sx .sx-mx{width:100%;table-layout:auto}
+.page-sx .sx-mx thead th:first-child{width:26%}
+.page-sx .sx-mx thead th:nth-child(2){width:8%}
+.page-sx .sx-mx thead th:nth-child(3){width:18%}
+.page-sx .sx-mx thead th:last-child{width:8%}
+.page-sx .sx-mx.sx-nodesc thead th:first-child{width:40%;padding-right:12px}
+.page-sx .sx-mx.sx-nodesc thead th:nth-child(2){width:12%}
+.page-sx .sx-mx.sx-nodesc thead th:nth-child(3){width:34%}
+.page-sx .sx-mx.sx-nodesc thead th:last-child{width:14%}
+.page-sx .sx-mx td.wx-u{padding-right:12px!important}
+.page-sx .sx-mx .wx-uw{gap:7px}
+@media (max-width:560px){
+  .page-sx .sx-mx thead th:first-child,.page-sx .sx-mx.sx-nodesc thead th:first-child{width:38%}
+  .page-sx .sx-mx thead th:nth-child(3),.page-sx .sx-mx.sx-nodesc thead th:nth-child(3){width:auto}
+}
+/* WEB-47b fix: the 2-column tables no longer contain the description column, so Qs is now the 4th header cell — keep it visible */
+.page-sx .sx-two .sx-mx.sx-nodesc thead th:nth-child(4){display:table-cell}
