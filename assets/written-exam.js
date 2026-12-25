@@ -6,6 +6,41 @@
   function active() { return views().filter(function (v) { return !v.hidden; })[0]; }
   function cydOn() { try { return localStorage.getItem(KEY) === "1"; } catch (e) { return false; } }
 
+
+  /* WEB-46: Term 1 · Exam 2 student exam PDF for the selected scenario (ÇYDEM-aware on Grades 5-7) */
+  var GRADE = (location.pathname.match(/grade-(\d+)/) || [])[1] || '';
+  function pdfSync(v) {
+    var el = v.querySelector('.wx-pdf');
+    if (!el || !GRADE) return;
+    var t = v.querySelector('.wx-segb[data-term].active').dataset.term;
+    var x = v.querySelector('.wx-segb[data-exam].active').dataset.exam;
+    var ok = t === '1' && x === '2';
+    if (ok) {
+      var cur = v.querySelector('.wx-sp.active');
+      var s = cur ? +cur.dataset.s : 1;
+      var grp = GRADE + (v.dataset.cyd === '1' ? '-cydem' : '') + '-d1-y2';
+      var a = el;
+      if (el.tagName !== 'A') {
+        a = document.createElement('a');
+        a.className = el.className;
+        a.innerHTML = '<span>PDF</span>';
+        el.parentNode.replaceChild(a, el);
+      }
+      a.setAttribute('href', '../../../../dosyalar/yazili/d1-y2/' + grp + '-senaryo' + s + '.pdf');
+      a.setAttribute('target', '_blank');
+      a.setAttribute('rel', 'noopener noreferrer');
+      a.removeAttribute('aria-disabled');
+      a.removeAttribute('title');
+    } else if (el.tagName === 'A') {
+      var sp = document.createElement('span');
+      sp.className = el.className;
+      sp.setAttribute('aria-disabled', 'true');
+      sp.setAttribute('title', 'Soon');
+      sp.innerHTML = '<span>PDF</span><em>Soon</em>';
+      el.parentNode.replaceChild(sp, el);
+    }
+  }
+
   function select(v, s) {
     v.querySelectorAll(".wx-sp").forEach(function (b) {
       var on = +b.dataset.s === s; b.classList.toggle("active", on); b.setAttribute("aria-pressed", on ? "true" : "false");
@@ -18,6 +53,7 @@
     var q = btn ? btn.dataset.q : "";
     v.querySelector(".wx-smt").textContent = "Scenario " + s + " · " + v.dataset.label;
     v.querySelector(".wx-smm").textContent = q + " Qs";
+    pdfSync(v);
   }
 
   function terms(v) {
@@ -35,6 +71,7 @@
       b.style.visibility = "";
     });
     if (!ok) {
+      pdfSync(v);
       v.querySelector(".wx-smt").textContent = "Term " + t + " · Exam " + x;
       v.querySelector(".wx-smm").textContent = "Coming soon";
     } else {
@@ -67,6 +104,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    views().forEach(function (v) { terms(v); });
     views().forEach(function (v) {
       v.querySelectorAll(".wx-sp").forEach(function (b) { b.addEventListener("click", function () { select(v, +b.dataset.s); }); });
       v.querySelectorAll(".wx-segb").forEach(function (b) {
