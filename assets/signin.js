@@ -77,7 +77,7 @@
         var keys = [];
         for (var i = 0; i < st.length; i++) keys.push(st.key(i));
         keys.forEach(function (k) {
-          if (k && (/^sb-/.test(k) || k === 'hb_oauth_teachers' || k === 'hb_admin_skip')) st.removeItem(k);
+          if (k && (/^sb-/.test(k) || k === 'hb_oauth_teachers' || k === 'hb_admin_skip' || k === 'hocambune_tgate_v2')) st.removeItem(k);
         });
       } catch (e) {}
     });

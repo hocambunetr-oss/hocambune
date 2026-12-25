@@ -1497,3 +1497,41 @@ body.page-aud .foot .foot-actions{display:none}
 .page-games .grid .card.g-long span{font-size:12px;margin-left:2px;margin-right:2px;padding-left:2px;padding-right:2px}
 .page-games .grid .card.g-long span em{font-size:10px;padding:2px 5px;margin-left:3px}
 }
+
+/* WEB-55 v2: /teachers/ entry lock + dismissible sign-in modal; subpages stay hidden (cream) while checking */
+html.tgate-entry-locked a.gnum,html.tgate-entry-locked .top nav a[data-sec]{cursor:not-allowed}
+html.tgate-entry-locked a.gnum:hover,html.tgate-entry-locked .top nav a[data-sec]:hover{transform:none}
+.tgate-modal{background:rgba(20,27,92,.42);padding:16px}
+.tgate-modal .tgate-card{position:relative;width:470px;padding:26px 36px 22px;gap:10px}
+.tgate-modal .tgate-brand img{width:52px;height:52px}
+.tgate-modal .tgate-brand{font-size:26px}
+.tgate-modal .tgate-title{font-size:38px}
+.tgate-modal .tgate-x{position:absolute;top:12px;right:14px;width:38px;height:38px;border-radius:50%;border:3px solid #141B5C;background:#fff;color:#141B5C;font:700 26px/1 Poppins,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0 0 3px}
+.tgate-modal .tgate-x:hover{background:#FFE9A8}
+.tgate-modal .tgate-x:focus-visible,.tgate-modal .tgate-close:focus-visible{outline:3px solid #FF765E;outline-offset:2px}
+button.tgate-back{background:none;border:0;cursor:pointer;padding:2px 6px}
+.tgate-modal .tgate-register{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:#141B5C}
+.tgate-modal[data-state="checking"] .tgate-card{min-height:120px}
+.tgate[data-state="unreg"] .tgate-unreg{display:flex}
+
+/* WEB-57 v2: Students Written Exam right panel mirrors the Teacher Written Exam panel (Term & Exam + downloads) */
+@media (min-width:1000px){
+  .page-sx .sx-view{grid-template-columns:minmax(0,1.62fr) minmax(0,1fr)}
+}
+.page-sx .sx-right{justify-content:space-between}
+.page-sx .sx-left > .wx-soon{flex:1}
+.page-sx .sx-right .sx-html{font-size:11.5px}
+
+/* WEB-59 (t228u) + v2 (t229u/t230u): one button size/gap for every GRADES rail; rail pinned at a fixed top so every grade number sits at the same (x, y) on Unit Packs, Games and all Exams pages. Exams rails (5-12) reserve the 3 slots of grades 2-4 above button 5. */
+@media (min-width:1264px){
+  .wx-grades{top:72px;transform:none;gap:4px} /* v3 (t234u): button 2 moved ~3 cm up; GRADES label removed */
+  .wx-grades .wx-g{height:36px}
+  .wx-grades .wx-grades-h{margin-bottom:0}
+  .wx-grades:not(.wx-grades-11) > .wx-g:first-child{margin-top:120px}
+  .wx-grades .wx-g.on,.wx-grades .wx-g.on:hover{transform:none} /* active grade stays in its slot (pressed look kept via outline + flat shadow) */
+}
+
+/* WEB-59 v3 (t234u): same colored banner bar geometry on Unit Packs, Unit Detail, Games, Games unit picker and Exams hub (desktop) */
+@media (min-width:769px){
+  body.page-grade .grade .hero, body.page-games .grade .hero.sm, body.page-exams:not(.page-wx) .grade .hero.sm{height:121.265625px}
+}

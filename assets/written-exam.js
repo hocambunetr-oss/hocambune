@@ -20,7 +20,7 @@
     var base = '../../../../dosyalar/yazili/d1-y2/' + grp + '-senaryo' + s;
     /* WEB-46 PDF; WEB-48 Word (.docx) + Answer Key, all Term 1 · Exam 2 only */
     [['.wx-pdf', 'PDF', base + '.pdf', false],
-     ['.wx-word', 'Word (.docx)', base + '.docx', true],
+     ['.wx-word', 'Word', base + '.docx', true],
      ['.wx-key', 'Answer Key', base + '-cevap-anahtari.pdf', false]].forEach(function (d) {
       var el = v.querySelector(d[0]);
       if (!el) return;

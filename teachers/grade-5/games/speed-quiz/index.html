@@ -11,13 +11,14 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../../../../assets/favicon-32.png">
 <link rel="apple-touch-icon" href="../../../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../../../assets/fonts/luckiest-guy-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../../../assets/site.css?v=57">
+<link rel="stylesheet" href="../../../../assets/site.css?v=64">
 <script src="../../../../assets/cydem-toggle.js?v=28"></script>
-<style id="tgate-css">html:not(.tgate-ok) body>*:not(#tgate){display:none!important}html:not(.tgate-ok) body{background:#F6F5EE}#tgate[hidden]{display:none!important}</style>
-<noscript><style>html body>#tgate{display:flex!important}#tgate .tgate-google{display:none}</style><p style="position:fixed;top:70%;left:0;right:0;text-align:center;font:600 16px Poppins,sans-serif;color:#141B5C;z-index:100000">Please enable JavaScript to sign in.</p></noscript></head>
+<style id="tgate-css">html:not(.tgate-ok) body>*:not(#tgate){visibility:hidden!important}html:not(.tgate-ok) body{background:#F6F5EE}#tgate{display:none!important}html.tgate-show:not(.tgate-ok) #tgate{display:flex!important}</style>
+<script>(function(){var h=document.documentElement;try{var raw=localStorage.getItem('sb-ogayiyypyljdswjfrncu-auth-token');var c=sessionStorage.getItem('hocambune_tgate_v2');if(!raw||!c)return;if(raw.indexOf('base64-')===0)raw=atob(raw.slice(7).replace(/-/g,'+').replace(/_/g,'/'));var s=JSON.parse(raw);var k=JSON.parse(c);var uid=s&&s.user&&s.user.id;var now=Date.now();if(uid&&k&&k.uid===uid&&k.exp>now&&(!s.expires_at||s.expires_at*1000>now)){h.classList.add('tgate-ok');}else{sessionStorage.removeItem('hocambune_tgate_v2');}}catch(e){}})();</script><noscript><style>html body>#tgate{display:flex!important}#tgate .tgate-google{display:none}</style><p style="position:fixed;top:70%;left:0;right:0;text-align:center;font:600 16px Poppins,sans-serif;color:#141B5C;z-index:100000">Please enable JavaScript to sign in.</p></noscript></head>
 <body class="page-games page-gunits">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><a class="brand" href="../../../../" aria-label="Hocam bu ne? home">Hocam <b>bu ne?</b></a><nav aria-label="Main"><a class="nv nv-home" href="../../../../teachers/" aria-label="All Grades" title="All Grades"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-5.5h5V20"/></svg></a><a class="nv nv-back" href="../" aria-label="Back" title="Back"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></a><a class="nv nv-units" href="../../../../teachers/grade-5/#unit-packs">Unit Packs</a><a class="nv nv-games" href="../../../../teachers/grade-5/games/" aria-current="page">Games</a><a class="nv nv-exams" href="../../../../teachers/grade-5/exams/">Exams</a></nav><span class="badge teachers"><i></i>Teacher</span></header>
+<nav class="wx-grades wx-grades-11" aria-label="Grades"><a class="wx-g" href="../../../grade-2/games/" style="--c:#F2B705" aria-label="Grade 2 Smart Board Games">2</a><a class="wx-g" href="../../../grade-3/games/" style="--c:#3EC9DC" aria-label="Grade 3 Smart Board Games">3</a><a class="wx-g" href="../../../grade-4/games/" style="--c:#A6D62B" aria-label="Grade 4 Smart Board Games">4</a><a class="wx-g on" href="../../../grade-5/games/" style="--c:#2ED39A" aria-label="Grade 5 Smart Board Games" aria-current="page">5</a><a class="wx-g" href="../../../grade-6/games/" style="--c:#FF8A5C" aria-label="Grade 6 Smart Board Games">6</a><a class="wx-g" href="../../../grade-7/games/" style="--c:#B86BF0" aria-label="Grade 7 Smart Board Games">7</a><a class="wx-g" href="../../../grade-8/games/" style="--c:#4A86F7" aria-label="Grade 8 Smart Board Games">8</a><a class="wx-g lvl-high" href="../../../grade-9/games/" style="--c:#14B8A6" aria-label="Grade 9 Smart Board Games">9</a><a class="wx-g lvl-high" href="../../../grade-10/games/" style="--c:#F0526B" aria-label="Grade 10 Smart Board Games">10</a><a class="wx-g lvl-high" href="../../../grade-11/games/" style="--c:#5B6CF0" aria-label="Grade 11 Smart Board Games">11</a><a class="wx-g lvl-high" href="../../../grade-12/games/" style="--c:#8CC63F" aria-label="Grade 12 Smart Board Games">12</a></nav>
 <main id="main" class="wrap grade lvl-middle" style="--g:#6EE7B7;">
   <div class="crumbs"><a href="../../../../">Teachers</a> / <a href="../../">Grade 5</a> / <a href="../">Smart Board Games</a> / <span aria-current="page">Speed Quiz</span></div>
   <section class="hero sm"><h1><span>Grade 5 · Teachers</span>Speed Quiz</h1><div class="cydsw"><button type="button" class="sw" id="cydem-toggle" role="switch" aria-label="ÇYDEM" aria-checked="false"><span class="knob" aria-hidden="true"></span></button><span class="swlbl" aria-hidden="true">ÇYDEM</span></div></section>
@@ -48,7 +49,7 @@
   </div>
 </main>
 
-<div id="tgate" class="tgate" data-state="anon" role="dialog" aria-modal="true" aria-labelledby="tgate-title">
+<div id="tgate" class="tgate" data-state="checking" role="dialog" aria-modal="true" aria-labelledby="tgate-title" hidden>
   <div class="tgate-card">
     <a class="tgate-brand" href="/" aria-label="Hocam bu ne? home"><img src="/assets/logo-160.webp" width="64" height="64" alt=""><span>Hocam <b>bu ne?</b></span></a>
     <div class="tgate-pane tgate-anon">
@@ -75,7 +76,7 @@
 <script src="../../../../assets/auth-config.js?v=28" defer></script>
 <script src="../../../../assets/feedback.js?v=3" defer></script>
 <script src="../../../../assets/supabase-js-2.49.1.js?v=28" defer></script>
-<script src="../../../../assets/signin.js?v=43" defer></script>
-<script src="../../../../assets/teacher-gate.js?v=1" defer></script>
+<script src="../../../../assets/signin.js?v=44" defer></script>
+<script src="../../../../assets/teacher-gate.js?v=2" defer></script>
 </body>
 </html>
