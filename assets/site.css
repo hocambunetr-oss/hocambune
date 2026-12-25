@@ -1235,14 +1235,76 @@ a.wx-tbl:active{transform:translate(1px,2px);box-shadow:1px 1px 0 var(--navy)}
 /* WEB-45: previous sliding ÇYDEM switch restored (Unit Packs, Games); same switch on the Written Exam page. When ON, the ÇYDEM label turns coral. */
 .cydsw .swlbl{transition:color .18s}
 .cydsw:has(.sw[aria-checked="true"]) .swlbl{color:#E23B2F}
-.wx-pill-main .wx-cydsw{display:inline-flex;align-items:center;gap:7px;margin:0;background:#fff;border:2.5px solid var(--navy);border-radius:999px;padding:2px 10px 2px 3px}
-.wx-pill-main .wx-cydsw .sw{width:44px;height:24px;border-width:2.5px}
-.wx-pill-main .wx-cydsw .knob{top:2px;left:2px;width:15px;height:15px}
-.wx-pill-main .wx-cydsw .sw[aria-checked="true"] .knob{transform:translateX(20px)}
-.wx-pill-main .wx-cydsw .swlbl{font-size:13px}
+.wx-hl > .wx-cydsw{display:inline-flex;align-items:center;gap:7px;margin:0;background:#fff;border:2.5px solid var(--navy);border-radius:999px;padding:2px 10px 2px 3px}
+.wx-hl > .wx-cydsw .sw{width:44px;height:24px;border-width:2.5px}
+.wx-hl > .wx-cydsw .knob{top:2px;left:2px;width:15px;height:15px}
+.wx-hl > .wx-cydsw .sw[aria-checked="true"] .knob{transform:translateX(20px)}
+.wx-hl > .wx-cydsw .swlbl{font-size:13px}
 
 /* WEB-45: Exams hub — Written Exam card is a link */
 a.ex{display:block;color:var(--navy);text-decoration:none}
 a.ex:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--navy)}
 a.ex:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--navy)}
 a.ex:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+
+/* WEB-46: grade numbers/headings share one font (Luckiest Guy) for Primary, Middle and High School */
+.lvl.high .gnum,.lvl.high .gnum:hover{font-family:"Luckiest Guy";font-weight:400;font-size:42px}
+@media (min-width:1100px) and (max-height:700px){.lvl.high .gnum,.lvl.high .gnum:hover{font-size:40px}}
+@media (max-width:768px){.lvl.high .gnum,.lvl.high .gnum:hover{font-size:34px}}
+@media (max-width:480px){.lvl.high .gnum,.lvl.high .gnum:hover{font-size:30px}}
+body.page-grade:not(.page-udetail) .lvl-high .hero h1{font-family:"Luckiest Guy";font-weight:400;font-size:56px;letter-spacing:normal}
+@media (max-width:768px){body.page-grade:not(.page-udetail) .lvl-high .hero h1{font-size:34px}}
+@media (max-width:480px){body.page-grade:not(.page-udetail) .lvl-high .hero h1{font-size:30px}}
+.lvl-high .wx-grade{font-family:"Luckiest Guy",Poppins,sans-serif;font-weight:400;letter-spacing:.02em;-webkit-text-stroke:.6px var(--navy)}
+.wx-g.lvl-high{font-family:"Luckiest Guy";font-weight:400;font-size:24px}
+@media (max-width:1263px){.wx-g.lvl-high{font-size:21px}}
+
+/* WEB-45 listening: Grades 5-12 Listening Exam pages (same chrome as Written Exam) */
+.page-lx .lx-pill{width:150px;justify-content:center;flex:0 0 auto}
+.page-lx .lx-note{display:none}
+html.cydem-on .page-lx .lx-note{display:inline-flex}
+.lx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:12px;flex:1;min-height:0}
+.lx-col{display:flex;flex-direction:column;gap:8px;min-width:0;border:2px solid var(--navy);border-radius:14px;background:#FFFDF6;padding:10px;box-shadow:3px 3px 0 rgba(20,27,92,.18)}
+.lx-c1{background:#F1FBF6}.lx-c2{background:#FFF8E6}.lx-c3{background:#F3F5FF}
+.lx-ch{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:8px;row-gap:2px;padding-bottom:6px;border-bottom:2px dashed rgba(20,27,92,.25)}
+.lx-no{font-family:"Luckiest Guy",Poppins,sans-serif;font-weight:400;font-size:17px;color:var(--navy);background:#FFD23F;border:2px solid var(--navy);border-radius:999px;padding:2px 11px;box-shadow:2px 2px 0 var(--navy);white-space:nowrap;grid-row:span 2}
+.lx-title{margin:0;font-size:15px;font-weight:700;color:var(--navy);line-height:1.2}
+.lx-scope{margin:0;font-size:11px;font-weight:600;color:#3B4478;line-height:1.25}
+.lx-row{display:flex;flex-direction:column;gap:5px}
+.lx-lbl{font-size:12px;font-weight:700;color:var(--navy);letter-spacing:.01em}
+.lx-audio audio{width:100%;height:36px;display:block}
+.lx-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.page-lx .wx-b{height:34px;font-size:12.5px}
+.lx-mp3{background:#14B8A6;align-self:stretch}
+a.wx-word:hover,a.wx-pdf:hover,a.lx-mp3:hover{transform:translate(-1px,-1px);box-shadow:3px 4px 0 var(--navy)}
+a.wx-word:active,a.wx-pdf:active,a.lx-mp3:active{transform:translate(1px,2px);box-shadow:1px 1px 0 var(--navy)}
+.page-lx a.wx-b:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+@media (min-width:1000px){
+  .page-lx .lx-grid{align-content:stretch}
+  .page-lx .lx-col{justify-content:space-between}
+}
+@media (max-width:999px){
+  .lx-grid{grid-template-columns:1fr;gap:12px;padding:10px}
+  .page-lx .lx-pill{width:auto}
+}
+
+/* WEB-45 listening polish: equal column header height so the 3 exam columns line up */
+@media (min-width:1000px){.page-lx .lx-ch{min-height:74px;align-content:center}}
+
+/* t196u: lock the GRADE ... ENGLISH heading dead-center in the green header bar (Written + Listening Exam), independent of the ÇYDEM switch/badge */
+@media (min-width:769px){
+  body.page-wx .wx-head{position:relative}
+  body.page-wx .wx-grade{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:50%;text-align:center}
+}
+
+/* t197u: pin the footer to the very bottom of the viewport on pages whose content is shorter than the screen */
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+body>header,body>main,body>footer.foot{width:100%;box-sizing:border-box}
+body>footer.foot{margin-top:auto}
+body.page-home>main.home{flex:1 0 auto;width:100%;box-sizing:border-box;display:flex;flex-direction:column}
+body.page-home>main.home>footer.foot{margin-top:auto;width:100%;box-sizing:border-box}
+body.page-home>main.home>.ana-marka{align-self:center}
+body.page-home>main.home>.gates{width:100%}
+@media (max-width:768px){
+  body>footer.foot{margin-top:-20px}
+}
