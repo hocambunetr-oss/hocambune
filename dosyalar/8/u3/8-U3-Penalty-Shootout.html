@@ -1012,10 +1012,11 @@ function resolveDuel() {
     }
   });
 
-  // Exact Outcome Rules (t65u-t67u)
+  // Exact Outcome Rules (Serkan, t90u): 1 S-right/GK-wrong = goal, 2 S-right/GK-right = save,
+  // 3 S-wrong/GK-right = save, 4 S-wrong/GK-wrong = wide
   let outcome = "wide";
   if (sRight && !gRight) outcome = "goal";
-  else if (sRight && gRight) outcome = "save";
+  else if (gRight) outcome = "save";
   else outcome = "wide";
 
   // Spotlight the stadium stage!
@@ -1038,10 +1039,12 @@ function triggerKickAnimation(shooterTeam, outcome, forcedCorner) {
     const wt = c.side < 0 ? WIDE_TARGETS[0] : WIDE_TARGETS[1];
     anim.ballEnd = { x: wt.x, y: wt.y, r: 15 };
     anim.ballCtrl = { x: (sb.x + wt.x)*0.5 + wt.side*50, y: Math.min(sb.y, wt.y) - 65 };
-    anim.gkDiveSide = wt.side; anim.gkDiveHigh = wt.high;
-    anim.gkPeakX = wt.side < 0 ? GOAL.left + 86 : GOAL.right - 86;
+    // Case 4: GK answered wrong -> dives to the OPPOSITE side of the ball, no save
+    const oppSide = -wt.side;
+    anim.gkDiveSide = oppSide; anim.gkDiveHigh = wt.high;
+    anim.gkPeakX = oppSide < 0 ? GOAL.left + 86 : GOAL.right - 86;
     anim.gkPeakY = 355;
-    anim.gkLandX = wt.side < 0 ? GOAL.left + 72 : GOAL.right - 72;
+    anim.gkLandX = oppSide < 0 ? GOAL.left + 72 : GOAL.right - 72;
   } else {
     anim.ballEnd = { x: c.x, y: c.y, r: 16 };
     anim.ballCtrl = { x: (sb.x + c.x)*0.5 + c.side*38, y: c.high ? Math.min(sb.y, c.y) - 60 : (sb.y + c.y)*0.5 - 28 };
@@ -1337,7 +1340,7 @@ function step(dt) {
       if (lu >= 1) {
         anim.gkLanded = true; anim.gkLandT = 0; anim.gkX = anim.gkLandX; anim.gkY = GOAL.lineY;
         anim.gkRot = 0; anim.gkFlip = false;
-        anim.gkPose = (anim.outcome === "goal") ? "beaten" : "save_celebrate";
+        anim.gkPose = (anim.outcome === "save") ? "save_celebrate" : (anim.outcome === "goal" ? "beaten" : "ready");
         spawnDust(anim.gkLandX, GOAL.lineY, 14);
       }
     } else { anim.gkLandT += dt; }
@@ -1384,9 +1387,9 @@ function render() {
     drawShadow(anim.gkX, GOAL.lineY + 2, 62 * shScale, 11 * shScale, 0.38 * shScale);
     drawSpriteCenter(gkKey, anim.gkX, anim.gkY, anim.gkDiveHigh ? 148 : 122, { flip: anim.gkFlip, rot: anim.gkRot });
   } else {
-    const bounce = anim.outcome !== "goal" ? Math.abs(Math.sin(anim.gkLandT * 7)) * 7 : 0;
+    const bounce = anim.outcome === "save" ? Math.abs(Math.sin(anim.gkLandT * 7)) * 7 : 0;
     drawShadow(anim.gkX, GOAL.lineY + 2, 50, 10, 0.48);
-    drawSpriteBottom(gkKey, anim.gkX, GOAL.lineY - bounce, anim.outcome === "goal" ? 132 : 168);
+    drawSpriteBottom(gkKey, anim.gkX, GOAL.lineY - bounce, anim.outcome === "goal" ? 132 : (anim.outcome === "save" ? 168 : 164));
   }
 
   // Ball trail + shadow + 3D rotating ball
