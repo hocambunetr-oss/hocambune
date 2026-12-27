@@ -1535,3 +1535,38 @@ button.tgate-back{background:none;border:0;cursor:pointer;padding:2px 6px}
 @media (min-width:769px){
   body.page-grade .grade .hero, body.page-games .grade .hero.sm, body.page-exams:not(.page-wx) .grade .hero.sm{height:121.265625px}
 }
+/* WEB-62: Students Listening Exam (Easy) — split layout like the Students Written Exam */
+.page-sl .sl-view{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:14px;align-items:stretch;width:100%;min-height:0}
+.page-sl .sl-view > *{min-height:0}
+.page-sl .sl-set{display:flex;width:100%;min-width:0;min-height:0}
+.page-sl .sl-set > .sl-view{flex:1;min-width:0}
+html:not(.cydem-on) .page-sl .sl-set-cyd,html:not(.cydem-on) .page-sl .sl-note-cyd{display:none}
+html.cydem-on .page-sl .sl-set-std,html.cydem-on .page-sl .sl-note-std{display:none}
+.page-sl .sl-left{display:flex;flex-direction:column;min-height:0}
+.page-sl .sl-card{flex:1;min-height:0;border:2px solid var(--navy);border-radius:14px;background:#F1FBF6;padding:18px 22px;box-shadow:3px 3px 0 rgba(20,27,92,.18);display:flex;flex-direction:column;gap:10px}
+.page-sl .sl-card[hidden]{display:none}
+.page-sl .sl-ch{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.page-sl .sl-badge{font-family:"Luckiest Guy",Poppins,sans-serif;font-weight:400;font-size:16px;color:var(--navy);background:#FFD23F;border:2px solid var(--navy);border-radius:999px;padding:2px 13px;box-shadow:2px 2px 0 var(--navy)}
+.page-sl .sl-meta{font-size:12px;font-weight:700;color:#0F766E;background:#DDF8EC;border:1.6px solid var(--navy);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.page-sl .sl-title{margin:4px 0 0;font-size:26px;font-weight:800;color:var(--navy);line-height:1.2}
+.page-sl .sl-topic{margin:0;font-size:15px;font-weight:600;color:#3B4478;line-height:1.35}
+.page-sl .sl-chips{display:flex;flex-wrap:wrap;gap:7px}
+.page-sl .sl-chip{font-size:12px;font-weight:700;color:var(--navy);background:#fff;border:1.6px solid var(--navy);border-radius:999px;padding:3px 11px}
+.page-sl .sl-audios{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:14px;padding-top:8px}
+.page-sl .sl-arow{display:flex;flex-direction:column;gap:6px;background:#fff;border:1.8px solid var(--navy);border-radius:12px;padding:10px 12px}
+.page-sl .sl-arow audio{width:100%;height:38px;display:block}
+.page-sl .sl-left > .sl-soon{flex:1}
+.page-sl .sl-right{justify-content:space-between}
+.page-sl .sl-subcard{flex:1;display:flex;flex-direction:column}
+.page-sl .sl-dl{flex:1;grid-template-rows:repeat(3,minmax(0,1fr));gap:10px}
+.page-sl .sl-dl .wx-b{height:auto;min-height:40px;font-size:12.5px;text-align:center}
+.page-sl .sl-player{background:#10B981}
+.page-sl .sl-dl .wx-key span{white-space:normal;line-height:1.15}
+.page-sl a.sl-player:hover,.page-sl a.wx-key:hover{transform:translate(-1px,-1px);box-shadow:3px 4px 0 var(--navy)}
+.page-sl a.wx-b:focus-visible,.page-sl .wx-segb:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+@media (max-width:999px){
+  .page-sl .sl-view{grid-template-columns:1fr}
+  .page-sl .sl-audios{grid-template-columns:1fr}
+  .page-sl .sl-title{font-size:21px}
+  .page-sl .sl-dl .wx-b{min-height:44px}
+}
