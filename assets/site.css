@@ -1570,3 +1570,6 @@ html.cydem-on .page-sl .sl-set-std,html.cydem-on .page-sl .sl-note-std{display:n
   .page-sl .sl-title{font-size:21px}
   .page-sl .sl-dl .wx-b{min-height:44px}
 }
+
+/* WEB-63: keep the added Interactive Player row inside the listening card on desktop */
+@media (min-width:1000px){.page-lx .lx-col{gap:3px}}
