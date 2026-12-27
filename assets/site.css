@@ -1573,3 +1573,25 @@ html.cydem-on .page-sl .sl-set-std,html.cydem-on .page-sl .sl-note-std{display:n
 
 /* WEB-63: keep the added Interactive Player row inside the listening card on desktop */
 @media (min-width:1000px){.page-lx .lx-col{gap:3px}}
+
+/* WEB-67 (t251u): Listening pages — larger bold button labels + distinct color-coded buttons */
+.page-sl .sl-dl .wx-b{font-size:17px;font-weight:800;padding:6px 10px;line-height:1.15;border-width:2px;border-radius:12px;box-shadow:3px 4px 0 var(--navy);white-space:normal}
+.page-sl .sl-dl .wx-b span{white-space:normal;line-height:1.15}
+.page-sl .sl-dl .sl-player{background:#FFD43B;color:#141B5C}
+.page-sl .sl-dl .wx-key{background:#15803D;color:#fff}
+.page-sl .sl-dl .wx-word{background:#2563EB;color:#fff}
+.page-sl .sl-dl .wx-pdf{background:#DC2626;color:#fff}
+.page-sl .sl-dl .sl-a1{background:#7C3AED;color:#fff}
+.page-sl .sl-dl .sl-a2{background:#0E7490;color:#fff}
+.page-lx .wx-b{height:40px;font-size:16px;font-weight:800;border-width:2px;border-radius:11px;box-shadow:3px 3px 0 var(--navy);padding:0 6px}
+.page-lx .lx-playerrow .lx-player{background:#FFD43B;color:#141B5C}
+.page-lx .lx-audio .lx-mp3{background:#7C3AED;color:#fff}
+.page-lx .wx-word{background:#2563EB;color:#fff}
+.page-lx .wx-pdf{background:#DC2626;color:#fff}
+.page-lx .lx-trans{background:#0E7490;color:#fff}
+.page-lx .lx-key{background:#15803D;color:#fff}
+.page-lx .lx-docs .wx-b{height:44px}
+@media (max-width:999px){
+  .page-sl .sl-dl .wx-b{font-size:16px}
+  .page-lx .wx-b{font-size:16px;height:44px}
+}
