@@ -61,7 +61,6 @@ body.rm *{transition:none!important;animation:none!important}
       <div class="group" role="group" aria-label="Speed"><span>Speed</span>
         <button id="sp085">0.85&times;</button><button id="sp100" class="on">1.0&times;</button></div>
       <button id="sound" class="on">Sound: On</button>
-      <button id="motion">Reduce Motion: Off</button>
     </div>
   </section>
   <div class="foot"><span>Played twice: 1st listening Part A &middot; 2nd listening Part B &middot; pause 8 s</span><span>Offline player</span></div>
@@ -118,7 +117,6 @@ body.rm *{transition:none!important;animation:none!important}
   document.getElementById('sp085').onclick=function(){ setRate(0.85); };
   document.getElementById('sp100').onclick=function(){ setRate(1.0); };
   document.getElementById('sound').onclick=function(){ au.muted=!au.muted; this.textContent = au.muted?'Sound: Off':'Sound: On'; this.classList.toggle('on', !au.muted); };
-  document.getElementById('motion').onclick=function(){ var on=document.body.classList.toggle('rm'); this.textContent = on?'Reduce Motion: On':'Reduce Motion: Off'; this.classList.toggle('on', on); };
   document.addEventListener('keydown', function(e){ if(e.code==='Space' && e.target===document.body){ e.preventDefault(); playBtn.click(); } });
 })();
 </script>
