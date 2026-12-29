@@ -937,35 +937,216 @@ function shuffle(arr) {
   return a;
 }
 
+// Keep answer choices distinct and preserve the identity of the correct choice.
+function normalizeChoice(value) {
+  return String(value == null ? "" : value).normalize("NFKC")
+    .replace(/İ/g, "i").toLowerCase().replace(/ı/g, "i")
+    .replace(/[’‘]/g, "'").replace(/\s+/g, " ").trim();
+}
+function choiceSenses(value) {
+  return normalizeChoice(value).split(/[,;/]/).map(s => s.trim()).filter(Boolean);
+}
+function choicesOverlap(a, b) {
+  if (normalizeChoice(a) === normalizeChoice(b)) return true;
+  const senses = choiceSenses(a);
+  return choiceSenses(b).some(s => senses.includes(s));
+}
+
+// Prevent question stems and subtitles from revealing the correct answer.
+const LEAK_IRREG = {"be": ["be"], "am": ["be"], "is": ["be"], "are": ["be"], "was": ["be"], "were": ["be"], "been": ["be"], "being": ["be"], "go": ["go"], "goes": ["go"], "went": ["go"], "gone": ["go"], "going": ["go"], "write": ["write"], "wrote": ["write"], "written": ["write"], "writing": ["write"], "read": ["read"], "reading": ["read"], "reads": ["read"], "run": ["run"], "ran": ["run"], "running": ["run"], "runs": ["run"], "swim": ["swim"], "swam": ["swim"], "swum": ["swim"], "swimming": ["swim"], "sing": ["sing"], "sang": ["sing"], "sung": ["sing"], "singing": ["sing"], "speak": ["speak"], "spoke": ["speak"], "spoken": ["speak"], "speaking": ["speak"], "eat": ["eat"], "ate": ["eat"], "eaten": ["eat"], "eating": ["eat"], "drink": ["drink"], "drank": ["drink"], "drunk": ["drink"], "drinking": ["drink"], "take": ["take"], "took": ["take"], "taken": ["take"], "taking": ["take"], "make": ["make"], "made": ["make"], "making": ["make"], "give": ["give"], "gave": ["give"], "given": ["give"], "giving": ["give"], "get": ["get"], "got": ["get"], "gotten": ["get"], "getting": ["get"], "see": ["see"], "saw": ["see"], "seen": ["see"], "seeing": ["see"], "come": ["come"], "came": ["come"], "coming": ["come"], "do": ["do"], "does": ["do"], "did": ["do"], "done": ["do"], "doing": ["do"], "have": ["have"], "has": ["have"], "had": ["have"], "having": ["have"], "know": ["know"], "knew": ["know"], "known": ["know"], "knowing": ["know"], "think": ["think"], "thought": ["think"], "thinking": ["think"], "teach": ["teach"], "taught": ["teach"], "teaching": ["teach"], "buy": ["buy"], "bought": ["buy"], "buying": ["buy"], "bring": ["bring"], "brought": ["bring"], "bringing": ["bring"], "catch": ["catch"], "caught": ["catch"], "catching": ["catch"], "find": ["find"], "found": ["find"], "finding": ["find"], "feel": ["feel"], "felt": ["feel"], "feeling": ["feel"], "keep": ["keep"], "kept": ["keep"], "keeping": ["keep"], "leave": ["leave"], "left": ["leave"], "leaving": ["leave"], "lose": ["lose"], "lost": ["lose"], "losing": ["lose"], "meet": ["meet"], "met": ["meet"], "meeting": ["meet"], "say": ["say"], "said": ["say"], "saying": ["say"], "tell": ["tell"], "told": ["tell"], "telling": ["tell"], "sell": ["sell"], "sold": ["sell"], "selling": ["sell"], "send": ["send"], "sent": ["send"], "sending": ["send"], "sleep": ["sleep"], "slept": ["sleep"], "sleeping": ["sleep"], "spend": ["spend"], "spent": ["spend"], "spending": ["spend"], "stand": ["stand"], "stood": ["stand"], "standing": ["stand"], "understand": ["understand"], "understood": ["understand"], "wear": ["wear"], "wore": ["wear"], "worn": ["wear"], "wearing": ["wear"], "win": ["win"], "won": ["win"], "winning": ["win"], "begin": ["begin"], "began": ["begin"], "begun": ["begin"], "beginning": ["begin"], "break": ["break"], "broke": ["break"], "broken": ["break"], "breaking": ["break"], "choose": ["choose"], "chose": ["choose"], "chosen": ["choose"], "choosing": ["choose"], "drive": ["drive"], "drove": ["drive"], "driven": ["drive"], "driving": ["drive"], "fly": ["fly"], "flew": ["fly"], "flown": ["fly"], "flying": ["fly"], "flies": ["fly"], "forget": ["forget"], "forgot": ["forget"], "forgotten": ["forget"], "forgetting": ["forget"], "grow": ["grow"], "grew": ["grow"], "grown": ["grow"], "growing": ["grow"], "hear": ["hear"], "heard": ["hear"], "hearing": ["hear"], "hold": ["hold"], "held": ["hold"], "holding": ["hold"], "ride": ["ride"], "rode": ["ride"], "ridden": ["ride"], "riding": ["ride"], "rise": ["rise"], "rose": ["rise"], "risen": ["rise"], "rising": ["rise"], "sit": ["sit"], "sat": ["sit"], "sitting": ["sit"], "throw": ["throw"], "threw": ["throw"], "thrown": ["throw"], "throwing": ["throw"], "wake": ["wake"], "woke": ["wake"], "woken": ["wake"], "waking": ["wake"], "feed": ["feed"], "fed": ["feed"], "feeding": ["feed"], "fall": ["fall"], "fell": ["fall"], "fallen": ["fall"], "falling": ["fall"], "draw": ["draw"], "drew": ["draw"], "drawn": ["draw"], "drawing": ["draw"], "build": ["build"], "built": ["build"], "building": ["build"], "child": ["child"], "children": ["child"], "person": ["person"], "people": ["person"], "man": ["man"], "men": ["man"], "woman": ["woman"], "women": ["woman"], "foot": ["foot"], "feet": ["foot"], "tooth": ["tooth"], "teeth": ["tooth"], "mouse": ["mouse"], "mice": ["mouse"], "good": ["good"], "better": ["good"], "best": ["good"], "bad": ["bad"], "worse": ["bad"], "worst": ["bad"]};
+const LEAK_STOP = new Set(["a", "am", "an", "and", "are", "as", "at", "be", "by", "can", "did", "do", "does", "for", "from", "he", "i", "in", "is", "it", "my", "no", "not", "of", "on", "or", "she", "that", "the", "they", "this", "to", "we", "will", "with", "yes", "you", "your"]);
+const QUIZ_PROMPT_REWRITES = {
+  "A person who teaches pupils: ___": "A person who helps pupils learn new things in class: _____",
+  "It's very cold and white snow falls: It's ___": "It's very cold and white flakes fall from the sky: It's _____",
+  "What is it? It ___ a hat.": "Look at this object. You wear it on your head. It ___ a hat.",
+  "___ you ride a horse? — Yes, I can.": "Ask about ability: _____ you ride a horse?",
+  "Do you like flying a kite? Yes, I ___.": "Complete the order: _____ your best today!",
+  "Read: 'I like flying a kite with my friends. I think it's exciting!' How does Deniz feel?": "Read: 'Deniz loves the fast roller coaster. He shouts, Wow! Again, please!' How does Deniz describe the ride?",
+  "Read: 'Esma dislikes watching TV. She thinks it's boring.' What does Esma think about watching TV?": "Read: 'Esma watches the same programme again. She yawns and turns off the TV.' What does Esma think about this programme?",
+  "Read: 'Hello! I am Lara. Saturday is my favourite day!' What is Lara's favourite day?": "Read: 'Hello! I am Lara. My favourite day comes right after Friday.' What is Lara's favourite day?",
+  "Read: 'I wake up at nine o'clock and have a big breakfast.' What time does Lara wake up on Saturday?": "Read: 'Lara wakes up at 09:00 and has a big breakfast.' What time does Lara wake up on Saturday?",
+  "Read: 'I go to school at eight o'clock.' What time does Emir go to school?": "Read: 'Emir goes to school at 08:00.' What time does Emir go to school?",
+  "In a happy, cheerful way: ___": "In a happy and joyful way: _____",
+  "The lesson was boring, so I felt ___.": "The lesson had nothing interesting, so I felt ___.",
+  "My brother is ___ than me; he is 180 cm tall.": "I am 150 cm. My brother is 180 cm. My brother is _____ than me.",
+  "The person who makes the call: ___": "The person who starts a phone conversation by dialling a number: _____"
+};
+const COGNATE_DEFINITIONS = {
+  "DIPLOMA": "An official document you receive when you graduate.",
+  "BADMINTON": "A racket sport played with a shuttlecock.",
+  "PATENT": "An official legal right protecting an invention.",
+  "INDIE": "Music made independently, outside the big record companies.",
+  "TEMPO": "The speed or pace of a piece of music.",
+  "HOLOGRAM": "A three-dimensional image created with light.",
+  "AVATAR": "A digital character representing a user online.",
+  "TABLET": "A small flat computer with a touch screen.",
+  "TURKIYE": "The country whose capital is Ankara.",
+  "TÜRKIYE": "The country whose capital is Ankara.",
+  "TÜRKİYE": "The country whose capital is Ankara.",
+  "PAKISTAN": "The South Asian country whose capital is Islamabad.",
+  "FILM": "A movie that people watch on a screen.",
+  "DRAMA": "The art of acting in plays on a stage.",
+  "PILOT": "A person who flies an airplane.",
+  "SLOGAN": "A short, catchy phrase used in advertising.",
+  "FESTIVAL": "A public celebration with music, food and games.",
+  "POSTER": "A large printed picture put on a wall.",
+  "KOALA": "An Australian animal that eats eucalyptus leaves.",
+  "BLENDER": "An electric kitchen machine used to make smoothies."
+};
+
+function leakNormalize(value) {
+  return String(value == null ? "" : value).normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/ı/g, "i")
+    .replace(/[’‘]/g, "'");
+}
+function leakTokens(value) {
+  return leakNormalize(value).match(/[\p{L}\p{N}_]+(?:'[\p{L}\p{N}_]+)?/gu) || [];
+}
+function leakForms(w) {
+  const f = new Set([w]);
+  if (w.length < 3) return f;
+  if (LEAK_IRREG[w]) LEAK_IRREG[w].forEach(b => f.add(b));
+  if (w.endsWith("ies") && w.length > 4) f.add(w.slice(0,-3)+"y");
+  if (w.endsWith("ied") && w.length > 4) f.add(w.slice(0,-3)+"y");
+  if (w.endsWith("es") && w.length > 4) f.add(w.slice(0,-2));
+  if (w.endsWith("s") && !w.endsWith("ss") && w.length > 3) f.add(w.slice(0,-1));
+  for (const suf of ["ing","ed","er","est"]) {
+    if (w.endsWith(suf) && w.length-suf.length >= 3) {
+      const b=w.slice(0,-suf.length);
+      f.add(b); f.add(b+"e");
+      if (b.length > 2 && b[b.length-1] === b[b.length-2]) f.add(b.slice(0,-1));
+    }
+  }
+  if (w.endsWith("ly") && w.length > 4) f.add(w.slice(0,-2));
+  return f;
+}
+function leakSame(a,b) {
+  if (a === b) return true;
+  if (LEAK_STOP.has(a) || LEAK_STOP.has(b) || a.length < 3 || b.length < 3) return false;
+  const f=leakForms(a);
+  return [...leakForms(b)].some(x => f.has(x));
+}
+function containsAnswer(text, answer, partialSubtitle=false) {
+  const plain=String(text || "").replace(/<[^>]*>/g," ");
+  const t=leakTokens(plain.replace(/['’]s\b/gi,""));
+  const variants=[String(answer || "")];
+  variants.push(...String(answer || "").split(/[,;()/]/).map(s=>s.trim()).filter(Boolean));
+  if (partialSubtitle) {
+    leakTokens(answer).forEach(w => {
+      if (w.length >= 3 && !LEAK_STOP.has(w)) variants.push(w);
+    });
+  }
+  return variants.some(v => {
+    const a=leakTokens(String(v).replace(/['’]s\b/gi,""));
+    if (!a.length) return false;
+    for(let i=0;i<=t.length-a.length;i++) {
+      if(a.every((w,j)=>leakSame(t[i+j],w))) return true;
+    }
+    return false;
+  });
+}
+function safeQuizSubtitle(category, answer) {
+  let sub=category || "Unit Quiz";
+  let leaked=containsAnswer(sub,answer,true);
+  // A spelled-out number can also reveal a numeric answer.
+  if (String(answer).trim()==="25" && /twenty.five/i.test(sub)) leaked=true;
+  if (!leaked) return sub;
+  sub=sub.includes("·") ? sub.split("·")[0].trim() : "";
+  if (!sub || containsAnswer(sub,answer,true)) sub="Unit Quiz";
+  return sub;
+}
+function blankAnswer(text, answer) {
+  // Used only as a generic fallback for future data; preserve HTML tags.
+  const parts=String(text || "").split(/(<[^>]*>)/g);
+  const variants=[String(answer || ""), ...String(answer || "").split(/[,;()/]/).map(s=>s.trim()).filter(Boolean)];
+  return parts.map(part => {
+    if (/^<[^>]*>$/.test(part)) return part;
+    let out=part;
+    for(const v of variants) {
+      const a=leakTokens(v);
+      if(!a.length) continue;
+      const re=/[\p{L}\p{N}_]+(?:['’][\p{L}\p{N}_]+)?/gu;
+      const ts=[...out.matchAll(re)];
+      const ranges=[];
+      for(let i=0;i<=ts.length-a.length;i++) {
+        if(a.every((w,j)=>leakSame(leakTokens(ts[i+j][0].replace(/['’]s\b/gi,""))[0] || "",w))) {
+          ranges.push([ts[i].index,ts[i+a.length-1].index+ts[i+a.length-1][0].length]);
+          i+=a.length-1;
+        }
+      }
+      for(const [start,end] of ranges.reverse()) out=out.slice(0,start)+"_____"+out.slice(end);
+    }
+    return out;
+  }).join("");
+}
+
 function buildQuestionDeck() {
   const deck = [];
   if (cfg.mode === "mixed" || cfg.mode === "vocab") {
     WORD_POOL.forEach((w, idx) => {
-      const distractors = shuffle(WORD_POOL.filter((_, j) => j !== idx)).slice(0, 3).map(d => d.tr);
-      const opts = shuffle([w.tr, ...distractors]);
+      const distractors = [];
+      for (const d of shuffle(WORD_POOL.filter((_, j) => j !== idx))) {
+        if (choicesOverlap(d.tr, w.tr) || distractors.some(x => choicesOverlap(x, d.tr))) continue;
+        distractors.push(d.tr);
+        if (distractors.length === 3) break;
+      }
+      const choices = shuffle([{ text: w.tr, correct: true }, ...distractors.map(text => ({ text: text, correct: false }))]);
+      const opts = choices.map(c => c.text);
+      let prompt = 'What does <span class="q-word">"' + w.word + '"</span> mean?';
+      let plainPrompt = 'What does "' + w.word + '" mean?';
+      let sub = w.exEn || "";
+      let audioKey = "w_" + w.word.toUpperCase();
+      if (containsAnswer(plainPrompt + " " + sub, w.tr)) {
+        if (containsAnswer(plainPrompt, w.tr)) {
+          const definition = COGNATE_DEFINITIONS[w.word.toUpperCase()];
+          if (!definition) {
+            sub = blankAnswer(sub, w.tr);
+            prompt = blankAnswer(prompt, w.tr);
+            plainPrompt = blankAnswer(plainPrompt, w.tr);
+          } else {
+            plainPrompt = "Which meaning matches this description?";
+            prompt = plainPrompt;
+            sub = definition;
+          }
+          audioKey = null;
+        } else {
+          sub = blankAnswer(sub, w.tr);
+        }
+      }
       deck.push({
         type: "vocab",
-        prompt: 'What does <span class="q-word">"' + w.word + '"</span> mean?',
-        plainPrompt: 'What does "' + w.word + '" mean?',
-        sub: w.exEn || "",
+        prompt: prompt,
+        plainPrompt: plainPrompt,
+        sub: sub,
         options: opts,
-        answerIndex: opts.indexOf(w.tr),
+        answerIndex: choices.findIndex(c => c.correct),
         answerText: w.word + " = " + w.tr,
-        audioKey: "w_" + w.word.toUpperCase()
+        audioKey: audioKey
       });
     });
   }
   if (cfg.mode === "mixed" || cfg.mode === "quiz") {
     QUIZ_POOL.forEach(q => {
       const qk = "q" + String(q.id).padStart(2, "0");
+      const answer = q.options[q.answerIndex];
+      let prompt = q.question;
+      let audioKey = qk;
+      if (Object.prototype.hasOwnProperty.call(QUIZ_PROMPT_REWRITES, q.question)) {
+        prompt = QUIZ_PROMPT_REWRITES[q.question];
+        audioKey = null;
+      } else if (containsAnswer(prompt, answer)) {
+        prompt = blankAnswer(prompt, answer);
+        audioKey = null;
+      }
       deck.push({
         type: "quiz",
-        prompt: q.question,
-        sub: q.category || "Unit Quiz",
+        quizId: q.id,
+        prompt: prompt,
+        sub: safeQuizSubtitle(q.category, answer),
         options: q.options.slice(),
         answerIndex: q.answerIndex,
-        answerText: q.options[q.answerIndex],
-        audioKey: qk
+        answerText: answer,
+        audioKey: audioKey
       });
     });
   }
@@ -1078,6 +1259,11 @@ function updateHUD() {
 function renderTeamCard(team, q) {
   const pEl = document.getElementById("q-prompt-" + team);
   pEl.innerHTML = q.prompt + (q.sub ? '<span class="q-sub">' + q.sub + '</span>' : '');
+  const listenBtn = document.getElementById("card-" + team).querySelector(".listen-btn");
+  if (listenBtn) {
+    listenBtn.disabled = !q.audioKey;
+    listenBtn.style.visibility = q.audioKey ? "" : "hidden";
+  }
   const oEl = document.getElementById("opts-" + team);
   oEl.innerHTML = "";
   const letters = ["A", "B", "C", "D"];
@@ -1149,7 +1335,11 @@ function playTeamAudio(team) {
 function lockAnswer(team, idx) {
   if (!match.active || anim.phase !== "idle" || match.answers[team]) return;
   const q = match.currentQ[team];
-  const correct = (idx === q.answerIndex);
+  const selected = Number(idx);
+  const correct = Number.isInteger(selected) && selected >= 0 && selected < q.options.length &&
+    (selected === q.answerIndex ||
+     (Number.isInteger(q.answerIndex) && q.answerIndex >= 0 && q.answerIndex < q.options.length &&
+      normalizeChoice(q.options[selected]) === normalizeChoice(q.options[q.answerIndex])));
   match.answers[team] = { idx, correct };
   document.getElementById("lock-" + team).classList.add("show");
   updateMobileTabBadges();
@@ -1165,6 +1355,7 @@ function lockAnswer(team, idx) {
 }
 
 function resolveDuel() {
+  if (!match.active || anim.phase !== "idle") return;
   clearTimers();
   const sTeam = match.shooter;
   const gTeam = opposingTeam(sTeam);
@@ -1328,6 +1519,7 @@ function finishMatch() {
       const btn = document.createElement("button");
       btn.className = "icon-btn"; btn.style.minWidth = "40px"; btn.style.minHeight = "40px"; btn.textContent = "🔊";
       btn.onclick = () => playAudioKey(m.audioKey);
+      if (!m.audioKey) btn.style.display = "none";
       row.appendChild(btn);
       list.appendChild(row);
     });
@@ -1339,7 +1531,13 @@ function finishMatch() {
 function openTeacherPanel() { document.getElementById("teacher-modal").classList.add("show"); }
 function closeTeacherPanel() { document.getElementById("teacher-modal").classList.remove("show"); }
 function tpAdjust(team, delta) { match.score[team] = Math.max(0, match.score[team] + delta); updateHUD(); }
-function tpSwapRoles() { match.shooter = opposingTeam(match.shooter); resetStageIdle(match.shooter); updateHUD(); closeTeacherPanel(); }
+function tpSwapRoles() {
+  if (match.active && (anim.phase === "runup" || anim.phase === "flight" || anim.phase === "post")) {
+    closeTeacherPanel();
+    return;
+  }
+  match.shooter = opposingTeam(match.shooter); resetStageIdle(match.shooter); updateHUD(); closeTeacherPanel();
+}
 function tpSkipKick() { closeTeacherPanel(); if (match.active) { match.shooter = opposingTeam(match.shooter); prepareTurn(); } }
 function tpRestart() { closeTeacherPanel(); showSetup(); }
 function tpRevealAnswers() {
